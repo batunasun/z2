@@ -1,0 +1,880 @@
+# § 1. Вектор анализын дифференциал үйлдлүүд
+
+::: {.math-goal}
+**XIV бүлэг. Вектор анализ ба орны онолын элементүүд**
+:::
+
+## 1. Скаляр ба вектор орон
+
+Орны онолд бэхлэгдсэн $D$ мужийн $x$ цэг бүрд *тензор (tensor)* гэж нэрлэгдэх ямар нэгэн тусгай $T(x)$ объектыг харгалзуулдаг $x \mapsto T(x)$ функцүүдийг авч үздэг. Хэрэв $D$ мужид тийм функц өгөгдсөн бол $D$-д *тензор орон (tensor field)* өгөгдсөн байна гэж ярьдаг.
+
+Бид энд тензорын тодорхойлолтыг өгөх бодолгүй байна — үүнийг алгебр болон дифференциал геометрт авч үздэг. Зөвхөн $D \ni x \mapsto f(x) \in \mathbb{R}$ тоон функцүүд, мөн $\mathbb{R}^n \supset D \ni x \mapsto V(x) \in T\mathbb{R}^n_x \approx \mathbb{R}^n$ вектор-функцүүд нь тензор орны тухайн тохиолдол болох бөгөөд $D$ муж дахь харгалзан *скаляр орон (scalar field)* ба *вектор орон (vector field)* гэж нэрлэгддэг (энэ нэр томьёог бид өмнө нь ч хэрэглэж байсан) гэдгийг л хэлье.
+
+$D$ муж дахь дифференциал $p$-хэлбэр $\omega$ нь $\mathbb{R}^n \supset D \ni x \mapsto \omega(x) \in \mathscr{L}((\mathbb{R}^n)^p, \mathbb{R})$ функц байх бөгөөд үүнийг $D$ муж дахь $p$-р зэргийн хэлбэрүүдийн орон гэж нэрлэж болно. Энэ нь мөн л тензор орны тухайн тохиолдол юм.
+
+Энд бид юуны өмнө чиглүүлэгдсэн Евклидийн $\mathbb{R}^n$ огторгуйн мужууд дахь скаляр болон вектор орнуудыг сонирхох болно. Эдгээр орон нь анализын байгалийн шинжлэх ухааны олон хэрэглээнд тэргүүлэх үүрэг гүйцэтгэдэг.
+
+## 2. $\mathbb{R}^3$ дахь вектор орон ба хэлбэрүүд
+
+$\langle \, , \, \rangle$ *скаляр үржвэртэй (scalar product / dot product)* Евклидийн $\mathbb{R}^3$ вектор огторгуйд $A : \mathbb{R}^3 \to \mathbb{R}$ шугаман функцүүд ба $\boldsymbol{A} \in \mathbb{R}^3$ векторуудын хооронд ийм функц бүр $A(\xi) = \langle \boldsymbol{A}, \xi \rangle$ хэлбэртэй байх (энд $\boldsymbol{A}$ нь $\mathbb{R}^3$-аас бүрэн тодорхойлогдох вектор) харгалзаа оршин байдгийг сануулъя.
+
+Хэрэв огторгуй нь мөн чиглүүлэгдсэн бол $B : \mathbb{R}^3 \times \mathbb{R}^3 \to \mathbb{R}$ билинейн (хос шугаман) функц бүр $B(\xi_1, \xi_2) = (\boldsymbol{B}, \xi_1, \xi_2)$ хэлбэрээр нэгэн утгатай бичигдэх ба энд $\boldsymbol{B}$ нь $\mathbb{R}^3$ дахь ямар нэг бүрэн тодорхойлогдсон вектор, харин $(\boldsymbol{B}, \xi_1, \xi_2)$ нь урьдын адил $\boldsymbol{B}, \xi_1, \xi_2$ векторуудын *холимог үржвэр (scalar triple product)* буюу өөрөөр хэлбэл *эзлэхүүний хэлбэрийн (volume form)* эдгээр вектор дээрх утга юм.
+
+Ийнхүү чиглүүлэгдсэн Евклидийн $\mathbb{R}^3$ вектор огторгуйд түүний вектор бүртэй дурдсан аргаар шугаман эсвэл билинейн хэлбэрийг холбож болох ба шугаман эсвэл билинейн хэлбэр өгөх нь $\mathbb{R}^3$-д харгалзах вектор өгөхтэй эквивалент байна.
+
+Хэрэв $\mathbb{R}^3$-д скаляр үржвэр байгаа бол энэ нь $x \in \mathbb{R}^3$ цэгт бэхлэгдсэн векторуудаас тогтох дурын $T\mathbb{R}^3_x$ *шүргэгч огторгуйд (tangent space)* жам ёсоор үүсэх бөгөөд $\mathbb{R}^3$-ийн чиглүүлэлт нь $T\mathbb{R}^3_x$ огторгуй бүрийг чиглүүлнэ.
+
+Иймд, хэрэв $T\mathbb{R}^3_x$-д $1$-хэлбэр $\omega^1(x)$ эсвэл $2$-хэлбэр $\omega^2(x)$ өгвөл дурдсан нөхцөлд энэ нь $T\mathbb{R}^3_x$-д $\omega^1(x)$ хэлбэрт харгалзах ямар нэг $\boldsymbol{A}(x) \in T\mathbb{R}^3_x$ вектор, эсвэл $\omega^2(x)$ хэлбэрт харгалзах $\boldsymbol{B}(x) \in T\mathbb{R}^3_x$ вектор өгөхтэй эквивалент юм.
+
+Тиймээс чиглүүлэгдсэн Евклидийн $\mathbb{R}^3$ огторгуйн ямар нэг $D$ мужид $1$-хэлбэр $\omega^1$ эсвэл $2$-хэлбэр $\omega^2$ өгөх нь $D$-д уг хэлбэрт харгалзах вектор орон $\boldsymbol{A}$ эсвэл $\boldsymbol{B}$ өгөхтэй эквивалент байна.
+
+Ил хэлбэрээр энэ харгалзаа нь
+
+$$
+\omega_{\boldsymbol{A}}^1(x)(\xi) = \langle \boldsymbol{A}(x), \xi \rangle, \tag{1}
+$$
+
+$$
+\omega_{\boldsymbol{B}}^2(x)(\xi_1, \xi_2) = (\boldsymbol{B}(x), \xi_1, \xi_2) \tag{2}
+$$
+
+байхад орших ба энд $\boldsymbol{A}(x), \boldsymbol{B}(x), \xi, \xi_1, \xi_2 \in TD_x$ юм.
+
+Энд бид өмнөөс танил болсон $\boldsymbol{A}$ вектор орны ажлын $\omega^1 = \omega_{\boldsymbol{A}}^1$ хэлбэр болон $\boldsymbol{B}$ вектор орны урсгалын $\omega^2 = \omega_{\boldsymbol{B}}^2$ хэлбэрийг харж байна.
+
+$f : D \to \mathbb{R}$ скаляр оронд $D$-д $0$-хэлбэр ба $3$-хэлбэрийг дараах байдлаар харгалзуулж болно:
+
+$$
+\omega_f^0 = f, \tag{3}
+$$
+
+$$
+\omega_f^3 = f \, dV, \tag{4}
+$$
+
+энд $dV$ нь чиглүүлэгдсэн Евклидийн $\mathbb{R}^3$ огторгуй дахь *эзлэхүүний элемент (volume element)* (эзлэхүүний хэлбэр) юм.
+
+(1)—(4) харгалзааны хүчээр хэлбэрүүд дээрх үйлдлүүдэд вектор ба скаляр орнууд дээрх тодорхой үйлдлүүд харгалзана. Энэ ажиглалт нь бидний тун удахгүй үзэхчлэн техникийн хувьд маш ашигтай юм.
+
+**Батламж 1.** *Ижил зэргийн хэлбэрүүдийн шугаман эвлүүлэгт тэдгээрт харгалзах вектор эсвэл скаляр орнуудын шугаман эвлүүлэг харгалзана.*
+
+$\blacktriangleleft$ Батламж 1 мэдээж илэрхий юм. Гэхдээ жишээлбэл $1$-хэлбэрүүдийн хувьд баталгааны бүрэн бичиглэлийг сийрүүлье:
+
+$$
+\alpha_1 \omega_{\boldsymbol{A}_1}^1 + \alpha_2 \omega_{\boldsymbol{A}_2}^1 = \alpha_1 \langle \boldsymbol{A}_1, \cdot \, \rangle + \alpha_2 \langle \boldsymbol{A}_2, \cdot \, \rangle = \langle \alpha_1 \boldsymbol{A}_1 + \alpha_2 \boldsymbol{A}_2, \cdot \, \rangle = \omega_{\alpha_1 \boldsymbol{A}_1 + \alpha_2 \boldsymbol{A}_2}^1. \quad \blacktriangleright
+$$
+
+Баталгаанаас харахад $\alpha_1$ ба $\alpha_2$-ийг хэлбэр ба орнуудыг өгсөн $D$ муж дахь функцүүд (заавал тогтмол байх албагүй) гэж үзэж болно.
+
+Бичиглэлийг товчлохын тулд аль хэдийн хэрэглэгдэж буй $\langle \, , \, \rangle$, $[\, , \,]$ тэмдэгтүүдийн зэрэгцээ $\mathbb{R}^3$ дахь $\boldsymbol{A}$ ба $\boldsymbol{B}$ векторуудын скаляр болон *вектор үржвэрийг (vector product / cross product)* тохиромжтой үед нь харгалзан $\boldsymbol{A} \cdot \boldsymbol{B}$ болон $\boldsymbol{A} \times \boldsymbol{B}$ гэж тэмдэглэхээр тохиролцъё.
+
+**Батламж 2.** *Хэрэв $\boldsymbol{A}, \boldsymbol{B}, \boldsymbol{A}_1, \boldsymbol{A}_2$ нь чиглүүлэгдсэн Евклидийн $\mathbb{R}^3$ огторгуй дахь вектор орнууд бол*
+
+$$
+\omega_{\boldsymbol{A}_1}^1 \wedge \omega_{\boldsymbol{A}_2}^1 = \omega_{\boldsymbol{A}_1 \times \boldsymbol{A}_2}^2, \tag{5}
+$$
+
+$$
+\omega_{\boldsymbol{A}}^1 \wedge \omega_{\boldsymbol{B}}^2 = \omega_{\boldsymbol{A} \cdot \boldsymbol{B}}^3. \tag{6}
+$$
+
+Өөрөөр хэлбэл $\boldsymbol{A}_1, \boldsymbol{A}_2$ орнуудаар үүсгэгдсэн $1$-хэлбэрүүдийн *гадаад үржвэрт (exterior product / wedge product)* эдгээр орны $\boldsymbol{A}_1 \times \boldsymbol{A}_2$ вектор үржвэр харгалзах ба учир нь яг тэр нь үр дүнд гарах $2$-хэлбэрийг үүсгэдэг.
+
+Яг энэ утгаар $\boldsymbol{A}$ ба $\boldsymbol{B}$ вектор орнуудаар харгалзан үүсгэгдсэн $\omega_{\boldsymbol{A}}^1$ $1$-хэлбэр болон $\omega_{\boldsymbol{B}}^2$ $2$-хэлбэрийн гадаад үржвэрт эдгээр орны $\boldsymbol{A} \cdot \boldsymbol{B}$ скаляр үржвэр харгалзана.
+
+$\blacktriangleleft$ Баталгааг хийхийн тулд $\mathbb{R}^3$-д ортонормчлогдсон суурь болон түүнд харгалзах Декартын $x^1, x^2, x^3$ координатын системийг бэхэлье.
+
+Декартын координатад
+
+$$
+\omega_{\boldsymbol{A}}^1(x)(\xi) = \boldsymbol{A}(x) \cdot \xi = \sum_{i=1}^3 A^i(x)\xi^i = \sum_{i=1}^3 A^i(x)\,dx^i(\xi),
+$$
+
+өөрөөр хэлбэл
+
+$$
+\omega_{\boldsymbol{A}}^1 = A^1\,dx^1 + A^2\,dx^2 + A^3\,dx^3, \tag{7}
+$$
+
+мөн
+
+$$
+\begin{aligned}
+\omega_{\boldsymbol{B}}^2(x)(\xi_1, \xi_2) &= \begin{vmatrix}
+B^1(x) & B^2(x) & B^3(x) \\
+\xi_1^1 & \xi_1^2 & \xi_1^3 \\
+\xi_2^1 & \xi_2^2 & \xi_2^3
+\end{vmatrix} = \\
+&= \bigl(B^1(x)\,dx^2 \wedge dx^3 + B^2(x)\,dx^3 \wedge dx^1 + B^3(x)\,dx^1 \wedge dx^2\bigr)(\xi_1, \xi_2),
+\end{aligned}
+$$
+
+өөрөөр хэлбэл
+
+$$
+\omega_{\boldsymbol{B}}^2 = B^1\,dx^2 \wedge dx^3 + B^2\,dx^3 \wedge dx^1 + B^3\,dx^1 \wedge dx^2. \tag{8}
+$$
+
+Тиймээс Декартын координатад (7) ба (8) илэрхийллүүдийг тооцвол
+
+$$
+\begin{aligned}
+\omega_{\boldsymbol{A}_1}^1 \wedge \omega_{\boldsymbol{A}_2}^1 &= (A_1^1\,dx^1 + A_1^2\,dx^2 + A_1^3\,dx^3) \wedge (A_2^1\,dx^1 + A_2^2\,dx^2 + A_2^3\,dx^3) = \\
+&= (A_1^2 A_2^3 - A_1^3 A_2^2)\,dx^2 \wedge dx^3 + (A_1^3 A_2^1 - A_1^1 A_2^3)\,dx^3 \wedge dx^1 + \\
+&\quad + (A_1^1 A_2^2 - A_1^2 A_2^1)\,dx^1 \wedge dx^2 = \omega_{\boldsymbol{B}}^2,
+\end{aligned}
+$$
+
+болох ба энд $\boldsymbol{B} = \boldsymbol{A}_1 \times \boldsymbol{A}_2$ юм.
+
+Баталгааны явцад координатыг зөвхөн харгалзах $2$-хэлбэрийн $\boldsymbol{B}$ векторыг олоход хялбар болгохын тулд л ашигласан болно. Харин (5) тэнцэтгэл өөрөө мэдээж координатаас хамаарахгүй.
+
+Үүний адилаар (7) ба (8) тэнцэтгэлүүдийг үржүүлбэл
+
+$$
+\omega_{\boldsymbol{A}}^1 \wedge \omega_{\boldsymbol{B}}^2 = (A^1 B^1 + A^2 B^2 + A^3 B^3)\,dx^1 \wedge dx^2 \wedge dx^3 = \omega_\rho^3
+$$
+
+болно. Декартын координатад $dx^1 \wedge dx^2 \wedge dx^3$ нь $\mathbb{R}^3$ дэх эзлэхүүний хэлбэр болох ба харин эзлэхүүний хэлбэрийн өмнөх хаалтад буй $\boldsymbol{A}$ ба $\boldsymbol{B}$ векторуудын координатуудын хос үржвэрүүдийн нийлбэр нь мужийн харгалзах цэгүүд дээрх эдгээр векторын скаляр үржвэр тул эндээс $\rho(x) = \boldsymbol{A}(x) \cdot \boldsymbol{B}(x)$ болох нь мөрдөн гарна. $\blacktriangleright$
+
+## 3. $\operatorname{grad}$, $\operatorname{rot}$, $\operatorname{div}$ болон $\nabla$ дифференциал операторууд
+
+**Тодорхойлолт 1.** *Чиглүүлэгдсэн Евклидийн $\mathbb{R}^3$ огторгуй дахь $0$-хэлбэр (функц), $1$-хэлбэр болон $2$-хэлбэрийн гадаад дифференциалчлалд харгалзан дараах харьцаануудаар тодорхойлогдох скаляр орны градиент ($\operatorname{grad}$), вектор орны ротор ($\operatorname{rot}$) болон дивергенц ($\operatorname{div}$) олох үйлдлүүд харгалзана:*
+
+$$
+d\omega_f^0 =: \omega_{\operatorname{grad} f}^1, \tag{9}
+$$
+
+$$
+d\omega_{\boldsymbol{A}}^1 =: \omega_{\operatorname{rot} \boldsymbol{A}}^2, \tag{10}
+$$
+
+$$
+d\omega_{\boldsymbol{B}}^2 =: \omega_{\operatorname{div} \boldsymbol{B}}^3. \tag{11}
+$$
+
+$\mathbb{R}^3$ дэх хэлбэрүүд, скаляр болон вектор орнуудын хооронд (1)—(4) тэнцэтгэлээр тогтоогдсон харгалзааны хүчээр (9)—(11) харьцаанууд нь харгалзан скаляр орон болон вектор орнууд дээр гүйцэтгэгдэх $\operatorname{grad}$, $\operatorname{rot}$, $\operatorname{div}$ үйлдлүүдийн зөв тодорхойлолт болно. Эдгээр үйлдэл буюу ярьдгаар *орны онолын операторууд (operators of field theory)* нь зөвхөн ялгаатай зэргийн хэлбэрүүдэд хэрэглэгдэж буй хэлбэрийн *гадаад дифференциалчлалын (exterior differentiation)* нэг л үйлдэлд харгалздаг.
+
+$\mathbb{R}^3$ огторгуйн Декартын $x^1, x^2, x^3$ координатад эдгээр операторын ил хэлбэрийг шууд заая.
+
+Бидний тогтоосноор энэ тохиолдолд
+
+$$
+\omega_f^0 = f, \tag{$3'$}
+$$
+
+$$
+\omega_{\boldsymbol{A}}^1 = A^1\,dx^1 + A^2\,dx^2 + A^3\,dx^3, \tag{$7'$}
+$$
+
+$$
+\omega_{\boldsymbol{B}}^2 = B^1\,dx^2 \wedge dx^3 + B^2\,dx^3 \wedge dx^1 + B^3\,dx^1 \wedge dx^2, \tag{$8'$}
+$$
+
+$$
+\omega_\rho^3 = \rho\,dx^1 \wedge dx^2 \wedge dx^3. \tag{$4'$}
+$$
+
+Учир нь
+
+$$
+\omega_{\operatorname{grad} f}^1 := d\omega_f^0 = df = \frac{\partial f}{\partial x^1}\,dx^1 + \frac{\partial f}{\partial x^2}\,dx^2 + \frac{\partial f}{\partial x^3}\,dx^3
+$$
+
+тул ($7'$)-ээс эдгээр координатад
+
+$$
+\operatorname{grad} f = \boldsymbol{e}_1 \frac{\partial f}{\partial x^1} + \boldsymbol{e}_2 \frac{\partial f}{\partial x^2} + \boldsymbol{e}_3 \frac{\partial f}{\partial x^3} \tag{$9'$}
+$$
+
+болох нь мөрдөн гарах ба энд $\boldsymbol{e}_1, \boldsymbol{e}_2, \boldsymbol{e}_3$ нь $\mathbb{R}^3$-д бэхлэгдсэн ортонормчлогдсон суурь юм.
+
+Учир нь
+
+$$
+\begin{aligned}
+\omega_{\operatorname{rot} \boldsymbol{A}}^2 := d\omega_{\boldsymbol{A}}^1 &= d(A^1\,dx^1 + A^2\,dx^2 + A^3\,dx^3) = \left(\frac{\partial A^3}{\partial x^2} - \frac{\partial A^2}{\partial x^3}\right) dx^2 \wedge dx^3 + \\
+&\quad + \left(\frac{\partial A^1}{\partial x^3} - \frac{\partial A^3}{\partial x^1}\right) dx^3 \wedge dx^1 + \left(\frac{\partial A^2}{\partial x^1} - \frac{\partial A^1}{\partial x^2}\right) dx^1 \wedge dx^2,
+\end{aligned}
+$$
+
+тул ($8'$)-ээс Декартын координатад
+
+$$
+\operatorname{rot} \boldsymbol{A} = \boldsymbol{e}_1\left(\frac{\partial A^3}{\partial x^2} - \frac{\partial A^2}{\partial x^3}\right) + \boldsymbol{e}_2\left(\frac{\partial A^1}{\partial x^3} - \frac{\partial A^3}{\partial x^1}\right) + \boldsymbol{e}_3\left(\frac{\partial A^2}{\partial x^1} - \frac{\partial A^1}{\partial x^2}\right) \tag{$10'$}
+$$
+
+болох нь мөрдөн гарна.
+
+Цээжлэхэд хялбар болгох үүднээс сүүлийн харьцааг ихэвчлэн дараах бэлгэдлийн хэлбэрээр бичдэг:
+
+$$
+\operatorname{rot} \boldsymbol{A} = \begin{vmatrix}
+\boldsymbol{e}_1 & \boldsymbol{e}_2 & \boldsymbol{e}_3 \\
+\dfrac{\partial}{\partial x^1} & \dfrac{\partial}{\partial x^2} & \dfrac{\partial}{\partial x^3} \\
+A^1 & A^2 & A^3
+\end{vmatrix}. \tag{$10''$}
+$$
+
+Цаашилбал,
+
+$$
+\begin{aligned}
+\omega_{\operatorname{div} \boldsymbol{B}}^3 := d\omega_{\boldsymbol{B}}^2 &= d(B^1\,dx^2 \wedge dx^3 + B^2\,dx^3 \wedge dx^1 + B^3\,dx^1 \wedge dx^2) = \\
+&= \left(\frac{\partial B^1}{\partial x^1} + \frac{\partial B^2}{\partial x^2} + \frac{\partial B^3}{\partial x^3}\right) dx^1 \wedge dx^2 \wedge dx^3
+\end{aligned}
+$$
+
+учраас ($4'$)-ээс Декартын координатад
+
+$$
+\operatorname{div} \boldsymbol{B} = \frac{\partial B^1}{\partial x^1} + \frac{\partial B^2}{\partial x^2} + \frac{\partial B^3}{\partial x^3} \tag{$11'$}
+$$
+
+болох нь мөрдөн гарна.
+
+Гарган авсан ($9'$), ($10'$), ($11'$) томьёонуудаас харахад $\operatorname{grad}$, $\operatorname{rot}$, $\operatorname{div}$ нь шугаман дифференциал үйлдлүүд (операторууд) байна. $\operatorname{grad}$ оператор нь дифференциалчлагдах скаляр орнууд дээр тодорхойлогдох бөгөөд тэдгээрт вектор орнуудыг харгалзуулдаг. $\operatorname{rot}$ оператор нь мөн вектор утгатай боловч дифференциалчлагдах вектор орнууд дээр тодорхойлогдоно. $\operatorname{div}$ оператор нь дифференциалчлагдах вектор орнууд дээр тодорхойлогдох ба тэдгээрт скаляр орнуудыг харгалзуулдаг.
+
+Бусад координатад эдгээр оператор нь ерөнхийдөө дээр гарган авсан Декартын координат дахь илэрхийллүүдээсээ ялгаатай илэрхийлэлтэй байхыг тэмдэглэе. Энэ тухай бид энэ параграфын 5-р зүйлд өгүүлнэ.
+
+Мөн $\operatorname{rot} \boldsymbol{A}$ вектор орныг ихэвчлэн $\boldsymbol{A}$-ийн *ротор (rotor)*, $\boldsymbol{A}$ орны *ротац (rotation)* буюу $\boldsymbol{A}$ орны *хуйлрал (curl / vorticity)* гэж нэрлэдгийг анзааръя. Сүүлийн тохиолдолд $\operatorname{rot} \boldsymbol{A}$ тэмдэгтийн оронд заримдаа $\operatorname{curl} \boldsymbol{A}$ тэмдэгтийг бичдэг.
+
+Авч үзсэн операторуудыг ашиглах жишээ болгон огторгуйн $x = (x^1, x^2, x^3)$ цэг болон $t$ хугацааны функц болох цахилгаан соронзон орны компонентуудын төлөвийг дүрсэлдэг алдарт[^1] Максвеллийн[^2] тэгшитгэлийн системийн бичиглэлийг сийрүүлье.
+
+[^1]: Энэ талаар Америкийн алдарт физикч бөгөөд математикч Р. Фейнман (1918—1988) өөрийн физикийн лекцүүддээ (орос орчуулгыг үз: М.: Мир, 1966, т. 5, с. 27) өөрт нь төрөлхөөс заяасан цогтой өнгө аясаар: «Хүн төрөлхтний түүхэнд (жишээ нь арван мянган жилийн дараа эргэн харвал) XIX зууны хамгийн агуу үйл явдал нь эргэлзээгүй Максвелл цахилгаан динамикийн хуулиудыг нээсэн явдал байх болно. Энэхүү чухал шинжлэх ухааны нээлтийн дэргэд мөн тэр арван жилд өрнөсөн Америкийн иргэний дайн нь мужийн өчүүхэн жижиг явдал мэт харагдах болно» хэмээн бичжээ.
+[^2]: Ж. К. Максвелл (1831—1879) — Шотландын гарамгай физикч; цахилгаан соронзон орны математик онолыг бүтээсэн бөгөөд хийн кинетик онол, оптик ба механикийн судалгаануудаараа мөн алдартай.
+
+**Жишээ 1 (вакуум дахь цахилгаан соронзон орны Максвеллийн тэгшитгэлийн систем).**
+
+$$
+\begin{aligned}
+1.\;\operatorname{div} \boldsymbol{E} &= \frac{\rho}{\varepsilon_0}. & 2.\;\operatorname{div} \boldsymbol{B} &= 0. \\
+3.\;\operatorname{rot} \boldsymbol{E} &= -\frac{\partial \boldsymbol{B}}{\partial t}. & 4.\;\operatorname{rot} \boldsymbol{B} &= \frac{\boldsymbol{j}}{\varepsilon_0 c^2} + \frac{1}{c^2}\frac{\partial \boldsymbol{E}}{\partial t}.
+\end{aligned} \tag{12}
+$$
+
+Энд $\rho(x, t)$ нь *цахилгаан цэнэгийн нягт (electric charge density)* (нэгж эзлэхүүнд ногдох цэнэгийн тоо хэмжээ), $\boldsymbol{j}(x, t)$ нь *цахилгаан гүйдлийн нягтын вектор (electric current density vector)* (нэгж талбайгаар урсан өнгөрөх цэнэгийн хурд), $\boldsymbol{E}(x, t)$ ба $\boldsymbol{B}(x, t)$ нь харгалзан цахилгаан болон соронзон орны *хүчлэгийн векторууд (field strength vectors)*, $\varepsilon_0$ ба $c$ нь хэмжээстэй тогтмолууд (үүнд $c$ нь вакуум дахь гэрлийн хурд) юм.
+
+Математикийн болон ялангуяа физикийн ном зохиолд оруулсан $\operatorname{grad}$, $\operatorname{rot}$, $\operatorname{div}$ операторуудын зэрэгцээ Гамильтоны санал болгосон бэлгэдлийн вектор дифференциал оператор болох *набла оператор (nabla operator)* (*Гамильтоны оператор (Hamilton's operator)*[^3])-ыг өргөнөөр ашигладаг:
+
+$$
+\nabla = \boldsymbol{e}_1 \frac{\partial}{\partial x^1} + \boldsymbol{e}_2 \frac{\partial}{\partial x^2} + \boldsymbol{e}_3 \frac{\partial}{\partial x^3}, \tag{13}
+$$
+
+энд $\{\boldsymbol{e}_1, \boldsymbol{e}_2, \boldsymbol{e}_3\}$ нь $\mathbb{R}^3$ дахь ортонормчлогдсон суурь, харин $x^1, x^2, x^3$ нь түүнд харгалзах $\mathbb{R}^3$ дахь Декартын координат юм.
+
+[^3]: У. Р. Гамильтон (1805—1865) — Ирландын алдарт математикч ба механикч; вариацын зарчмыг (Гамильтоны зарчим) томьёолж, оптик үзэгдлүүдийн феноменологийн онолыг байгуулсан; кватернионы онолыг үндэслэгч бөгөөд вектор анализын эцэг (дашрамд дурдахад «вектор» хэмээх нэр томьёо өөрөө түүнд хамаардаг).
+
+Тодорхойлолт ёсоор $\nabla$ операторыг $f$ скаляр оронд (өөрөөр хэлбэл функцэд) хэрэглэхэд
+
+$$
+\nabla f = \boldsymbol{e}_1 \frac{\partial f}{\partial x^1} + \boldsymbol{e}_2 \frac{\partial f}{\partial x^2} + \boldsymbol{e}_3 \frac{\partial f}{\partial x^3}
+$$
+
+вектор орныг өгөх ба энэ нь ($9'$) оронтой давхцана, өөрөөр хэлбэл набла оператор нь зүгээр л өөр тэмдэглэгээгээр бичигдсэн $\operatorname{grad}$ оператор юм.
+
+Гэвч $\nabla$ операторын бичиглэлийн вектор бүтцийг ашиглан Гамильтон түүнтэй гүйцэтгэх, векторууд дээрх харгалзах алгебрийн үйлдлүүдийг хуулбарласан хэлбэрийн үйлдлүүдийн системийг санал болгосон.
+
+Эдгээр үйлдлийг үзүүлэхээс өмнө $\nabla$ оператортой харьцахдаа ердийн дифференциалчлалын $D = \dfrac{d}{dx}$ оператортой харьцдагтай яг адил зарчмуудыг баримталж, адил болгоомжлолын дүрмийг мөрдөх ёстойг тэмдэглэе. Жишээлбэл, $\varphi Df$ нь $\varphi\dfrac{df}{dx}$-тэй тэнцүү болохоос биш $\dfrac{d}{dx}(\varphi f)$ эсвэл $f\dfrac{d\varphi}{dx}$ биш юм. Иймд оператор нь өөрийнх нь баруун талд орлуулж тавьсан зүйлд үйлчилнэ; зүүн талын үржүүлэлт нь энэ тохиолдолд коэффициентийн үүрэг гүйцэтгэнэ, өөрөөр хэлбэл $\varphi D$ нь $\dfrac{d\varphi}{dx}$ функц биш харин $\varphi\dfrac{d}{dx}$ гэсэн шинэ дифференциал оператор юм. Цаашилбал $D^2 = D \cdot D$, өөрөөр хэлбэл $D^2 f = D(Df) = \dfrac{d}{dx}\left(\dfrac{d}{dx} f\right) = \dfrac{d^2}{dx^2} f$.
+
+Хэрэв одоо Гамильтоныг даган $\nabla$-тай Декартын координатад өгөгдсөн вектор орон мэт харьцвал (13), ($9'$), ($10''$) ба ($11'$) харьцаануудыг жишсэнээр
+
+$$
+\operatorname{grad} f = \nabla f, \tag{14}
+$$
+
+$$
+\operatorname{rot} \boldsymbol{A} = \nabla \times \boldsymbol{A}, \tag{15}
+$$
+
+$$
+\operatorname{div} \boldsymbol{B} = \nabla \cdot \boldsymbol{B} \tag{16}
+$$
+
+болно. Ийнхүү Гамильтоны оператор болон $\mathbb{R}^3$ дахь вектор үйлдлүүдээр $\operatorname{grad}$, $\operatorname{rot}$, $\operatorname{div}$ операторууд бичигдэнэ.
+
+**Жишээ 2.** Максвеллийн тэгшитгэлийн системийн (12) бичиглэлд зөвхөн $\operatorname{rot}$ ба $\operatorname{div}$ операторууд оролцсон байсан. $\nabla = \operatorname{grad}$ оператортой харьцах тайлбарласан зарчмуудыг ашиглан бид $\operatorname{grad}$ операторын оролцоогүй байсныг нөхөх байдлаар Максвеллийн системийг дараах хэлбэрээр дахин бичье:
+
+$$
+\begin{aligned}
+1.\;\nabla \cdot \boldsymbol{E} &= \frac{\rho}{\varepsilon_0}. & 2.\;\nabla \cdot \boldsymbol{B} &= 0. \\
+3.\;\nabla \times \boldsymbol{E} &= -\frac{\partial \boldsymbol{B}}{\partial t}. & 4.\;\nabla \times \boldsymbol{B} &= \frac{\boldsymbol{j}}{\varepsilon_0 c^2} + \frac{1}{c^2}\frac{\partial \boldsymbol{E}}{\partial t}.
+\end{aligned} \tag{$12'$}
+$$
+
+## 4. Вектор анализын зарим дифференциал томьёонууд
+
+Чиглүүлэгдсэн Евклидийн $\mathbb{R}^3$ огторгуйд бид нэг талаас хэлбэрүүд, нөгөө талаас вектор болон скаляр орнуудын хооронд (1)—(4) холбоог тогтоосон. Энэ нь хэлбэрүүдийн гадаад үржүүлэлт болон дифференциалчлалд орнууд дээрх харгалзах үйлдлүүдийг харгалзуулах боломжийг олгосон ((5), (6) болон (9)—(11) томьёонуудыг үз).
+
+Энэхүү харгалзааг ашиглан вектор анализын хэд хэдэн үндсэн дифференциал томьёонуудыг гарган авч болно.
+
+Жишээлбэл, дараах харьцаанууд биелнэ:
+
+$$
+\operatorname{rot}(f\boldsymbol{A}) = f\operatorname{rot}\boldsymbol{A} - \boldsymbol{A} \times \operatorname{grad} f, \tag{17}
+$$
+
+$$
+\operatorname{div}(f\boldsymbol{A}) = \boldsymbol{A} \cdot \operatorname{grad} f + f\operatorname{div}\boldsymbol{A}, \tag{18}
+$$
+
+$$
+\operatorname{div}(\boldsymbol{A} \times \boldsymbol{B}) = \boldsymbol{B} \cdot \operatorname{rot}\boldsymbol{A} - \boldsymbol{A} \cdot \operatorname{rot}\boldsymbol{B}. \tag{19}
+$$
+
+$\blacktriangleleft$ Сүүлийн тэнцэтгэлийг шалгая:
+
+$$
+\begin{aligned}
+\omega_{\operatorname{div}(\boldsymbol{A}\times\boldsymbol{B})}^3 &= d\omega_{\boldsymbol{A}\times\boldsymbol{B}}^2 = d(\omega_{\boldsymbol{A}}^1 \wedge \omega_{\boldsymbol{B}}^1) = d\omega_{\boldsymbol{A}}^1 \wedge \omega_{\boldsymbol{B}}^1 - \omega_{\boldsymbol{A}}^1 \wedge d\omega_{\boldsymbol{B}}^1 = \\
+&= \omega_{\operatorname{rot}\boldsymbol{A}}^2 \wedge \omega_{\boldsymbol{B}}^1 - \omega_{\boldsymbol{A}}^1 \wedge \omega_{\operatorname{rot}\boldsymbol{B}}^2 = \omega_{\boldsymbol{B}\cdot\operatorname{rot}\boldsymbol{A}}^3 - \omega_{\boldsymbol{A}\cdot\operatorname{rot}\boldsymbol{B}}^3 = \omega_{\boldsymbol{B}\cdot\operatorname{rot}\boldsymbol{A} - \boldsymbol{A}\cdot\operatorname{rot}\boldsymbol{B}}^3.
+\end{aligned}
+$$
+
+Эхний хоёр харьцааг ч яг ижил аргаар шалгана. Мэдээж эдгээр бүх тэнцэтгэлийг координатад шууд дифференциалчлах замаар шалгаж бас болно. $\blacktriangleright$
+
+Дурын $\omega$ хэлбэрийн хувьд $d^2\omega = 0$ байдгийг тооцвол мөн
+
+$$
+\operatorname{rot}\operatorname{grad} f = 0, \tag{20}
+$$
+
+$$
+\operatorname{div}\operatorname{rot} \boldsymbol{A} = 0 \tag{21}
+$$
+
+тэнцэтгэлүүд үнэн гэж баталж болно.
+
+$\blacktriangleleft$ Үнэхээр ч:
+
+$$
+\begin{aligned}
+\omega_{\operatorname{rot}\operatorname{grad} f}^2 &= d\omega_{\operatorname{grad} f}^1 = d(d\omega_f^0) = d^2\omega_f^0 = 0, \\
+\omega_{\operatorname{div}\operatorname{rot}\boldsymbol{A}}^3 &= d\omega_{\operatorname{rot}\boldsymbol{A}}^2 = d(d\omega_{\boldsymbol{A}}^1) = d^2\omega_{\boldsymbol{A}}^1 = 0. \quad \blacktriangleright
+\end{aligned}
+$$
+
+(17)—(19) томьёонуудад $\operatorname{grad}$, $\operatorname{rot}$, $\operatorname{div}$ операторууд нэг удаа хэрэглэгдэж байгаа бол (20) ба (21)-д анхны гурван үйлдлээс аль нэг хоёрыг нь дараалан гүйцэтгэхэд гарах хоёрдугаар эрэмбийн үйлдлүүдийг авч үзэж байна. (20) ба (21)-д дурдсан хослолуудаас гадна эдгээр операторын дараах хос эвлүүлгүүдийг мөн авч үзэж болно:
+
+$$
+\operatorname{grad}\operatorname{div}\boldsymbol{A}, \qquad \operatorname{rot}\operatorname{rot}\boldsymbol{A}, \qquad \operatorname{div}\operatorname{grad} f. \tag{22}
+$$
+
+$\operatorname{div}\operatorname{grad}$ оператор нь харагдаж байгаачлан скаляр оронд хэрэглэгдэнэ. Энэ операторыг $\Delta$ («дельта») үсгээр тэмдэглэх бөгөөд *Лапласын оператор (Laplace operator)*[^4] буюу *лапласиан (Laplacian)* гэж нэрлэдэг.
+
+[^4]: П. С. Лаплас (1749—1827) — Францын алдарт одон орон судлаач, математикч ба физикч; тэнгэрийн механик, магадлалын математик онол, туршилтын болон математик физикийн хөгжилд тулгуур хувь нэмэр оруулсан.
+
+($9'$), ($11'$) томьёонуудаас Декартын координатад
+
+$$
+\Delta f = \frac{\partial^2 f}{\partial (x^1)^2} + \frac{\partial^2 f}{\partial (x^2)^2} + \frac{\partial^2 f}{\partial (x^3)^2} \tag{23}
+$$
+
+болох нь мөрдөн гарна.
+
+$\Delta$ оператор нь тоон функцүүдэд үйлчилдэг тул түүнийг $\boldsymbol{A} = \boldsymbol{e}_1 A^1 + \boldsymbol{e}_2 A^2 + \boldsymbol{e}_3 A^3$ (энд $\boldsymbol{e}_1, \boldsymbol{e}_2, \boldsymbol{e}_3$ нь $\mathbb{R}^3$ дахь ортонормчлогдсон суурь) вектор орнуудын координатад компонент бүрээр нь хэрэглэж болно. Энэ тохиолдолд
+
+$$
+\Delta \boldsymbol{A} = \boldsymbol{e}_1 \Delta A^1 + \boldsymbol{e}_2 \Delta A^2 + \boldsymbol{e}_3 \Delta A^3.
+$$
+
+Сүүлийн тэнцэтгэлийг тооцвол (22) хоёрдугаар эрэмбийн гурван операторын хувьд дараах харьцааг бичиж болно:
+
+$$
+\operatorname{rot}\operatorname{rot}\boldsymbol{A} = \operatorname{grad}\operatorname{div}\boldsymbol{A} - \Delta\boldsymbol{A}, \tag{24}
+$$
+
+үүний баталгаан дээр бид энд тогтохгүй (2-р бодлогыг үз). (24) тэнцэтгэл нь дурын, заавал ортогональ байх албагүй координатын систем дэх $\Delta \boldsymbol{A}$-ийн тодорхойлолт болж чадна.
+
+Вектор алгебрийн хэл болон (14)—(16) томьёонуудыг ашиглан хоёрдугаар эрэмбийн бүх (20)—(22) операторыг Гамильтоны $\nabla$ оператороор бичиж болно:
+
+$$
+\begin{aligned}
+\operatorname{rot}\operatorname{grad} f &= \nabla \times \nabla f = 0, \\
+\operatorname{div}\operatorname{rot}\boldsymbol{A} &= \nabla \cdot (\nabla \times \boldsymbol{A}) = 0, \\
+\operatorname{grad}\operatorname{div}\boldsymbol{A} &= \nabla(\nabla \cdot \boldsymbol{A}), \\
+\operatorname{rot}\operatorname{rot}\boldsymbol{A} &= \nabla \times (\nabla \times \boldsymbol{A}), \\
+\operatorname{div}\operatorname{grad} f &= \nabla \cdot \nabla f.
+\end{aligned}
+$$
+
+Вектор алгебрийн үүднээс эдгээр операторын эхний хоёр нь тэгтэй тэнцэх нь бүрэн жам ёсны мэт харагдана.
+
+Сүүлийн тэнцэтгэл нь Гамильтоны $\nabla$ оператор болон $\Delta$ лапласианы хооронд энгийн холбоо оршин байгааг илэрхийлнэ:
+
+$$
+\Delta = \nabla^2.
+$$
+
+## 5. Муруй шугаман координат дахь вектор үйлдлүүд\*
+
+### a.
+
+Жишээлбэл $x^2 + y^2 + z^2 = a^2$ бөмбөрцгийн тэгшитгэл *бөмбөрцөг координатад (spherical coordinates)* $R = a$ гэсэн онцгой энгийн хэлбэртэй болдгийн адилаар $\mathbb{R}^3$ (буюу $\mathbb{R}^n$) дахь $x \mapsto \boldsymbol{A}(x)$ вектор орнууд ч Декартаас ялгаатай координатын системд хамгийн энгийн бичиглэлтэй болох нь элбэг байдаг. Тиймээс бид одоо нэлээд өргөн хүрээний муруй шугаман координатын ангид $\operatorname{grad}$, $\operatorname{rot}$ болон $\operatorname{div}$-ийг олох боломжийг олгох ил томьёонуудыг гарган авахыг хүсэж байна.
+
+![Зураг 91. Декартын координат дахь вектор орны суурь](images/p260_fig1.png)
+
+![Зураг 92. Туйлын координат дахь вектор орны ортууд](images/p260_fig2.png)
+
+Гэвч үүнээс өмнө ямар нэгэн муруй шугаман координатын систем дэх $\boldsymbol{A}$ орны координатын бичиглэл гэж юуг ойлгохыг тодруулах хэрэгтэй.
+
+Тодорхойлох шинж чанартай хоёр чиглүүлэгч жишээнээс эхэлье.
+
+**Жишээ 3.** Евклидийн $\mathbb{R}^2$ хавтгайд Декартын $x^1, x^2$ координат бэхлэгдсэн байг. Бид $\mathbb{R}^2$-т $(A^1, A^2)(x)$ вектор орон өгөгдсөн гэхдээ $x = (x^1, x^2) \in \mathbb{R}^2$ цэг бүртэй координатын чиглэлүүдийн $\boldsymbol{e}_1(x), \boldsymbol{e}_2(x)$ ортуудаас тогтох $T\mathbb{R}^2_x$ огторгуйн суурьт $\boldsymbol{A}(x) = A^1(x)\boldsymbol{e}_1(x) + A^2(x)\boldsymbol{e}_2(x)$ задаргаатай (Зураг 91) ямар нэгэн $\boldsymbol{A}(x) \in T\mathbb{R}^2_x$ вектор холбогдсон байна гэж ойлгодог. Энэ тохиолдолд $T\mathbb{R}^2_x$ огторгуйн $\{\boldsymbol{e}_1(x), \boldsymbol{e}_2(x)\}$ суурь нь мөн чанартаа $x$ цэгээс хамаарахгүй байна.
+
+**Жишээ 4.** Мөн тэр $\mathbb{R}^2$ хавтгайд *туйлын координатын систем (polar coordinate system)* $(r, \varphi)$ өгөгдөх тохиолдолд $x \in \mathbb{R}^2 \setminus 0$ цэг бүртэй мөн адил координатын чиглэлүүдийн $\boldsymbol{e}_1(x) = \boldsymbol{e}_r(x)$, $\boldsymbol{e}_2(x) = \boldsymbol{e}_\varphi(x)$ ортуудыг (Зураг 92) холбож болно. Эдгээр нь мөн $T\mathbb{R}^2_x$-д суурь үүсгэх ба түүгээр $x$ цэгтэй холбогдсон $\boldsymbol{A}$ орны $\boldsymbol{A}(x)$ векторыг задалж болно: $\boldsymbol{A}(x) = A^1(x)\boldsymbol{e}_1(x) + A^2(x)\boldsymbol{e}_2(x)$. Тэгвэл $(A^1, A^2)(x)$ эрэмбэлэгдсэн функцүүдийн хосыг туйлын координатын систем дэх $\boldsymbol{A}$ орны бичиглэл хэмээн үзэх нь зүй ёсны хэрэг юм.
+
+Тухайлбал, хэрэв $(A^1, A^2)(x) \equiv (1, 0)$ бол энэ нь $\mathbb{R}^2$ дэх $0$ төвөөс радиусын чиглэлд гадагш чиглэсэн нэгж векторуудын орон болно.
+
+$(A^1, A^2)(x) \equiv (0, 1)$ орон нь өмнөх орны вектор бүрийг цагийн зүүний эсрэг $\pi/2$ өнцгөөр эргүүлснээр гарган авсан орон юм.
+
+Эдгээр нь координатын илэрхийллийнх нь компонентууд тогтмол боловч $\mathbb{R}^2$ дахь тогтмол орнууд биш юм. Учир нь задаргаа хийгдэж буй суурь нэг цэгээс нөгөө цэгт шилжихэд орны вектортой зэрэгцэн синхрон байдлаар өөрчлөгдөнө.
+
+Декартын координатад эдгээр орны координатын илэрхийллийн компонентууд огт тогтмол байхгүй байх нь ойлгомжтой. Нөгөө талаас, Декартын координатад тогтмол компоненттой байдаг жинхэнэ тогтмол орон (хавтгайн цэгүүдээр параллелиар зөөж тавьсан вектороос тогтох орон) нь туйлын координатад хувьсах компоненттой байх болно.
+
+### b.
+
+Эдгээр чиглүүлэгч санааны дараа муруй шугаман координатын системд вектор орнуудыг өгөх асуудлыг илүү хэлбэрийн үүднээс авч үзье.
+
+Юуны өмнө $D \subset \mathbb{R}^3$ муж дахь $t^1, t^2, t^3$ муруй шугаман координатын систем гэдэг нь $\mathbb{R}^3_t$ параметрүүдийн Евклидийн огторгуйн $D_t$ мужийг $D$ муж руу буулгасан $\varphi : D_t \to D$ *диффеоморфизм (diffeomorphism)* байх ба үүний үр дүнд $x = \varphi(t) \in D$ цэг бүр харгалзах $t \in D_t$ цэгийн Декартын $t_1, t_2, t_3$ координатыг авдаг гэдгийг сануулъя.
+
+$\varphi$ нь диффеоморфизм учраас *шүргэгч буулгалт (tangent map)* $\varphi'(t) : T\mathbb{R}^3_t \to T\mathbb{R}^3_{x=\varphi(t)}$ нь вектор огторгуйнуудын *изоморфизм (isomorphism)* болно. $T\mathbb{R}^3_t$ огторгуйн $\xi_1(t) = (1, 0, 0)$, $\xi_2(t) = (0, 1, 0)$, $\xi_3(t) = (0, 0, 1)$ *каноник суурьт (canonical basis)* $T\mathbb{R}^3_{x=\varphi(t)}$ огторгуйн координатын чиглэлүүдийн $\xi_i(x) = \varphi'(t)\xi_i(t) = \dfrac{\partial \varphi(t)}{\partial t^i}$, $i = 1, 2, 3$ векторуудаас тогтох суурь харгалзана. Дурын $\boldsymbol{A}(x) \in T\mathbb{R}^3_x$ векторын энэ сууриарх $\boldsymbol{A}(x) = \alpha_1\xi_1(x) + \alpha_2\xi_2(x) + \alpha_3\xi_3(x)$ задаргаанд $T\mathbb{R}^3_t$ дахь каноник $\xi_1(t), \xi_2(t), \xi_3(t)$ сууриарх $\boldsymbol{A}(t) = (\varphi')^{-1}\boldsymbol{A}(x)$ векторын яг ижилхэн (мөн тэр $\alpha_1, \alpha_2, \alpha_3$ компонентуудтай!)
+
+$$
+\boldsymbol{A}(t) = \alpha_1\xi_1(t) + \alpha_2\xi_2(t) + \alpha_3\xi_3(t)
+$$
+
+задаргаа харгалзана. $\mathbb{R}^3$-д Евклидийн бүтэц байхгүй байсан бол $\alpha_1, \alpha_2, \alpha_3$ тоонууд нь авч үзэж буй муруй шугаман координатын системтэй холбоотой $\boldsymbol{A}(x)$ векторын хамгийн жам ёсны координатын бичиглэлийг бүрдүүлэх байсан.
+
+### c.
+
+Гэвч тийм координатын илэрхийллийг авах нь жишээ 4-т бидний тохирсон зүйлтэй бүрэн нийцэхгүй байх байв. Учир нь $T\mathbb{R}^3_t$ дэх $\xi_1(t), \xi_2(t), \xi_3(t)$ каноник суурьт харгалзах $T\mathbb{R}^3_x$ огторгуйн $\xi_1(x), \xi_2(x), \xi_3(x)$ суурь нь координатын чиглэлүүдийн векторуудаас тогтох боловч эдгээр чиглэлийн ортуудаас тогтох албагүй, өөрөөр хэлбэл ерөнхийдөө $\langle \xi_i, \xi_i \rangle(x) \neq 1$ байна.
+
+Одоо бид $\mathbb{R}^3$-д, улмаар $T\mathbb{R}^3_x$ вектор огторгуй бүрд Евклидийн огторгуйн бүтэц оршин байгаатай холбоотой энэ нөхцөл байдлыг харгалзан үзье.
+
+$\varphi'(t) : T\mathbb{R}^3_t \to T\mathbb{R}^3_{x=\varphi(t)}$ изоморфизмын ачаар дурын $\boldsymbol{\tau}_1, \boldsymbol{\tau}_2 \in T\mathbb{R}^3_t$ вектор хосын хувьд $\langle \boldsymbol{\tau}_1, \boldsymbol{\tau}_2 \rangle := \langle \varphi'\boldsymbol{\tau}_1, \varphi'\boldsymbol{\tau}_2 \rangle$ гэж тавьснаар $T\mathbb{R}^3_x$ огторгуйн Евклидийн бүтцийг $T\mathbb{R}^3_t$ рүү зөөж болно. Тухайлбал, векторын уртын квадратын хувьд эндээс дараах илэрхийлэл гарна:
+
+$$
+\begin{aligned}
+\langle \boldsymbol{\tau}, \boldsymbol{\tau} \rangle &= \langle \varphi'(t)\boldsymbol{\tau}, \varphi'(t)\boldsymbol{\tau} \rangle = \left\langle \frac{\partial \varphi(t)}{\partial t^i}\tau^i, \frac{\partial \varphi(t)}{\partial t^j}\tau^j \right\rangle = \\
+&= \left\langle \frac{\partial \varphi}{\partial t^i}, \frac{\partial \varphi}{\partial t^j} \right\rangle(t)\,\tau^i \tau^j = \langle \xi_i, \xi_j \rangle(t)\,\tau^i \tau^j = g_{ij}(t)\,dt^i(\boldsymbol{\tau})\,dt^j(\boldsymbol{\tau}).
+\end{aligned}
+$$
+
+Коэффициентууд нь каноник суурийн векторуудын хос скаляр үржвэрүүд болох
+
+$$
+ds^2 = g_{ij}(t)\,dt^i\,dt^j \tag{25}
+$$
+
+квадрат хэлбэр нь $T\mathbb{R}^3_t$ дэх скаляр үржвэрийг бүрэн тодорхойлно. Хэрэв ийм хэлбэр нь $D_t \subset \mathbb{R}^3_t$ мужийн цэг бүрд өгөгдсөн бол геометрээс мэдэгдэж байгаачлан энэ мужид *Риманы метрик (Riemannian metric)* өгөгдсөн байна гэж ярьдаг. Риманы метрик нь $\mathbb{R}^3_t$ огторгуйн шулуун шугаман $t^1, t^2, t^3$ координатад хэвээр үлдэн $T\mathbb{R}^3_t$ ($t \in D_t$) шүргэгч огторгуй бүрд өөрийн Евклидийн бүтцийг оруулах боломжийг олгох бөгөөд энэ нь $D_t$ мужийг Евклидийн $\mathbb{R}^3$ огторгуйд «муруй» байдлаар оруулсан $\varphi : D_t \to D$ оруулалтад харгалзана.
+
+Хэрэв $\xi_i(x) = \varphi'(t)\xi_i(t) = \dfrac{\partial \varphi(t)}{\partial t^i}(t)$, $i = 1, 2, 3$ векторууд $T\mathbb{R}^3_x$-д ортогональ бол $i \neq j$ үед $g_{ij}(t) = 0$ байна. Энэ нь бид *триортогональ координатын тор (triorthogonal coordinate grid)*-той тулгарч байна гэсэн үг. $T\mathbb{R}^3_t$ огторгуйн нэр томьёогоор бол каноник суурийн $\xi_i(t)$, $i = 1, 2, 3$ векторууд нь (25) квадрат хэлбэрээр тодорхойлогдох $T\mathbb{R}^3_t$ дэх скаляр үржвэрийн утгаар харилцан ортогональ байна гэсэн үг юм. Цаашдаа бид хялбарчлахын үүднээс зөвхөн *триортогональ муруй шугаман координатын системүүдийг (triorthogonal curvilinear coordinate systems)* авч үзнэ. Тэдгээрийн хувьд тэмдэглэсэнчлэн (25) квадрат хэлбэр нь дараах тусгай хэлбэртэй байна:
+
+$$
+ds^2 = E_1(t)(dt^1)^2 + E_2(t)(dt^2)^2 + E_3(t)(dt^3)^2, \tag{26}
+$$
+
+энд $E_i(t) = g_{ii}(t)$, $i = 1, 2, 3$.
+
+**Жишээ 5.** Евклидийн $\mathbb{R}^3$ огторгуйн Декартын $(x, y, z)$, цилиндр $(r, \varphi, z)$ болон бөмбөрцөг $(R, \varphi, \theta)$ координатад (25) квадрат хэлбэр харгалзан дараах хэлбэртэй байна:
+
+$$
+\begin{aligned}
+ds^2 &= dx^2 + dy^2 + dz^2 = \tag{$26'$} \\
+&= dr^2 + r^2\,d\varphi^2 + dz^2 = \tag{$26''$} \\
+&= dR^2 + R^2\cos^2\theta\,d\varphi^2 + R^2\,d\theta^2. \tag{$26'''$}
+\end{aligned}
+$$
+
+Ийнхүү эдгээр систем тус бүр нь тодорхойлогдох муж дээрээ триортогональ координатын систем байна.
+
+$T\mathbb{R}^3_t$ дахь каноник $(1, 0, 0)$, $(0, 1, 0)$, $(0, 0, 1)$ суурийн $\xi_1(t), \xi_2(t), \xi_3(t)$ векторууд нь тэдгээрт харгалзах $\xi_i(x) \in T\mathbb{R}^3_x$ векторуудын адилаар дараах нормтой[^5]: $|\xi_i| = \sqrt{g_{ii}}$. Иймд (26) триортогональ системийн хувьд координатын чиглэлүүдийн ортууд (скаляр квадратын утгаараа нэгж векторууд) нь $T\mathbb{R}^3_t$-д дараах координатын илэрхийлэлтэй байна:
+
+$$
+\boldsymbol{e}_1(t) = \left(\frac{1}{\sqrt{E_1}}, 0, 0\right), \quad \boldsymbol{e}_2(t) = \left(0, \frac{1}{\sqrt{E_2}}, 0\right), \quad \boldsymbol{e}_3(t) = \left(0, 0, \frac{1}{\sqrt{E_3}}\right). \tag{27}
+$$
+
+[^5]: (26) триортогональ системд $|\xi_i| = \sqrt{E_i} = H_i$, $i = 1, 2, 3$ байна. $H_1, H_2, H_3$ хэмжигдэхүүнүүдийг ихэвчлэн *Ламегийн коэффициентүүд (Lamé coefficients)* буюу *Ламегийн параметрүүд (Lamé parameters)* гэж нэрлэдэг. Г. Ламе (1795—1870) — Францын инженер, математикч ба физикч.
+
+**Жишээ 6.** (27) томьёо болон жишээ 5-ын үр дүнгээс Декартын, цилиндр ба бөмбөрцөг координатын хувьд координатын чиглэлүүдийн ортуудын гурвал харгалзан дараах хэлбэртэй болох нь мөрдөн гарна:
+
+$$
+\begin{aligned}
+\boldsymbol{e}_x &= (1, 0, 0), & \boldsymbol{e}_y &= (0, 1, 0), & \boldsymbol{e}_z &= (0, 0, 1); \tag{$27'$} \\
+\boldsymbol{e}_r &= (1, 0, 0), & \boldsymbol{e}_\varphi &= \left(0, \frac{1}{r}, 0\right), & \boldsymbol{e}_z &= (0, 0, 1); \tag{$27''$} \\
+\boldsymbol{e}_R &= (1, 0, 0), & \boldsymbol{e}_\varphi &= \left(0, \frac{1}{R\cos\theta}, 0\right), & \boldsymbol{e}_\theta &= \left(0, 0, \frac{1}{R}\right). \tag{$27'''$}
+\end{aligned}
+$$
+
+Дээр авч үзсэн жишээ 3, 4 нь орны векторыг координатын чиглэлүүдийн ортуудаас тогтох сууриар задлахыг зорьж байсан. Иймд орны $\boldsymbol{A}(x) \in T\mathbb{R}^3_x$ векторт харгалзах $\boldsymbol{A}(t) \in T\mathbb{R}^3_t$ векторыг каноник $\xi_1(t), \xi_2(t), \xi_3(t)$ сууриар биш, харин координатын чиглэлүүдийн ортуудаас тогтох $\boldsymbol{e}_1(t), \boldsymbol{e}_2(t), \boldsymbol{e}_3(t)$ сууриар задлах хэрэгтэй.
+
+Ийнхүү анхны $\mathbb{R}^3$ огторгуйгаас хөндийрөн авч үзвэл $D_t \subset \mathbb{R}^3_t$ мужид (25) буюу (26) Риманы метрик болон $t \mapsto \boldsymbol{A}(t)$ вектор орон өгөгдсөн бөгөөд $t \in D_t$ цэг бүрд уг орны координатын $(A^1, A^2, A^3)(t)$ илэрхийлэл нь энэ цэгт харгалзах орны $\boldsymbol{A}(t)$ векторыг координатын чиглэлүүдийн ортуудаар $\boldsymbol{A}(t) = A^i(t)\boldsymbol{e}_i(t)$ гэж задалсны үр дүнд гарна гэж үзэж болно.
+
+### d.
+
+Одоо хэлбэрүүдийг авч үзье. $\varphi : D_t \to D$ диффеоморфизмын үед $D$ дэх дурын хэлбэр $D_t$ муж руу автоматаар зөөгдөнө. Энэхүү зөөлт нь бидний мэдэж байгаачлан $x \in D$ цэг бүрд $T\mathbb{R}^3_x$ огторгуйгаас харгалзах $T\mathbb{R}^3_t$ огторгуй руу явагдана. Бид $T\mathbb{R}^3_x$-ээс Евклидийн бүтцийг $T\mathbb{R}^3_t$ рүү зөөсөн тул вектор ба хэлбэрийн зөөлтийн тодорхойлолтоос жишээлбэл $T\mathbb{R}^3_x$-д тодорхойлогдсон $\omega_{\boldsymbol{A}}^1(x) = \langle \boldsymbol{A}(x), \cdot \, \rangle$ хэлбэрт $T\mathbb{R}^3_t$-д яг ижил $\omega_{\boldsymbol{A}}^1(t) = \langle \boldsymbol{A}(t), \cdot \, \rangle$ хэлбэр (энд $\boldsymbol{A}(x) = \varphi'(t)\boldsymbol{A}(t)$) харгалзах нь мөрдөн гарна. Мөн адил зүйлийг $\omega_{\boldsymbol{B}}^2$, $\omega_\rho^3$ хэлбэрүүдийн тухай, тэр тусмаа $\omega_f^0$ хэлбэр буюу функцүүдийн тухай хэлж болно.
+
+Хийсэн эдгээр тайлбарын дараа цаашдын бүх авч үзэлтийг анхны $\mathbb{R}^3$ огторгуйгаас хөндийрөн зөвхөн $D_t \subset \mathbb{R}^3_t$ мужид явуулж болох бөгөөд $D_t$-д (25) Риманы метрик, $f, \rho$ скаляр орнууд, $\boldsymbol{A}, \boldsymbol{B}$ вектор орнууд, мөн $t \in D_t$ цэг бүрд Риманы метрикээр өгөгдөх $T\mathbb{R}^3_t$ дэх Евклидийн бүтэцтэй нийцүүлэн тодорхойлогдох $\omega_f^0, \omega_{\boldsymbol{A}}^1, \omega_{\boldsymbol{B}}^2, \omega_\rho^3$ хэлбэрүүд өгөгдсөн гэж үзнэ.
+
+**Жишээ 7.** $t_1, t_2, t_3$ муруй шугаман координатад эзлэхүүний $dV$ хэлбэр нь бидний мэдэж байгаачлан
+
+$$
+dV = \sqrt{\det g_{ij}(t)}\,dt^1 \wedge dt^2 \wedge dt^3
+$$
+
+хэлбэртэй байна. Триортогональ системийн хувьд
+
+$$
+dV = \sqrt{E_1 E_2 E_3}(t)\,dt^1 \wedge dt^2 \wedge dt^3. \tag{28}
+$$
+
+Тухайлбал, Декартын, цилиндр ба бөмбөрцөг координатад харгалзан
+
+$$
+\begin{aligned}
+dV &= dx \wedge dy \wedge dz = \tag{$28'$} \\
+&= r\,dr \wedge d\varphi \wedge dz = \tag{$28''$} \\
+&= R^2\cos\theta\,dR \wedge d\varphi \wedge d\theta \tag{$28'''$}
+\end{aligned}
+$$
+
+болно. Дээр дурдсан зүйл нь $\omega_\rho^3 = \rho\,dV$ хэлбэрийг янз бүрийн муруй шугаман координатын системд бичих боломжийг олгоно.
+
+### e.
+
+Бидний үндсэн (бөгөөд одоо аль хэдийн хялбар бодогдох) зорилт нь (26) Риманы метрикээр тодорхойлогдох триортогональ координатын системийн $\boldsymbol{e}_i(t) \in T\mathbb{R}^3_t$, $i = 1, 2, 3$ ортуудаар $\boldsymbol{A}(t) \in T\mathbb{R}^3_t$ векторын $\boldsymbol{A}(t) = A^i(t)\boldsymbol{e}_i(t)$ задаргааг мэдсэнээр $\omega_{\boldsymbol{A}}^1(t)$ ба $\omega_{\boldsymbol{A}}^2(t)$ хэлбэрүүдийн харгалзан каноник $dt^i$ $1$-хэлбэрүүд болон $dt^i \wedge dt^j$ $2$-хэлбэрүүдээрх задаргааг олоход оршино.
+
+Бүх эргэцүүлэл дурын боловч бэхлэгдсэн $t$ цэгт хамаарах тул бичиглэлийг товчлох үүднээс авч үзэж буй вектор ба хэлбэрүүд $t$ цэг дэх шүргэгч огторгуйд хамаарч байгааг заах $t$ тэмдэгтийг орхиж бичихийг өөрсдөдөө зөвшөөрцгөөе.
+
+Ийнхүү $\boldsymbol{e}_1, \boldsymbol{e}_2, \boldsymbol{e}_3$ нь координатын чиглэлүүдийн (27) ортуудаас тогтох $T\mathbb{R}^3_t$ дэх суурь; $\boldsymbol{A} = A^1\boldsymbol{e}_1 + A^2\boldsymbol{e}_2 + A^3\boldsymbol{e}_3$ нь $\boldsymbol{A} \in T\mathbb{R}^3_t$ векторын энэ сууриарх задаргаа байг.
+
+Юуны өмнө (27) томьёоноос
+
+$$
+dt^j(\boldsymbol{e}_i) = \frac{1}{\sqrt{E_i}}\delta_j^i, \quad \text{энд } \delta_j^i = \begin{cases} 0, & \text{хэрэв } i \neq j, \\ 1, & \text{хэрэв } i = j, \end{cases} \tag{29}
+$$
+
+$$
+dt^i \wedge dt^j(\boldsymbol{e}_k, \boldsymbol{e}_l) = \frac{1}{\sqrt{E_i E_j}}\delta_{kl}^{ij}, \quad \text{энд } \delta_{kl}^{ij} = \begin{cases} 0, & \text{хэрэв } (i, j) \neq (k, l), \\ 1, & \text{хэрэв } (i, j) = (k, l) \end{cases} \tag{30}
+$$
+
+болох нь мөрдөн гарна гэдгийг тэмдэглэе.
+
+### f.
+
+Иймд хэрэв $\omega_{\boldsymbol{A}}^1 := \langle \boldsymbol{A}, \cdot \, \rangle = a_1\,dt^1 + a_2\,dt^2 + a_3\,dt^3$ бол нэг талаас
+
+$$
+\omega_{\boldsymbol{A}}^1(\boldsymbol{e}_i) = \langle \boldsymbol{A}, \boldsymbol{e}_i \rangle = A^i,
+$$
+
+харин нөгөө талаас (29)-өөс харахад
+
+$$
+\omega_{\boldsymbol{A}}^1(\boldsymbol{e}_i) = (a_1\,dt^1 + a_2\,dt^2 + a_3\,dt^3)(\boldsymbol{e}_i) = a_i \cdot \frac{1}{\sqrt{E_i}}
+$$
+
+байна. Тиймээс $a_i = A^i\sqrt{E_i}$ болж, бид $\boldsymbol{A} = A^1\boldsymbol{e}_1 + A^2\boldsymbol{e}_2 + A^3\boldsymbol{e}_3$ векторт харгалзах $\omega_{\boldsymbol{A}}^1$ хэлбэрийн дараах задаргааг оллоо:
+
+$$
+\omega_{\boldsymbol{A}}^1 = A^1\sqrt{E_1}\,dt^1 + A^2\sqrt{E_2}\,dt^2 + A^3\sqrt{E_3}\,dt^3. \tag{31}
+$$
+
+**Жишээ 8.** Декартын, цилиндр болон бөмбөрцөг координатад[^6] харгалзан
+
+$$
+\begin{aligned}
+\boldsymbol{A} &= A_x\boldsymbol{e}_x + A_y\boldsymbol{e}_y + A_z\boldsymbol{e}_z = \\
+&= A_r\boldsymbol{e}_r + A_\varphi\boldsymbol{e}_\varphi + A_z\boldsymbol{e}_z = \\
+&= A_R\boldsymbol{e}_R + A_\varphi\boldsymbol{e}_\varphi + A_\theta\boldsymbol{e}_\theta
+\end{aligned}
+$$
+
+учраас жишээ 6-ийн үр дүнгээс мөрдөх нь:
+
+$$
+\begin{aligned}
+\omega_{\boldsymbol{A}}^1 &= A_x\,dx + A_y\,dy + A_z\,dz = \tag{$31'$} \\
+&= A_r\,dr + A_\varphi r\,d\varphi + A_z\,dz = \tag{$31''$} \\
+&= A_R\,dR + A_\varphi R\cos\theta\,d\varphi + A_\theta R\,d\theta. \tag{$31'''$}
+\end{aligned}
+$$
+
+[^6]: Эх номын өгүүлбэрт «декартовых, сферических и цилиндрических» гэж дарааллыг сэлгэсэн боловч доорх томьёонуудын дараалал нь Декарт, цилиндр, бөмбөрцөг координат бөгөөд мөн ($31'''$)-д эх хэвлэлд $\cos\varphi$ гэж андууран бичсэнийг ($27'''$)-ийн дагуу $\cos\theta$ болгон залруулав.
+
+### g.
+
+Одоо $\boldsymbol{B} = B^1\boldsymbol{e}_1 + B^2\boldsymbol{e}_2 + B^3\boldsymbol{e}_3$, харин $\omega_{\boldsymbol{B}}^2 = b_1\,dt^2 \wedge dt^3 + b_2\,dt^3 \wedge dt^1 + b_3\,dt^1 \wedge dt^2$ байг. Тэгвэл нэг талаас
+
+$$
+\omega_{\boldsymbol{B}}^2(\boldsymbol{e}_2, \boldsymbol{e}_3) := dV(\boldsymbol{B}, \boldsymbol{e}_2, \boldsymbol{e}_3) = \sum_{i=1}^3 B^i\,dV(\boldsymbol{e}_i, \boldsymbol{e}_2, \boldsymbol{e}_3) = B^1 \cdot (\boldsymbol{e}_1, \boldsymbol{e}_2, \boldsymbol{e}_3) = B^1
+$$
+
+болох ба энд $dV$ нь $T\mathbb{R}^3_t$ дэх эзлэхүүний хэлбэр юм ((28) ба (27)-г үз).
+
+Нөгөө талаас (30)-аас
+
+$$
+\omega_{\boldsymbol{B}}^2(\boldsymbol{e}_2, \boldsymbol{e}_3) = (b_1\,dt^2 \wedge dt^3 + b_2\,dt^3 \wedge dt^1 + b_3\,dt^1 \wedge dt^2)(\boldsymbol{e}_2, \boldsymbol{e}_3) = b_1\,dt^2 \wedge dt^3(\boldsymbol{e}_2, \boldsymbol{e}_3) = \frac{b_1}{\sqrt{E_2 E_3}}
+$$
+
+болно. Үр дүнгүүдийг харьцуулбал $b_1 = B^1\sqrt{E_2 E_3}$ гэж дүгнэнэ. Үүнтэй адилаар $b_2 = B^2\sqrt{E_1 E_3}$ ба $b_3 = B^3\sqrt{E_1 E_2}$ гэдгийг батална.
+
+Ийнхүү бид $\boldsymbol{B} = B^1\boldsymbol{e}_1 + B^2\boldsymbol{e}_2 + B^3\boldsymbol{e}_3$ векторт харгалзах $\omega_{\boldsymbol{B}}^2$ хэлбэрийн дараах координатын илэрхийллийг оллоо:
+
+$$
+\begin{aligned}
+\omega_{\boldsymbol{B}}^2 &= B^1\sqrt{E_2 E_3}\,dt^2 \wedge dt^3 + B^2\sqrt{E_3 E_1}\,dt^3 \wedge dt^1 + B^3\sqrt{E_1 E_2}\,dt^1 \wedge dt^2 = \\
+&= \sqrt{E_1 E_2 E_3}\left(\frac{B^1}{\sqrt{E_1}}\,dt^2 \wedge dt^3 + \frac{B^2}{\sqrt{E_2}}\,dt^3 \wedge dt^1 + \frac{B^3}{\sqrt{E_3}}\,dt^1 \wedge dt^2\right). \tag{32}
+\end{aligned}
+$$
+
+**Жишээ 9.** Жишээ 8-д оруулсан тэмдэглэгээ болон ($26'$), ($26''$), ($26'''$) томьёонуудыг ашиглавал Декартын, цилиндр ба бөмбөрцөг координатад харгалзан дараах илэрхийллүүд гарна:
+
+$$
+\begin{aligned}
+\omega_{\boldsymbol{B}}^2 &= B_x\,dy \wedge dz + B_y\,dz \wedge dx + B_z\,dx \wedge dy = \tag{$32'$} \\
+&= B_r r\,d\varphi \wedge dz + B_\varphi\,dz \wedge dr + B_z r\,dr \wedge d\varphi = \tag{$32''$} \\
+&= B_R R^2\cos\theta\,d\varphi \wedge d\theta + B_\varphi R\,d\theta \wedge dR + B_\theta R\cos\theta\,dR \wedge d\varphi. \tag{$32'''$}
+\end{aligned}
+$$
+
+### h.
+
+Үүнээс гадна (28) томьёон дээр үндэслэн
+
+$$
+\omega_\rho^3 = \rho\sqrt{E_1 E_2 E_3}\,dt^1 \wedge dt^2 \wedge dt^3 \tag{33}
+$$
+
+гэж бичиж болохыг нэмж тэмдэглэе.
+
+**Жишээ 10.** Тухайлбал, Декартын, цилиндр ба бөмбөрцөг координатын хувьд (33) томьёо харгалзан дараах хэлбэртэй байна:
+
+$$
+\begin{aligned}
+\omega_\rho^3 &= \rho\,dx \wedge dy \wedge dz = \tag{$33'$} \\
+&= \rho r\,dr \wedge d\varphi \wedge dz = \tag{$33''$} \\
+&= \rho R^2\cos\theta\,dR \wedge d\varphi \wedge d\theta. \tag{$33'''$}
+\end{aligned}
+$$
+
+Одоо (31)—(33) томьёонуудыг гарган авсан тул $\operatorname{grad}$, $\operatorname{rot}$, $\operatorname{div}$ операторуудын (9)—(11) тодорхойлолтуудаас эхлэн муруй шугаман координатын триортогональ систем дэх тэдгээрийн координатын илэрхийллийг олоход хялбар юм.
+
+$\operatorname{grad} f = A^1\boldsymbol{e}_1 + A^2\boldsymbol{e}_2 + A^3\boldsymbol{e}_3$ байг. Тодорхойлолтод тулгуурлан
+
+$$
+\omega_{\operatorname{grad} f}^1 := d\omega_f^0 := df := \frac{\partial f}{\partial t^1}\,dt^1 + \frac{\partial f}{\partial t^2}\,dt^2 + \frac{\partial f}{\partial t^3}\,dt^3
+$$
+
+гэж бичье. (31) томьёон дээр үндэслэн эндээс
+
+$$
+\operatorname{grad} f = \frac{1}{\sqrt{E_1}}\frac{\partial f}{\partial t^1}\boldsymbol{e}_1 + \frac{1}{\sqrt{E_2}}\frac{\partial f}{\partial t^2}\boldsymbol{e}_2 + \frac{1}{\sqrt{E_3}}\frac{\partial f}{\partial t^3}\boldsymbol{e}_3 \tag{34}
+$$
+
+болохыг дүгнэнэ.
+
+**Жишээ 11.** Декартын, цилиндр ба бөмбөрцөг координатад харгалзан[^7]
+
+$$
+\begin{aligned}
+\operatorname{grad} f &= \frac{\partial f}{\partial x}\boldsymbol{e}_x + \frac{\partial f}{\partial y}\boldsymbol{e}_y + \frac{\partial f}{\partial z}\boldsymbol{e}_z = \tag{$34'$} \\
+&= \frac{\partial f}{\partial r}\boldsymbol{e}_r + \frac{1}{r}\frac{\partial f}{\partial \varphi}\boldsymbol{e}_\varphi + \frac{\partial f}{\partial z}\boldsymbol{e}_z = \tag{$34''$} \\
+&= \frac{\partial f}{\partial R}\boldsymbol{e}_R + \frac{1}{R\cos\theta}\frac{\partial f}{\partial \varphi}\boldsymbol{e}_\varphi + \frac{1}{R}\frac{\partial f}{\partial \theta}\boldsymbol{e}_\theta. \tag{$34'''$}
+\end{aligned}
+$$
+
+[^7]: Эх номын хэвлэлд ($34'''$)-ийн сүүлийн гишүүнд $\frac{1}{R^2}$ гэж хэвлэлийн алдаа гарсныг ($27'''$) ба (34) ёсоор $\frac{1}{R}$ болгон залруулав.
+
+$\boldsymbol{A}(t) = (A^1\boldsymbol{e}_1 + A^2\boldsymbol{e}_2 + A^3\boldsymbol{e}_3)(t)$ орон өгөгдсөн байг. $\operatorname{rot}\boldsymbol{A}(t) = \boldsymbol{B}(t) = (B^1\boldsymbol{e}_1 + B^2\boldsymbol{e}_2 + B^3\boldsymbol{e}_3)(t)$ орны $B^1, B^2, B^3$ координатыг олъё.
+
+(10) тодорхойлолт болон (31) томьёоноос эхлэн
+
+$$
+\begin{aligned}
+\omega_{\operatorname{rot}\boldsymbol{A}}^2 := d\omega_{\boldsymbol{A}}^1 &= d\bigl(A^1\sqrt{E_1}\,dt^1 + A^2\sqrt{E_2}\,dt^2 + A^3\sqrt{E_3}\,dt^3\bigr) = \\
+&= \left(\frac{\partial(A^3\sqrt{E_3})}{\partial t^2} - \frac{\partial(A^2\sqrt{E_2})}{\partial t^3}\right) dt^2 \wedge dt^3 + \\
+&\quad + \left(\frac{\partial(A^1\sqrt{E_1})}{\partial t^3} - \frac{\partial(A^3\sqrt{E_3})}{\partial t^1}\right) dt^3 \wedge dt^1 + \left(\frac{\partial(A^2\sqrt{E_2})}{\partial t^1} - \frac{\partial(A^1\sqrt{E_1})}{\partial t^2}\right) dt^1 \wedge dt^2
+\end{aligned}
+$$
+
+болно. (32) харьцаан дээр үндэслэн одоо
+
+$$
+\begin{aligned}
+B^1 &= \frac{1}{\sqrt{E_2 E_3}}\left(\frac{\partial(A^3\sqrt{E_3})}{\partial t^2} - \frac{\partial(A^2\sqrt{E_2})}{\partial t^3}\right), \\
+B^2 &= \frac{1}{\sqrt{E_3 E_1}}\left(\frac{\partial(A^1\sqrt{E_1})}{\partial t^3} - \frac{\partial(A^3\sqrt{E_3})}{\partial t^1}\right), \\
+B^3 &= \frac{1}{\sqrt{E_1 E_2}}\left(\frac{\partial(A^2\sqrt{E_2})}{\partial t^1} - \frac{\partial(A^1\sqrt{E_1})}{\partial t^2}\right),
+\end{aligned}
+$$
+
+өөрөөр хэлбэл
+
+$$
+\operatorname{rot}\boldsymbol{A} = \frac{1}{\sqrt{E_1 E_2 E_3}} \begin{vmatrix}
+\sqrt{E_1}\boldsymbol{e}_1 & \sqrt{E_2}\boldsymbol{e}_2 & \sqrt{E_3}\boldsymbol{e}_3 \\
+\dfrac{\partial}{\partial t^1} & \dfrac{\partial}{\partial t^2} & \dfrac{\partial}{\partial t^3} \\
+\sqrt{E_1}A^1 & \sqrt{E_2}A^2 & \sqrt{E_3}A^3
+\end{vmatrix} \tag{35}
+$$
+
+гэж дүгнэнэ.
+
+**Жишээ 12.** Декартын, цилиндр болон бөмбөрцөг координатад харгалзан
+
+$$
+\begin{aligned}
+\operatorname{rot}\boldsymbol{A} &= \left(\frac{\partial A_z}{\partial y} - \frac{\partial A_y}{\partial z}\right)\boldsymbol{e}_x + \left(\frac{\partial A_x}{\partial z} - \frac{\partial A_z}{\partial x}\right)\boldsymbol{e}_y + \left(\frac{\partial A_y}{\partial x} - \frac{\partial A_x}{\partial y}\right)\boldsymbol{e}_z = \tag{$35'$} \\
+&= \frac{1}{r}\left(\frac{\partial A_z}{\partial \varphi} - \frac{\partial(rA_\varphi)}{\partial z}\right)\boldsymbol{e}_r + \left(\frac{\partial A_r}{\partial z} - \frac{\partial A_z}{\partial r}\right)\boldsymbol{e}_\varphi + \frac{1}{r}\left(\frac{\partial(rA_\varphi)}{\partial r} - \frac{\partial A_r}{\partial \varphi}\right)\boldsymbol{e}_z = \tag{$35''$} \\
+&= \frac{1}{R\cos\theta}\left(\frac{\partial A_\theta}{\partial \varphi} - \frac{\partial(A_\varphi\cos\theta)}{\partial \theta}\right)\boldsymbol{e}_R + \frac{1}{R}\left(\frac{\partial A_R}{\partial \theta} - \frac{\partial(RA_\theta)}{\partial R}\right)\boldsymbol{e}_\varphi + \\
+&\quad + \frac{1}{R}\left(\frac{\partial(RA_\varphi)}{\partial R} - \frac{1}{\cos\theta}\frac{\partial A_R}{\partial \varphi}\right)\boldsymbol{e}_\theta. \tag{$35'''$}
+\end{aligned}
+$$
+
+### i.
+
+Одоо $\boldsymbol{B}(t) = (B^1\boldsymbol{e}_1 + B^2\boldsymbol{e}_2 + B^3\boldsymbol{e}_3)(t)$ орон өгөгдсөн байг. $\operatorname{div}\boldsymbol{B}$-ийн илэрхийллийг олъё.
+
+(11) тодорхойлолт болон (32) томьёоноос эхлэн
+
+$$
+\begin{aligned}
+\omega_{\operatorname{div}\boldsymbol{B}}^3 := d\omega_{\boldsymbol{B}}^2 &= d\bigl(B^1\sqrt{E_2 E_3}\,dt^2 \wedge dt^3 + B^2\sqrt{E_3 E_1}\,dt^3 \wedge dt^1 + B^3\sqrt{E_1 E_2}\,dt^1 \wedge dt^2\bigr) = \\
+&= \left(\frac{\partial(\sqrt{E_2 E_3}B^1)}{\partial t^1} + \frac{\partial(\sqrt{E_3 E_1}B^2)}{\partial t^2} + \frac{\partial(\sqrt{E_1 E_2}B^3)}{\partial t^3}\right) dt^1 \wedge dt^2 \wedge dt^3
+\end{aligned}
+$$
+
+болно. (33) томьёон дээр үндэслэн одоо
+
+$$
+\operatorname{div}\boldsymbol{B} = \frac{1}{\sqrt{E_1 E_2 E_3}}\left(\frac{\partial(\sqrt{E_2 E_3}B^1)}{\partial t^1} + \frac{\partial(\sqrt{E_3 E_1}B^2)}{\partial t^2} + \frac{\partial(\sqrt{E_1 E_2}B^3)}{\partial t^3}\right) \tag{36}
+$$
+
+гэж дүгнэнэ.
+
+Декартын, цилиндр ба бөмбөрцөг координатад эндээс харгалзан
+
+$$
+\begin{aligned}
+\operatorname{div}\boldsymbol{B} &= \frac{\partial B_x}{\partial x} + \frac{\partial B_y}{\partial y} + \frac{\partial B_z}{\partial z} = \tag{$36'$} \\
+&= \frac{1}{r}\left(\frac{\partial(rB_r)}{\partial r} + \frac{\partial B_\varphi}{\partial \varphi}\right) + \frac{\partial B_z}{\partial z} = \tag{$36''$} \\
+&= \frac{1}{R^2\cos\theta}\left(\frac{\partial(R^2\cos\theta\,B_R)}{\partial R} + \frac{\partial(RB_\varphi)}{\partial \varphi} + \frac{\partial(R\cos\theta\,B_\theta)}{\partial \theta}\right) \tag{$36'''$}
+\end{aligned}
+$$
+
+болно.
+
+### j.
+
+(34), (36) харьцаануудыг дурын триортогональ координатын систем дэх $\Delta = \operatorname{div}\operatorname{grad}$ Лапласын операторын бичиглэлийг гарган авахад ашиглаж болно:
+
+$$
+\begin{aligned}
+\Delta f = \operatorname{div}\operatorname{grad} f &= \operatorname{div}\left(\frac{1}{\sqrt{E_1}}\frac{\partial f}{\partial t^1}\boldsymbol{e}_1 + \frac{1}{\sqrt{E_2}}\frac{\partial f}{\partial t^2}\boldsymbol{e}_2 + \frac{1}{\sqrt{E_3}}\frac{\partial f}{\partial t^3}\boldsymbol{e}_3\right) = \\
+&= \frac{1}{\sqrt{E_1 E_2 E_3}}\left(\frac{\partial}{\partial t^1}\left(\sqrt{\frac{E_2 E_3}{E_1}}\frac{\partial f}{\partial t^1}\right) + \frac{\partial}{\partial t^2}\left(\sqrt{\frac{E_3 E_1}{E_2}}\frac{\partial f}{\partial t^2}\right) + \frac{\partial}{\partial t^3}\left(\sqrt{\frac{E_1 E_2}{E_3}}\frac{\partial f}{\partial t^3}\right)\right). \tag{37}
+\end{aligned}
+$$
+
+**Жишээ 13.** Тухайлбал, Декартын, туйлын ба бөмбөрцөг координатын хувьд (37)-оос харгалзан
+
+$$
+\begin{aligned}
+\Delta f &= \frac{\partial^2 f}{\partial x^2} + \frac{\partial^2 f}{\partial y^2} + \frac{\partial^2 f}{\partial z^2} = \tag{$37'$} \\
+&= \frac{1}{r}\frac{\partial}{\partial r}\left(r\frac{\partial f}{\partial r}\right) + \frac{1}{r^2}\frac{\partial^2 f}{\partial \varphi^2} + \frac{\partial^2 f}{\partial z^2} = \tag{$37''$} \\
+&= \frac{1}{R^2}\frac{\partial}{\partial R}\left(R^2\frac{\partial f}{\partial R}\right) + \frac{1}{R^2\cos^2\theta}\frac{\partial^2 f}{\partial \varphi^2} + \frac{1}{R^2\cos\theta}\frac{\partial}{\partial \theta}\left(\cos\theta\frac{\partial f}{\partial \theta}\right) \tag{$37'''$}
+\end{aligned}
+$$
+
+болно.
+
+## Бодлого ба дасгалууд
+
+**1.** $\operatorname{grad}$, $\operatorname{rot}$, $\operatorname{div}$ операторууд ба алгебрийн үйлдлүүд.
+
+Дараах харьцаануудыг шалга:
+
+$\operatorname{grad}$-ийн хувьд:
+
+a) $\nabla(f + g) = \nabla f + \nabla g$,
+
+b) $\nabla(f \cdot g) = f\nabla g + g\nabla f$,
+
+c) $\nabla(\boldsymbol{A} \cdot \boldsymbol{B}) = (\boldsymbol{B} \cdot \nabla)\boldsymbol{A} + (\boldsymbol{A} \cdot \nabla)\boldsymbol{B} + \boldsymbol{B} \times (\nabla \times \boldsymbol{A}) + \boldsymbol{A} \times (\nabla \times \boldsymbol{B})$,
+
+d) $\nabla\left(\dfrac{1}{2}\boldsymbol{A}^2\right) = (\boldsymbol{A} \cdot \nabla)\boldsymbol{A} + \boldsymbol{A} \times (\nabla \times \boldsymbol{A})$;
+
+$\operatorname{rot}$-ийн хувьд:
+
+e) $\nabla \times (f\boldsymbol{A}) = f\nabla \times \boldsymbol{A} + \nabla f \times \boldsymbol{A}$,
+
+f) $\nabla \times (\boldsymbol{A} \times \boldsymbol{B}) = (\boldsymbol{B} \cdot \nabla)\boldsymbol{A} - (\boldsymbol{A} \cdot \nabla)\boldsymbol{B} + (\nabla \cdot \boldsymbol{B})\boldsymbol{A} - (\nabla \cdot \boldsymbol{A})\boldsymbol{B}$;
+
+$\operatorname{div}$-ийн хувьд:
+
+g) $\nabla \cdot (f\boldsymbol{A}) = \nabla f \cdot \boldsymbol{A} + f\nabla \cdot \boldsymbol{A}$,
+
+h) $\nabla \cdot (\boldsymbol{A} \times \boldsymbol{B}) = \boldsymbol{B} \cdot (\nabla \times \boldsymbol{A}) - \boldsymbol{A} \cdot (\nabla \times \boldsymbol{B})$
+
+бөгөөд эдгээрийг $\operatorname{grad}$, $\operatorname{rot}$, $\operatorname{div}$ тэмдэглэгээгээр дахин бич.
+
+*(Заавар. $\boldsymbol{A} \cdot \nabla = A^1\dfrac{\partial}{\partial x^1} + A^2\dfrac{\partial}{\partial x^2} + A^3\dfrac{\partial}{\partial x^3}$; $\boldsymbol{B} \cdot \nabla \neq \nabla \cdot \boldsymbol{B}$; $\boldsymbol{A} \times (\boldsymbol{B} \times \boldsymbol{C}) = \boldsymbol{B}(\boldsymbol{A} \cdot \boldsymbol{C}) - \boldsymbol{C}(\boldsymbol{A} \cdot \boldsymbol{B})$.)*
+
+**2.** a) (20)—(22) операторуудыг Декартын координатад бич.
+
+   b) (20), (21) харьцаануудыг шууд тооцооллоор шалга.
+
+   c) (24) томьёог Декартын координатад шалга.
+
+   d) (24) томьёог $\nabla$ оператороор бичиж, вектор алгебрийн томьёонуудыг ашиглан түүнийг батал.
+
+**3.** Жишээ 2-т авч үзсэн Максвеллийн тэгшитгэлийн системээс $\nabla \cdot \boldsymbol{j} = -\dfrac{\partial \rho}{\partial t}$ болохыг гарган ав.
+
+**4.** a) $\mathbb{R}^3$ дэх Декартын, цилиндр ба бөмбөрцөг координатын Ламегийн $H_1, H_2, H_3$ параметрүүдийг заа.
+
+   b) Ламегийн параметрүүдийг ашиглан (28), (34)—(37) томьёонуудыг дахин бич.
+
+**5.** $r = \sqrt{x^2 + y^2 + z^2}$ байх үед $\boldsymbol{A} = \operatorname{grad}\dfrac{1}{r}$ орныг дараах координатад бич:
+
+   a) Декартын $x, y, z$ координатад;
+
+   b) цилиндр координатад;
+
+   c) бөмбөрцөг координатад.
+
+   d) $\operatorname{rot}\boldsymbol{A}$ ба $\operatorname{div}\boldsymbol{A}$-г ол.
+
+**6.** Цилиндр $(r, \varphi, z)$ координатад $f$ функц $\ln\dfrac{1}{r}$ хэлбэртэй байна. $\boldsymbol{A} = \operatorname{grad} f$ орныг дараах координатад бич:
+
+   a) Декартын координатад;
+
+   b) цилиндр координатад;
+
+   c) бөмбөрцөг координатад.
+
+   d) $\operatorname{rot}\boldsymbol{A}$ ба $\operatorname{div}\boldsymbol{A}$-г ол.
+
+**7.** $\mathbb{R}^3$ дахь Декартын координатын системээс дараах координатын системд шилжих үеийн бэхлэгдсэн $T\mathbb{R}^3_p$, $p \in \mathbb{R}^3$ шүргэгч огторгуй дахь координат хувиргах томьёонуудыг бич:
+
+   a) цилиндр координатад;
+
+   b) бөмбөрцөг координатад;
+
+   c) дурын триортогональ муруй шугаман координатын системд.
+
+   d) c)-д гарган авсан томьёонууд болон (34)—(37) томьёонуудыг хэрэглэн $\operatorname{grad} f$[^8], $\operatorname{rot}\boldsymbol{A}$ вектор орнууд болон $\operatorname{div}\boldsymbol{A}$, $\Delta f$ хэмжигдэхүүнүүд нь тэдгээрийг тооцоолоход ашигласан координатын системийн сонголтоос хамаарахгүй *инвариант (invariant)* болохыг шууд шалга.
+
+[^8]: Эх номын хэвлэлд энд $\operatorname{grad}\boldsymbol{A}$ гэж андууран бичсэнийг залруулав.
+
+**8.** $\mathbb{R}^3$ огторгуй нь хатуу бие мэтээр ямар нэг тэнхлэгийг тойрон тогтмол $\omega$ өнцөг хурдтай эргэж байг. $\boldsymbol{v}$ нь бэхлэгдсэн хугацааны агшин дахь цэгүүдийн шугаман хурдны орон байг.
+
+   a) Харгалзах цилиндр координатад $\boldsymbol{v}$ орныг бич.
+
+   b) $\operatorname{rot}\boldsymbol{v}$-г ол.
+
+   c) $\operatorname{rot}\boldsymbol{v}$ орон эргэлтийн тэнхлэгийн хувьд хэрхэн чиглэснийг заа.
+
+   d) Огторгуйн дурын цэгт $|\operatorname{rot}\boldsymbol{v}| = 2\omega$ болохыг шалга.
+
+   e) $\operatorname{rot}\boldsymbol{v}$-ийн геометр утга болон d)-д илрүүлсэн огторгуйн бүх цэгт энэ вектор тогтмол байх явдлын геометр утгыг тайлбарла.

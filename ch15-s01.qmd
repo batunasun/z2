@@ -1,0 +1,405 @@
+# § 1. Шугаман алгебрын зарим сануулга
+
+::: {.math-goal}
+**\* XV бүлэг. Олон янз дээрх дифференциал хэлбэрүүдийн интегралчлал**
+:::
+
+## 1. Хэлбэрүүдийн алгебр
+
+$X$ нь *шугаман огторгуй (linear space)*, харин $F^k : X^k \to \mathbb{R}$ нь $X$ дээрх *бодит утгатай $k$-хэлбэр (real-valued $k$-form)* байг. Хэрэв $e_1, \dots, e_n$ нь $X$-ийн *базис (basis)*, харин $x_1 = x^{i_1}e_{i_1}, \dots, x_k = x^{i_k}e_{i_k}$ нь $x_1, \dots, x_k \in X$ векторуудын энэ базис дахь задаргаа бол $F^k$ нь аргумент бүрээрээ шугаман тул
+
+$$
+F^k(x_1, \dots, x_k) = F^k(x^{i_1}e_{i_1}, \dots, x^{i_k}e_{i_k}) = F^k(e_{i_1}, \dots, e_{i_k}) x^{i_1} \cdot \dots \cdot x^{i_k} = a_{i_1 \dots i_k} x^{i_1} \cdot \dots \cdot x^{i_k}. \tag{1}
+$$
+
+Ийнхүү $X$-д базис өгөгдсөний дараа $F^k : X^k \to \mathbb{R}$ $k$-хэлбэрийг $a_{i_1 \dots i_k} = F^k(e_{i_1}, \dots, e_{i_k})$ тоон цуглуулгатай адилтгаж болно.
+
+Хэрэв $\tilde{e}_1, \dots, \tilde{e}_n$ нь $X$-ийн өөр нэг базис бөгөөд $\tilde{a}_{j_1 \dots j_k} = F^k(\tilde{e}_{j_1}, \dots, \tilde{e}_{j_k})$ бол $\tilde{e}_j = c_j^i e_i$, $j = 1, \dots, n$ гэж тавиад нэг ижил $F^k$ хэлбэрт харгалзах $a_{i_1 \dots i_k}$, $\tilde{a}_{j_1 \dots j_k}$ тоон цуглуулгуудын хувиргалтын *(тензор) хуулийг ((tensor) transformation law)* олно:
+
+$$
+\tilde{a}_{j_1 \dots j_k} = F^k(c_{j_1}^{i_1} e_{i_1}, \dots, c_{j_k}^{i_k} e_{i_k}) = a_{i_1 \dots i_k} c_{j_1}^{i_1} \cdot \dots \cdot c_{j_k}^{i_k}. \tag{2}
+$$
+
+$X$ шугаман огторгуй дээрх $k$-хэлбэрүүдийн $\mathscr{F}^k := \{F^k : X^k \to \mathbb{R}\}$ олонлог нь $k$-хэлбэрүүдийг нэмэх ба $k$-хэлбэрийг тоогоор үржүүлэх стандарт
+
+$$
+(F_1^k + F_2^k)(x) := F_1^k(x) + F_2^k(x), \tag{3}
+$$
+
+$$
+(\lambda F^k)(x) := \lambda F^k(x) \tag{4}
+$$
+
+үйлдлүүдийн хувьд өөрөө шугаман огторгуй болно.
+
+Дурын $k$ ба $l$ зэрэгтэй $F^k, F^l$ хэлбэрүүдийн хувьд тэдгээрийн *тензор үржвэр (tensor product)* гэх дараах $\otimes$ үйлдлийг тодорхойлдог:
+
+$$
+(F^k \otimes F^l)(x_1, \dots, x_k, x_{k+1}, \dots, x_{k+l}) := F^k(x_1, \dots, x_k) F^l(x_{k+1}, \dots, x_{k+l}). \tag{5}
+$$
+
+Ийнхүү $F^k \otimes F^l$ нь $k + l$ зэрэгтэй $F^{k+l}$ хэлбэр болно. Дараах харьцаанууд илэрхий байна:
+
+$$
+(\lambda F^k) \otimes F^l = \lambda(F^k \otimes F^l), \tag{6}
+$$
+
+$$
+(F_1^k + F_2^k) \otimes F^l = F_1^k \otimes F^l + F_2^k \otimes F^l, \tag{7}
+$$
+
+$$
+F^k \otimes (F_1^l + F_2^l) = F^k \otimes F_1^l + F^k \otimes F_2^l, \tag{8}
+$$
+
+$$
+(F^k \otimes F^l) \otimes F^m = F^k \otimes (F^l \otimes F^m). \tag{9}
+$$
+
+Тиймээс $X$ шугаман огторгуй дээрх хэлбэрүүдийн $\mathscr{F} = \{\mathscr{F}^k\}$ олонлог нь оруулсан үйлдлүүдийн хувьд $\mathscr{F} = \bigoplus_k \mathscr{F}^k$ *градуирлагдсан алгебр (graded algebra)* болох ба үүнд шугаман үйлдлүүд нь *шулуун нийлбэрт (direct sum)* орж буй $\mathscr{F}^k$ огторгуй бүрийн хүрээнд гүйцэтгэгдэж, хэрэв $F^k \in \mathscr{F}^k$, $F^l \in \mathscr{F}^l$ бол $F^k \otimes F^l \in \mathscr{F}^{k+l}$ байна.
+
+**Жишээ 1.** $X^*$ нь $X$-тэй *хосмог огторгуй (dual space)* ($X$ дээрх шугаман функцүүдээс тогтох) бөгөөд $e^1, \dots, e^n$ нь $X$ дахь $e_1, \dots, e_n$ базистай *харилцан (хосмог) базис (reciprocal / dual basis)*, ө.х. $e^i(e_j) = \delta_j^i$ байг.
+
+$e^i(x) = e^i(x^j e_j) = x^j e^i(e_j) = x^j \delta_j^i = x^i$ тул (1) ба (9)-ийг харгалзан дурын $F^k : X^k \to \mathbb{R}$ $k$-хэлбэрийг
+
+$$
+F^k = a_{i_1 \dots i_k} e^{i_1} \otimes \dots \otimes e^{i_k} \tag{10}
+$$
+
+хэлбэртэй бичиж болно.
+
+## 2. Сөрөг тэгш хэмт хэлбэрүүдийн алгебр
+
+Одоо $\mathscr{F}^k$ доторх *сөрөг тэгш хэмт (кососимметрик) $k$-хэлбэрүүдийн (skew-symmetric $k$-forms)* $\Omega^k$ дэд огторгуйг авч үзье; ө.х. ялгаатай дурын $i, j \in \{1, \dots, n\}$ индексүүдийн хувьд
+
+$$
+\omega(x_1, \dots, x_i, \dots, x_j, \dots, x_k) = -\omega(x_1, \dots, x_j, \dots, x_i, \dots, x_k)
+$$
+
+тэнцэтгэл биелж байвал $\omega \in \Omega^k$ гэнэ.
+
+Дурын $F^k \in \mathscr{F}^k$ хэлбэрээс дараах харьцаагаар тодорхойлогдох *альтернчлах (alternation)* $A : \mathscr{F}^k \to \Omega^k$ үйлдлийн тусламжтайгаар сөрөг тэгш хэмт хэлбэрийг гарган авч болно:
+
+$$
+AF^k(x_1, \dots, x_k) := \frac{1}{k!} F^k(x_{i_1}, \dots, x_{i_k}) \delta_{1 \dots k}^{i_1 \dots i_k}, \tag{11}
+$$
+
+үүнд
+
+$$
+\delta_{1 \dots k}^{i_1 \dots i_k} = \begin{cases}
+1, & \text{хэрэв } \begin{pmatrix} i_1 \dots i_k \\ 1 \dots k \end{pmatrix} \text{ сэлгэмэл тэгш бол}, \\
+-1, & \text{хэрэв } \begin{pmatrix} i_1 \dots i_k \\ 1 \dots k \end{pmatrix} \text{ сэлгэмэл сондгой бол}, \\
+0, & \text{хэрэв } \begin{pmatrix} i_1 \dots i_k \\ 1 \dots k \end{pmatrix} \text{ нь сэлгэмэл биш бол}.
+\end{cases}
+$$
+
+Хэрэв $F^k$ нь сөрөг тэгш хэмт хэлбэр бол (11)-ээс харахад $AF^k = F^k$ байна. Ийнхүү $A(AF^k) = AF^k$ байх ба хэрэв $\omega \in \Omega^k$ бол $A\omega = \omega$ болно. Тиймээс $A : \mathscr{F}^k \to \Omega^k$ нь $\mathscr{F}^k$-г $\Omega^k$ дээр бүхэлд нь буулгах буулгалт юм.
+
+(3), (4), (11) тодорхойлолтуудыг жишиж үзвэл
+
+$$
+A(F_1^k + F_2^k) = AF_1^k + AF_2^k, \tag{12}
+$$
+
+$$
+A(\lambda F^k) = \lambda AF^k \tag{13}
+$$
+
+болохыг гарган авна.
+
+**Жишээ 2.** (12), (13) харьцаануудыг харгалзсанаар (10) задаргаанаас
+
+$$
+AF^k = a_{i_1 \dots i_k} A(e^{i_1} \otimes \dots \otimes e^{i_k})
+$$
+
+болох нь мөрдөх тул $A(e^{i_1} \otimes \dots \otimes e^{i_k})$-г олох нь сонирхолтой юм.
+
+$e^i(x) = x^i$ гэдгийг тооцон (11) тодорхойлолтоос
+
+$$
+\begin{aligned}
+A(e^{j_1} \otimes \dots \otimes e^{j_k})(x_1, \dots, x_k) &= \frac{1}{k!} e^{j_1}(x_{i_1}) \cdot \dots \cdot e^{j_k}(x_{i_k}) \delta_{1 \dots k}^{i_1 \dots i_k} = \\
+&= \frac{1}{k!} x_{i_1}^{j_1} \cdot \dots \cdot x_{i_k}^{j_k} \delta_{1 \dots k}^{i_1 \dots i_k} = \frac{1}{k!} \begin{vmatrix}
+x_1^{j_1} & \dots & x_1^{j_k} \\
+\vdots & \ddots & \vdots \\
+x_k^{j_1} & \dots & x_k^{j_k}
+\end{vmatrix}
+\end{aligned} \tag{14}
+$$
+
+гэдгийг олно.
+
+Сөрөг тэгш хэмт хэлбэрүүдийн тензор үржвэр нь ерөнхийдөө аль хэдийн сөрөг тэгш хэмт хэлбэр байхаа больдог тул сөрөг тэгш хэмт хэлбэрүүдийн ангид тэдгээрийн *гадаад үржвэр (exterior product)* гэх дараах $\wedge$ үйлдлийг оруулдаг:
+
+$$
+\omega^k \wedge \omega^l := \frac{(k+l)!}{k!\, l!} A(\omega^k \otimes \omega^l). \tag{15}
+$$
+
+Ийнхүү $\omega^k \wedge \omega^l$ нь $k + l$ зэрэгтэй $\omega^{k+l}$ сөрөг тэгш хэмт хэлбэр болно.
+
+**Жишээ 3.** Жишээ 2-ын (14) үр дүнд тулгуурлан (15) тодорхойлолтоос бид
+
+$$
+e^{i_1} \wedge e^{i_2}(x_1, x_2) = \frac{2!}{1!\, 1!} A(e^{i_1} \otimes e^{i_2})(x_1, x_2) = \begin{vmatrix}
+e^{i_1}(x_1) & e^{i_2}(x_1) \\
+e^{i_1}(x_2) & e^{i_2}(x_2)
+\end{vmatrix} = \begin{vmatrix}
+x_1^{i_1} & x_1^{i_2} \\
+x_2^{i_1} & x_2^{i_2}
+\end{vmatrix} \tag{16}
+$$
+
+болохыг олно.
+
+**Жишээ 4.** Жишээ 3-т гарган авсан тэнцэтгэл, (14) харьцаа болон (11), (15) тодорхойлолтуудыг ашиглавал
+
+$$
+\begin{aligned}
+e^{i_1} \wedge (e^{i_2} \wedge e^{i_3})(x_1, x_2, x_3) &= \frac{(1+2)!}{1!\, 2!} A(e^{i_1} \otimes (e^{i_2} \wedge e^{i_3}))(x_1, x_2, x_3) = \\
+&= \frac{3!}{1!\, 2!} \cdot \frac{1}{3!} e^{i_1}(x_{j_1})(e^{i_2} \wedge e^{i_3})(x_{j_2}, x_{j_3}) \delta_{1\, 2\, 3}^{j_1 j_2 j_3} = \frac{1}{2!} x_{j_1}^{i_1} \begin{vmatrix}
+x_{j_2}^{i_2} & x_{j_2}^{i_3} \\
+x_{j_3}^{i_2} & x_{j_3}^{i_3}
+\end{vmatrix} \delta_{1\, 2\, 3}^{j_1 j_2 j_3} = \\
+&= x_1^{i_1} \begin{vmatrix}
+x_2^{i_2} & x_2^{i_3} \\
+x_3^{i_2} & x_3^{i_3}
+\end{vmatrix} - x_2^{i_1} \begin{vmatrix}
+x_1^{i_2} & x_1^{i_3} \\
+x_3^{i_2} & x_3^{i_3}
+\end{vmatrix} + x_3^{i_1} \begin{vmatrix}
+x_1^{i_2} & x_1^{i_3} \\
+x_2^{i_2} & x_2^{i_3}
+\end{vmatrix} = \begin{vmatrix}
+x_1^{i_1} & x_1^{i_2} & x_1^{i_3} \\
+x_2^{i_1} & x_2^{i_2} & x_2^{i_3} \\
+x_3^{i_1} & x_3^{i_2} & x_3^{i_3}
+\end{vmatrix}
+\end{aligned}
+$$
+
+гэж бичиж болно.
+
+Төстэй тооцоо нь
+
+$$
+e^{i_1} \wedge (e^{i_2} \wedge e^{i_3}) = (e^{i_1} \wedge e^{i_2}) \wedge e^{i_3} \tag{17}
+$$
+
+болохыг харуулна.
+
+Тодорхойлогчийг баганаар нь задлах замаар индукцийн зарчмыг ашиглан
+
+$$
+e^{i_1} \wedge \dots \wedge e^{i_k}(x_1, \dots, x_k) = \begin{vmatrix}
+e^{i_1}(x_1) & \dots & e^{i_k}(x_1) \\
+\vdots & \ddots & \vdots \\
+e^{i_1}(x_k) & \dots & e^{i_k}(x_k)
+\end{vmatrix} \tag{18}
+$$
+
+гэж дүгнэх бөгөөд хийсэн тооцоонуудаас харахад (18) томьёо нь дурын 1-хэлбэр $e^{i_1}, \dots, e^{i_k}$-ийн хувьд (заавал $X^*$ огторгуйн базис хэлбэрүүд байх албагүй) хүчинтэй байна.
+
+Хэлбэрүүдийн тензор үржвэр ба альтернчлах үйлдлийн дээр дурдсан чанаруудыг харгалзан сөрөг тэгш хэмт хэлбэрүүдийн гадаад үржвэрийн дараах чанаруудыг гарган авна:
+
+$$
+(\omega_1^k + \omega_2^k) \wedge \omega^l = \omega_1^k \wedge \omega^l + \omega_2^k \wedge \omega^l, \tag{19}
+$$
+
+$$
+(\lambda \omega^k) \wedge \omega^l = \lambda(\omega^k \wedge \omega^l), \tag{20}
+$$
+
+$$
+\omega^k \wedge \omega^l = (-1)^{kl} \omega^l \wedge \omega^k, \tag{21}
+$$
+
+$$
+(\omega^k \wedge \omega^l) \wedge \omega^m = \omega^k \wedge (\omega^l \wedge \omega^m). \tag{22}
+$$
+
+$\blacktriangleleft$ (19), (20) тэнцэтгэлүүд нь (6)—(8) ба (12), (13) харьцаануудаас мөрдөх нь илэрхий.
+
+(10)—(14) болон (17) харьцаануудаас дурын сөрөг тэгш хэмт $\omega = a_{i_1 \dots i_k} e^{i_1} \otimes \dots \otimes e^{i_k}$ хэлбэрийн хувьд
+
+$$
+\omega = A\omega = a_{i_1 \dots i_k} A(e^{i_1} \otimes \dots \otimes e^{i_k}) = \frac{1}{k!} a_{i_1 \dots i_k} e^{i_1} \wedge \dots \wedge e^{i_k}
+$$
+
+болохыг гарган авна.
+
+Нэгэнт батлагдсан (19), (20) тэнцэтгэлүүдийг ашиглавал одоо (21), (22) тэнцэтгэлүүдийг батлахын тулд тэдгээрийг зөвхөн $e^{i_1} \wedge \dots \wedge e^{i_k}$ хэлбэрийн хэлбэрүүдийн хувьд шалгахад л хангалттай.
+
+Ийм хэлбэрүүдийн хувьд (22) *ассоциатив чанар (associativity)* нь (17) тэнцэтгэлээр аль хэдийн тогтоогдсон.
+
+Харин (18) тэнцэтгэл болон тодорхойлогчийн чанаруудаас заасан тусгай хэлбэрүүдийн хувьд (21) харьцаа шууд мөрдөнө. $\blacktriangleright$
+
+Үүний зэрэгцээ бид дурын $\omega \in \Omega^k$ хэлбэрийг
+
+$$
+\omega = \sum_{1 \leqslant i_1 < \dots < i_k \leqslant n} a_{i_1 \dots i_k} e^{i_1} \wedge \dots \wedge e^{i_k} \tag{23}
+$$
+
+хэлбэрээр илэрхийлж болохыг харууллаа.
+
+Ийнхүү $X$ вектор огторгуй дээрх сөрөг тэгш хэмт хэлбэрүүдийн $\Omega = \{\Omega^k\}$ олонлог нь (3), (4) шугаман үйлдлүүд болон (15) гадаад үржүүлэх үйлдлийн хувьд $\Omega = \bigoplus_{k=0}^{\dim X} \Omega^k$ градуирлагдсан алгебр болно. $\Omega$ дээрх шугаман үйлдлүүд нь $\Omega^k$ шугаман огторгуй бүрийн хүрээнд хийгдэх бөгөөд хэрэв $\omega^k \in \Omega^k$, $\omega^l \in \Omega^l$ бол $\omega^k \wedge \omega^l \in \Omega^{k+l}$ байна.
+
+$\bigoplus \Omega^k$ шулуун нийлбэрт нийлбэрчлэлт нь тэгээс $X$ огторгуйн хэмжээс хүртэл явагдана, учир нь зэрэг нь $X$ шугаман огторгуйн хэмжээсээс их байх $\omega^k : X^k \to \mathbb{R}$ сөрөг тэгш хэмт хэлбэрүүд нь зайлшгүй адилтгалаар тэгтэй тэнцүү байдаг нь (21) харьцаанаас (эсвэл (23) ба (18) харьцаануудаас) харагдана.
+
+## 3. Шугаман огторгуйн шугаман буулгалтууд ба хосмог огторгуйн хосмог буулгалтууд
+
+$X$ ба $Y$ нь бодит тоонуудын $\mathbb{R}$ талбар дээрх (эсвэл $X$ ба $Y$-ийн хувьд нэг ижил өөр дурын талбар дээрх) шугаман огторгуйнууд бөгөөд $l : X \to Y$ нь $X$-ийг $Y$-т буулгах *шугаман буулгалт (linear mapping)* байг; ө.х. дурын $x, x_1, x_2 \in X$ болон дурын $\lambda \in \mathbb{R}$ тооны хувьд
+
+$$
+l(x_1 + x_2) = l(x_1) + l(x_2) \quad \text{ба} \quad l(\lambda x) = \lambda l(x) \tag{24}
+$$
+
+биелнэ.
+
+$l : X \to Y$ шугаман буулгалт нь $Y$ дээр өгөгдсөн олон шугаман хэлбэрүүдийн $\mathscr{F}_Y$ олонлогийг ижил төстэй $\mathscr{F}_X$ олонлогт буулгах түүнтэй *хосмог буулгалт (adjoint / pullback mapping)* $l^* : \mathscr{F}_Y \to \mathscr{F}_X$-ийг зүй ёсоор үүсгэнэ. Хэрэв $F_Y^k$ нь $Y$ дээрх $k$-хэлбэр бол тодорхойлолт ёсоор
+
+$$
+(l^* F_Y^k)(x_1, \dots, x_k) := F_Y^k(lx_1, \dots, lx_k) \tag{25}
+$$
+
+байна.
+
+(24) ба (25)-аас харахад $l^* F_Y^k$ нь $X$ огторгуй дээрх $F_X^k$ $k$-хэлбэр болно, ө.х. $l^*(\mathscr{F}_Y^k) \subset \mathscr{F}_X^k$. Түүгээр ч үл барам, хэрэв $F_Y^k$ хэлбэр сөрөг тэгш хэмт байсан бол $(l^* F_Y^k) = F_X^k$ хэлбэр мөн адил сөрөг тэгш хэмт байна, ө.х. $l^*(\Omega_Y^k) \subset \Omega_X^k$. $\mathscr{F}_Y^k$ эсвэл $\Omega_Y^k$ шугаман огторгуй бүрийн хүрээнд $l^*$ буулгалт нь шугаман болох нь илэрхий, ө.х.
+
+$$
+l^*(F_1^k + F_2^k) = l^* F_1^k + l^* F_2^k \quad \text{ба} \quad l^*(\lambda F^k) = \lambda l^* F^k. \tag{26}
+$$
+
+Одоо (25) тодорхойлолтыг хэлбэрүүдийн тензор үржвэр, альтернчлах үйлдэл болон гадаад үржвэрийн (5), (11), (15) тодорхойлолтуудтай жишиж үзвэл
+
+$$
+l^*(F^p \otimes F^q) = (l^* F^p) \otimes (l^* F^q), \tag{27}
+$$
+
+$$
+l^*(AF^p) = A(l^* F^p), \tag{28}
+$$
+
+$$
+l^*(\omega^p \wedge \omega^q) = (l^* \omega^p) \wedge (l^* \omega^q) \tag{29}
+$$
+
+болохыг дүгнэнэ.
+
+**Жишээ 5.** $e_1, \dots, e_m$ нь $X$-ийн базис, $\tilde{e}_1, \dots, \tilde{e}_n$ нь $Y$-ийн базис, харин $l(e_i) = c_i^j \tilde{e}_j$, $i \in \{1, \dots, m\}$, $j \in \{1, \dots, n\}$ байг. Хэрэв $F_Y^k$ $k$-хэлбэр $\tilde{e}_1, \dots, \tilde{e}_n$ базист
+
+$$
+F_Y^k(y_1, \dots, y_k) = b_{j_1 \dots j_k} y_1^{j_1} \cdot \dots \cdot y_k^{j_k}
+$$
+
+координатын илэрхийлэлтэй (үүнд $b_{j_1 \dots j_k} = F_Y^k(\tilde{e}_{j_1}, \dots, \tilde{e}_{j_k})$) бол
+
+$$
+(l^* F_Y^k)(x_1, \dots, x_k) = a_{i_1 \dots i_k} x_1^{i_1} \cdot \dots \cdot x_k^{i_k}
+$$
+
+байх ба энд $a_{i_1 \dots i_k} = b_{j_1 \dots j_k} c_{i_1}^{j_1} \cdot \dots \cdot c_{i_k}^{j_k}$ байна, учир нь
+
+$$
+\begin{aligned}
+a_{i_1 \dots i_k} &=: (l^* F_Y^k)(e_{i_1}, \dots, e_{i_k}) := F_Y^k(le_{i_1}, \dots, le_{i_k}) = \\
+&= F_Y^k(c_{i_1}^{j_1} \tilde{e}_{j_1}, \dots, c_{i_k}^{j_k} \tilde{e}_{j_k}) = F_Y^k(\tilde{e}_{j_1}, \dots, \tilde{e}_{j_k}) c_{i_1}^{j_1} \cdot \dots \cdot c_{i_k}^{j_k}.
+\end{aligned}
+$$
+
+**Жишээ 6.** $e^1, \dots, e^m$ ба $\tilde{e}^1, \dots, \tilde{e}^n$ нь $X^*, Y^*$ хосмог огторгуйнуудын жишээ 5-д заасан $X$ ба $Y$ огторгуйнуудын базисуудтай харгалзан харилцан (буюу хосмог) базисууд байг. Жишээ 5-ын нөхцөлд бид
+
+$$
+\begin{aligned}
+(l^* \tilde{e}^j)(x) &= (l^* \tilde{e}^j)(x^i e_i) = \tilde{e}^j(x^i l e_i) = x^i \tilde{e}^j(c_i^k \tilde{e}_k) = \\
+&= x^i c_i^k \tilde{e}^j(\tilde{e}_k) = x^i c_i^k \delta_k^j = c_i^j x^i = c_i^j e^i(x)
+\end{aligned}
+$$
+
+болохыг гарган авна.
+
+**Жишээ 7.** Жишээ 6-гийн тэмдэглэгээг хадгалж, (22), (29) харьцаануудыг харгалзвал одоо бид
+
+$$
+\begin{aligned}
+l^*(\tilde{e}^{j_1} \wedge \dots \wedge \tilde{e}^{j_k}) &= l^* \tilde{e}^{j_1} \wedge \dots \wedge l^* \tilde{e}^{j_k} = (c_{i_1}^{j_1} e^{i_1}) \wedge \dots \wedge (c_{i_k}^{j_k} e^{i_k}) = \\
+&= c_{i_1}^{j_1} \cdot \dots \cdot c_{i_k}^{j_k} e^{i_1} \wedge \dots \wedge e^{i_k} = \sum_{1 \leqslant i_1 < \dots < i_k \leqslant m} \begin{vmatrix}
+c_{i_1}^{j_1} & \dots & c_{i_1}^{j_k} \\
+\vdots & \ddots & \vdots \\
+c_{i_k}^{j_1} & \dots & c_{i_k}^{j_k}
+\end{vmatrix} e^{i_1} \wedge \dots \wedge e^{i_k}
+\end{aligned}
+$$
+
+болохыг гарган авна.
+
+(26) тэнцэтгэлүүдийг анхааран үзвэл үүнээс ерөнхийдөө
+
+$$
+\begin{aligned}
+l^*\Biggl(\sum_{1 \leqslant j_1 < \dots < j_k \leqslant n} b_{j_1 \dots j_k} \tilde{e}^{j_1} \wedge \dots \wedge \tilde{e}^{j_k}\Biggr) &= \\
+= \sum_{\substack{1 \leqslant i_1 < \dots < i_k \leqslant m \\ 1 \leqslant j_1 < \dots < j_k \leqslant n}} b_{j_1 \dots j_k} &\begin{vmatrix}
+c_{i_1}^{j_1} & \dots & c_{i_1}^{j_k} \\
+\vdots & \ddots & \vdots \\
+c_{i_k}^{j_1} & \dots & c_{i_k}^{j_k}
+\end{vmatrix} e^{i_1} \wedge \dots \wedge e^{i_k} = \\
+&= \sum_{1 \leqslant i_1 < \dots < i_k \leqslant m} a_{i_1 \dots i_k} e^{i_1} \wedge \dots \wedge e^{i_k}
+\end{aligned}
+$$
+
+болох дүгнэлтийг хийж болно.
+
+## Бодлого ба дасгалууд
+
+**1.** Ерөнхийдөө дараах нь биелэхийг жишээнүүд дээр харуул:
+
+a) $F^k \otimes F^l \neq F^l \otimes F^k$;
+
+b) $A(F^k \otimes F^l) \neq AF^k \otimes AF^l$;
+
+c) хэрэв $F^k, F^l \in \Omega$ бол $F^k \otimes F^l \in \Omega$ байх албагүй.
+
+**2.** a) Хэрэв $e_1, \dots, e_n$ нь $X$ шугаман огторгуйн базис, харин $X$ дээрх шугаман функцүүд болох $e^1, \dots, e^n$ (ө.х. $X$-тэй хосмог $X^*$ огторгуйн элементүүд) нь $e^j(e_i) = \delta_i^j$ байдаг бол $e^1, \dots, e^n$ нь $X^*$-ийн базис болохыг харуул.
+
+b) $e^{i_1} \otimes \dots \otimes e^{i_k}$ хэлбэрийн $k$-хэлбэрүүдээс $\mathscr{F}^k = \mathscr{F}^k(X)$ огторгуйн базис байгуулж болохыг шалгаад, $\dim X = n$ гэдгийг мэдэж байгаа үед энэ огторгуйн хэмжээсийг ($\dim \mathscr{F}^k$) ол.
+
+c) $e^{i_1} \wedge \dots \wedge e^{i_k}$ хэлбэрийн хэлбэрүүдээс $\Omega^k = \Omega^k(X)$ огторгуйн базис байгуулж болохыг шалгаад, $\dim X = n$ гэдгийг мэдэж байгаа үед $\dim \Omega^k$-г ол.
+
+d) Хэрэв $\Omega = \bigoplus_{k=0}^{k=n} \Omega^k$ бол $\dim \Omega = 2^n$ болохыг харуул.
+
+**3.** $X$ шугаман огторгуй ба $P$ талбар дээрх *гадаад (Грассманы[^1]) алгебр (exterior (Grassmann) algebra)* $G$-г ($G$ доторх үржүүлэх үйлдлийн $\wedge$ тэмдэгтэй уялдуулан ихэвчлэн $\bigwedge(X)$ тэмдгээр тэмдэглэдэг) дараах шинж чанаруудыг хангах $1$ нэгжтэй ассоциатив алгебр гэж тодорхойлдог:
+
+$1^\circ$ $G$ нь $1$ нэгж ба $X$-ээр үүсгэгдэнэ, ө.х. $1$ ба $X$-ийг агуулсан $G$-ийн дурын *дэд алгебр (subalgebra)* нь $G$-тэй давхцана;
+
+$2^\circ$ дурын $x \in X$ векторын хувьд $x \wedge x = 0$;
+
+$3^\circ$ $\dim G = 2^{\dim X}$.
+
+[^1]: Х. Грассман (1809—1877) — Германы математикч, физикч, хэл шинжээч; түүнд тухайлбал олон хэмжээст шугаман ба Евклидийн вектор огторгуйнуудын сургаалын анхны системтэй байгуулалт, мөн векторуудын скаляр үржвэрийн тодорхойлолт өөрөө харьяалагддаг.
+
+a) Хэрэв $e_1, \dots, e_n$ нь $X$-ийн базис бол $I = \{i_1 < \dots < i_k\} \subset \{1, 2, \dots, n\}$ байх $e_{i_1} \wedge \dots \wedge e_{i_k} =: e_I$ хэлбэрийн $G$-ийн $1, e_1, \dots, e_n, e_1 \wedge e_2, \dots, e_{n-1} \wedge e_n, \dots, e_1 \wedge \dots \wedge e_n$ элементүүдийн цуглуулга $G$-ийн базис үүсгэнэ гэдгийг харуул.
+
+b) a)-д гарган авсан үр дүнгээс үндэслэн $G = \bigwedge(X)$ алгебрын дараах формал байгуулалтыг хийж болно.
+
+$\{1, 2, \dots, n\}$ олонлогийн a)-д заасан $I = \{i_1, \dots, i_k\}$ дэд олонлогуудад харгалзуулан ($e_{\{i\}}$-г $e_i$-тэй, харин $e_\varnothing$-г $1$-тэй адилтгаж) $e_I$ формал элементүүдийг үүсгээд, тэдгээрийг $P$ талбар дээрх $G$ шугаман огторгуйн базис болгон авъя. $G$ доторх үржүүлэх үйлдлийг
+
+$$
+\left(\sum_I a_I e_I\right)\left(\sum_J b_J e_J\right) = \sum_{I, J} a_I b_J \varepsilon(I, J) e_{I \cup J}
+$$
+
+томьёогоор тодорхойлъё, үүнд $\varepsilon(I, J) = \operatorname{sgn} \prod_{i \in I, \, j \in J} (j - i)$. Ингэхэд Грассманы $\bigwedge(X)$ алгебр гарган авна гэдгийг шалга.
+
+c) $\bigwedge(X)$ алгебрын ганц оршин байх чанарыг (*изоморфизмын нарийвчлалтайгаар (up to isomorphism)*) батал.
+
+d) $\bigwedge(X)$ алгебр нь $\bigwedge(X) = \bigoplus_{k=0}^{k=n} \bigwedge^k(X)$ байдлаар градуирлагдсан болохыг харуул, үүнд $\bigwedge^k(X)$ нь $e_{i_1} \wedge \dots \wedge e_{i_k}$ хэлбэрийн элементүүдийн *шугаман бүрхүүл (linear span)*; энэ үед хэрэв $a \in \bigwedge^p(X)$, харин $b \in \bigwedge^q(X)$ бол $a \wedge b \in \bigwedge^{p+q}(X)$ байна. Мөн $a \wedge b = (-1)^{pq} b \wedge a$ болохыг шалга.
+
+**4.** $A : X \to Y$ нь $X$ огторгуйг $Y$ огторгуйд буулгах шугаман буулгалт байг.
+
+$X$-тэй адилтгагдах $\bigwedge^1(X) \subset \bigwedge(X)$ дэд огторгуй дээр $A$-тай давхцах, $\bigwedge(X)$-ийг $\bigwedge(Y)$-д буулгах цорын ганц $\bigwedge(A) : \bigwedge(X) \to \bigwedge(Y)$ *гомоморфизм (homomorphism)* оршин байдгийг харуул.
+
+b) $\bigwedge(A)$ гомоморфизм нь $\bigwedge^k(X)$-ийг $\bigwedge^k(Y)$ рүү шилжүүлдэг болохыг харуул. $\bigwedge(A)$-ийн $\bigwedge^k(X)$ дээрх нарийсгалыг $\bigwedge^k(A)$-аар тэмдэглэдэг.
+
+c) $\{e_i; \, i = 1, \dots, m\}$ нь $X$-ийн базис, харин $\{e_j; \, j = 1, \dots, n\}$ нь $Y$-ийн базис бөгөөд эдгээр базисуудад $A$ операторт $(a_j^i)$ матриц харгалздаг байг. Хэрэв $\{e_I; \, I \subset \{1, \dots, m\}\}$, $\{e_J; \, J \subset \{1, \dots, n\}\}$ нь $\bigwedge(X)$ ба $\bigwedge(Y)$ огторгуйнуудын харгалзах базисууд бол $\bigwedge^k(A)$ операторын матриц нь $\operatorname{card} I = \operatorname{card} J = k$ байх $i \in I$, $j \in J$ индексүүдийн хувьд $a_J^I = \det(a_j^i)$ хэлбэртэй болохыг харуул.
+
+d) Хэрэв $A : X \to Y$, $B : Y \to Z$ нь шугаман операторууд бол $\bigwedge(B \circ A) = \bigwedge(B) \circ \bigwedge(A)$ тэнцэтгэл биелэхийг шалга.

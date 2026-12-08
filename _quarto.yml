@@ -1,0 +1,116 @@
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: "Математик анализ. II дэвтэр"
+  subtitle: "В. А. Зорич — Математический анализ. Часть II (9 дахь хэвлэл, 2019)"
+  author: "В. А. Зорич (V. A. Zorich)"
+  date: "2026-12-07"
+  chapters:
+    - index.qmd
+    - prefaces.qmd
+    - part: "IX бүлэг. Тасралтгүй буулгалтууд (ерөнхий онол)"
+      chapters:
+        - ch09-s01.qmd
+        - ch09-s02.qmd
+        - ch09-s03.qmd
+        - ch09-s04.qmd
+        - ch09-s05.qmd
+        - ch09-s06.qmd
+        - ch09-s07.qmd
+    - part: "X бүлэг. Дифференциал тоолол (ерөнхий онол)"
+      chapters:
+        - ch10-s01.qmd
+        - ch10-s02.qmd
+        - ch10-s03.qmd
+        - ch10-s04.qmd
+        - ch10-s05.qmd
+        - ch10-s06.qmd
+        - ch10-s07.qmd
+    - part: "XI бүлэг. Олон давхар интеграл"
+      chapters:
+        - ch11-s01.qmd
+        - ch11-s02.qmd
+        - ch11-s03.qmd
+        - ch11-s04.qmd
+        - ch11-s05.qmd
+        - ch11-s06.qmd
+    - part: "XII бүлэг. Rⁿ дэх гадаргуу ба дифференциал хэлбэрүүд"
+      chapters:
+        - ch12-s01.qmd
+        - ch12-s02.qmd
+        - ch12-s03.qmd
+        - ch12-s04.qmd
+        - ch12-s05.qmd
+    - part: "XIII бүлэг. Муруй ба гадаргуугийн интегралууд"
+      chapters:
+        - ch13-s01.qmd
+        - ch13-s02.qmd
+        - ch13-s03.qmd
+    - part: "XIV бүлэг. Вектор анализ ба орны онолын элементүүд"
+      chapters:
+        - ch14-s01.qmd
+        - ch14-s02.qmd
+        - ch14-s03.qmd
+        - ch14-s04.qmd
+    - part: "XV бүлэг. Олон янз дээрх дифференциал хэлбэрүүдийн интегралчлал"
+      chapters:
+        - ch15-s01.qmd
+        - ch15-s02.qmd
+        - ch15-s03.qmd
+        - ch15-s04.qmd
+    - part: "XVI бүлэг. Жигд нийлэлт ба функцийн цуваа, бүл дээрх үйлдлүүд"
+      chapters:
+        - ch16-s01.qmd
+        - ch16-s02.qmd
+        - ch16-s03.qmd
+        - ch16-s04.qmd
+    - part: "XVII бүлэг. Параметрээс хамаарсан интегралууд"
+      chapters:
+        - ch17-s01.qmd
+        - ch17-s02.qmd
+        - ch17-s03.qmd
+        - ch17-s04.qmd
+        - ch17-s05.qmd
+    - part: "XVIII бүлэг. Фурьегийн цуваа ба Фурьегийн хувиргалт"
+      chapters:
+        - ch18-s01.qmd
+        - ch18-s02.qmd
+        - ch18-s03.qmd
+    - part: "XIX бүлэг. Асимптотик задлалууд"
+      chapters:
+        - ch19-s01.qmd
+        - ch19-s02.qmd
+    - part: "Шалгалтын асуултууд ба Хавсралтууд"
+      chapters:
+        - exam-questions.qmd
+        - app01-series-as-tool.qmd
+        - app02-change-of-vars.qmd
+        - app03-high-dim-geom.qmd
+        - app04-thermodynamics.qmd
+        - app05-curvilinear-ops.qmd
+        - app06-newton-leibniz.qmd
+        - references.qmd
+        - notation.qmd
+
+crossref:
+  fig-title: "Зураг"
+  tbl-title: "Хүснэгт"
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    html-math-method: mathjax
+  pdf:
+    documentclass: scrreprt
+    pdf-engine: xelatex
+    mainfont: "Times New Roman"
+    sansfont: "Arial"
+    monofont: "Consolas"
+    toc: true
+    number-sections: false

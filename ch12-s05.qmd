@@ -1,0 +1,711 @@
+# § 5. Дифференциал хэлбэрийн тухай анхан шатны мэдэгдэхүүн
+
+XV бүлэгт нарийвчлан авч үзэх онолын байгуулалтуудын нарийн ширийн зүйлд бус, харин алгоритмын боломжуудад нь гол анхаарлаа хандуулан *дифференциал хэлбэрүүдийн (differential forms)* эвтэйхэн математик аппаратын тухай анхны төсөөллийг одоо өгье.
+
+## 1. Дифференциал хэлбэр, тодорхойлолт ба жишээнүүд
+
+Алгебрын хичээлээс уншигчид *шугаман хэлбэр (linear form)* гэдэг ойлголт сайн танил бөгөөд бид ч дифференциал тооллыг байгуулахдаа энэ ойлголтыг хэдийн өргөнөөр ашигласан билээ. Тэнд голчлон *тэгш хэмт хэлбэрүүд (symmetric forms)* тааралдаж байсан. Харин энд *сөрөг тэгш хэмт буюу кососимметрик (антисимметрик) хэлбэрүүдийн (skew-symmetric / antisymmetric forms)* тухай яригдах болно.
+
+$X$ шугаман огторгуйн векторуудын эрэмбэлэгдсэн $\boldsymbol{\xi}_1, \dots, \boldsymbol{\xi}_k$ цуглуулга дээр тодорхойлогдсон, $Y$ шугаман огторгуйд утга авдаг $k$ зэрэг буюу эрэмбийн $L : X^k \to Y$ хэлбэр нь өөрийн дурын хос аргументын байрыг солиход тэмдэг нь эсрэгээр өөрчлөгддөг бол, ө.х.
+
+$$
+L(\boldsymbol{\xi}_1, \dots, \boldsymbol{\xi}_i, \dots, \boldsymbol{\xi}_j, \dots, \boldsymbol{\xi}_k) = -L(\boldsymbol{\xi}_1, \dots, \boldsymbol{\xi}_j, \dots, \boldsymbol{\xi}_i, \dots, \boldsymbol{\xi}_k)
+$$
+
+бол түүнийг *сөрөг тэгш хэмт (кососимметрик, антисимметрик)* хэлбэр гэж нэрлэдгийг сануулъя.
+
+Тухайлбал, хэрэв $\boldsymbol{\xi}_i = \boldsymbol{\xi}_j$ бол үлдсэн векторуудаас үл хамааран хэлбэрийн утга тэгтэй тэнцүү байна.
+
+**Жишээ 1.** $\mathbb{R}^3$ огторгуйн векторуудын $[\boldsymbol{\xi}_1, \boldsymbol{\xi}_2]$ вектор үржвэр нь $\mathbb{R}^3$ шугаман огторгуйд утгатай *хос шугаман (bilinear)* сөрөг тэгш хэмт хэлбэр юм.
+
+**Жишээ 2.** § 4-ийн (1) томьёогоор тодорхойлогдсон $\mathbb{R}^k$ огторгуйн $\boldsymbol{\xi}_1, \dots, \boldsymbol{\xi}_k$ векторууд дээр татагдсан параллелепипедийн чиглүүлэгдсэн $V(\boldsymbol{\xi}_1, \dots, \boldsymbol{\xi}_k)$ эзлэхүүн нь $\mathbb{R}^k$ дахь бодит утгатай сөрөг тэгш хэмт $k$-хэлбэр болно.
+
+Хэдийгээр доор өгүүлэх бүх зүйл илүү ерөнхий нөхцөлд, жишээлбэл $Y$ нь комплекс тоонуудын $\mathbb{C}$ талбар байх үед ч хүчинтэй боловч бид одоохондоо бодит утгатай хэлбэрүүдийг ($Y = \mathbb{R}$ тохиолдлыг) сонирхох болно.
+
+Ижил зэрэгтэй сөрөг тэгш хэмт хэлбэрүүдийн шугаман комбинац нь мөн л сөрөг тэгш хэмт хэлбэр байх бөгөөд өөрөөр хэлбэл ижил зэрэгтэй сөрөг тэгш хэмт хэлбэрүүд шугаман огторгуй үүсгэнэ.
+
+Түүнчлэн алгебрт сөрөг тэгш хэмт хэлбэрүүдийн (харгалзан $p$ ба $q$ зэрэгтэй) эрэмбэлэгдсэн $A^p, B^q$ хосод $p + q$ зэрэгтэй $A^p \wedge B^q$ сөрөг тэгш хэмт хэлбэрийг харгалзуулах *гадаад үржүүлэх (exterior multiplication)* $\wedge$ үйлдлийг оруулдаг. Энэ үйлдэл нь
+
+- *ассоциатив (associative)*: $(A^p \wedge B^q) \wedge C^r = A^p \wedge (B^q \wedge C^r)$,
+- *дистрибутив (distributive)*: $(A^p + B^p) \wedge C^q = A^p \wedge C^q + B^p \wedge C^q$,
+- *сөрөг коммутатив (skew-commutative)*: $A^p \wedge B^q = (-1)^{pq} B^q \wedge A^p$
+
+чанартай. Тухайлбал, $A$ ба $B$ 1-хэлбэрүүдийн тухай яригдаж байгаа бол үйлдлийн $A \wedge B = -B \wedge A$ *антикоммутатив (anticommutative)* чанар биелэх ба энэ нь жишээ 1-д дурдсан вектор үржвэрийн антикоммутатив чанартай төстэй бөгөөд хэлбэрүүдийн гадаад үржвэр нь чухамдаа түүний өргөтгөл юм.
+
+Гадаад үржвэрийн ерөнхий тодорхойлолтын нарийн ширийн зүйлд оролгүйгээр энэ үйлдлийн дээр дурдсан чанаруудыг одоохондоо анхааралдаа авч, $L_1, \dots, L_k \in \mathscr{L}(\mathbb{R}^n, \mathbb{R})$ 1-хэлбэрүүдийн гадаад үржвэрийн тохиолдолд үр дүн болох $L_1 \wedge \dots \wedge L_k$ нь $\boldsymbol{\xi}_1, \dots, \boldsymbol{\xi}_k \in \mathbb{R}^n$ векторуудын цуглуулга дээр
+
+$$
+L_1 \wedge \dots \wedge L_k(\boldsymbol{\xi}_1, \dots, \boldsymbol{\xi}_k) = \begin{vmatrix}
+L_1(\boldsymbol{\xi}_1) & \dots & L_k(\boldsymbol{\xi}_1) \\
+\vdots & \ddots & \vdots \\
+L_1(\boldsymbol{\xi}_k) & \dots & L_k(\boldsymbol{\xi}_k)
+\end{vmatrix} = \det\bigl(L_j(\boldsymbol{\xi}_i)\bigr) \tag{1}
+$$
+
+утга авдаг $k$-хэлбэр болохыг тэмдэглэе.
+
+Хэрэв (1) харьцааг түүний зүүн талын тодорхойлолт болгон авбал тодорхойлогчийн чанаруудаас $A, B, C$ шугаман 1-хэлбэрүүдийн хувьд үнэхээр $A \wedge B = -B \wedge A$ ба $(A + B) \wedge C = A \wedge C + B \wedge C$ болох нь хялбархан мөрдөнө.
+
+Цаашид хэрэгтэй болох хэдэн жишээг авч үзье.
+
+**Жишээ 3.** $\pi^i \in \mathscr{L}(\mathbb{R}^n, \mathbb{R})$, $i = 1, \dots, n$ нь *проекторууд (projectors)* байг. Нарийвчилбал, $\pi^i : \mathbb{R}^n \to \mathbb{R}$ шугаман функц нь дурын $\boldsymbol{\xi} = (\xi^1, \dots, \xi^n) \in \mathbb{R}^n$ вектор дээр энэ векторын харгалзах координатын тэнхлэг дээрх проекцын $\pi^i(\boldsymbol{\xi}) = \xi^i$ утгыг авдаг гэе. Тэгвэл (1) томьёоны дагуу бид
+
+$$
+\pi^{i_1} \wedge \dots \wedge \pi^{i_k}(\boldsymbol{\xi}_1, \dots, \boldsymbol{\xi}_k) = \begin{vmatrix}
+\xi_1^{i_1} & \dots & \xi_1^{i_k} \\
+\vdots & \ddots & \vdots \\
+\xi_k^{i_1} & \dots & \xi_k^{i_k}
+\end{vmatrix} \tag{2}
+$$
+
+гарган авна.
+
+**Жишээ 4.** Евклидийн $\mathbb{R}^3$ огторгуйн $\boldsymbol{\xi}_1 = (\xi_1^1, \xi_1^2, \xi_1^3)$, $\boldsymbol{\xi}_2 = (\xi_2^1, \xi_2^2, \xi_2^3)$ векторуудын $[\boldsymbol{\xi}_1, \boldsymbol{\xi}_2]$ вектор үржвэрийн Декартын координатууд нь мэдэгдэж байгаачлан
+
+$$
+[\boldsymbol{\xi}_1, \boldsymbol{\xi}_2] = \left( \begin{vmatrix} \xi_1^2 & \xi_1^3 \\ \xi_2^2 & \xi_2^3 \end{vmatrix}, \, \begin{vmatrix} \xi_1^3 & \xi_1^1 \\ \xi_2^3 & \xi_2^1 \end{vmatrix}, \, \begin{vmatrix} \xi_1^1 & \xi_1^2 \\ \xi_2^1 & \xi_2^2 \end{vmatrix} \right)
+$$
+
+тэнцэтгэлээр тодорхойлогддог.
+
+Тиймээс жишээ 3-ын үр дүнгийн дагуу
+
+$$
+\begin{aligned}
+\pi^1([\boldsymbol{\xi}_1, \boldsymbol{\xi}_2]) &= \pi^2 \wedge \pi^3(\boldsymbol{\xi}_1, \boldsymbol{\xi}_2), \\
+\pi^2([\boldsymbol{\xi}_1, \boldsymbol{\xi}_2]) &= \pi^3 \wedge \pi^1(\boldsymbol{\xi}_1, \boldsymbol{\xi}_2), \\
+\pi^3([\boldsymbol{\xi}_1, \boldsymbol{\xi}_2]) &= \pi^1 \wedge \pi^2(\boldsymbol{\xi}_1, \boldsymbol{\xi}_2)
+\end{aligned}
+$$
+
+гэж бичиж болно.
+
+**Жишээ 5.** $f : D \to \mathbb{R}$ нь ямар нэгэн $D \subset \mathbb{R}^n$ мужид тодорхойлогдсон бөгөөд $x_0 \in D$ цэгт дифференциалчлагдах функц байг. Мэдэгдэж байгаачлан цэг дээрх функцийн $df(x_0)$ дифференциал нь энэ цэгээс шилжих $\boldsymbol{\xi}$ шилжилтийн векторууд дээр, нарийвчилбал авч буй цэг дээр $D$-д ($\mathbb{R}^n$-д) *шүргэх $TD_{x_0}$ огторгуйн (tangent space)* векторууд дээр тодорхойлогдсон шугаман функц юм. Хэрэв $x^1, \dots, x^n$ нь $\mathbb{R}^n$ дэх координатууд, харин $\boldsymbol{\xi} = (\xi^1, \dots, \xi^n)$ бол
+
+$$
+df(x_0)(\boldsymbol{\xi}) = \frac{\partial f}{\partial x^1}(x_0)\xi^1 + \dots + \frac{\partial f}{\partial x^n}(x_0)\xi^n = D_{\boldsymbol{\xi}} f(x_0)
+$$
+
+гэдгийг сануулъя.
+
+Тухайлбал, $dx^i(\boldsymbol{\xi}) = \xi^i$ буюу илүү албан ёсоор $dx^i(x_0)(\boldsymbol{\xi}) = \xi^i$. Хэрэв $f_1, \dots, f_k$ нь $D$-д тодорхойлогдсон бөгөөд $x_0 \in D$ цэгт дифференциалчлагдах бодит утгатай функцүүд бол (1) томьёоны дагуу $x_0$ цэг дээр $TD_{x_0}$[^1] огторгуйн $\boldsymbol{\xi}_1, \dots, \boldsymbol{\xi}_k$ векторуудын цуглуулга дээр
+
+$$
+df_1 \wedge \dots \wedge df_k(\boldsymbol{\xi}_1, \dots, \boldsymbol{\xi}_k) = \begin{vmatrix}
+df_1(\boldsymbol{\xi}_1) & \dots & df_k(\boldsymbol{\xi}_1) \\
+\vdots & \ddots & \vdots \\
+df_1(\boldsymbol{\xi}_k) & \dots & df_k(\boldsymbol{\xi}_k)
+\end{vmatrix}, \tag{3}
+$$
+
+харин тухайлбал,
+
+$$
+dx^{i_1} \wedge \dots \wedge dx^{i_k}(\boldsymbol{\xi}_1, \dots, \boldsymbol{\xi}_k) = \begin{vmatrix}
+\xi_1^{i_1} & \dots & \xi_1^{i_k} \\
+\vdots & \ddots & \vdots \\
+\xi_k^{i_1} & \dots & \xi_k^{i_k}
+\end{vmatrix} \tag{4}
+$$
+
+болно.
+
+Ийнхүү $TD_{x_0} \approx T\mathbb{R}_{x_0}^n \approx \mathbb{R}^n$ шугаман огторгуй дээр тодорхойлогдсон $df_1, \dots, df_k$ шугаман хэлбэрүүдээс мөн тэрхүү огторгуй дээр тодорхойлогдсон $k$ зэрэгтэй сөрөг тэгш хэмт хэлбэрүүд үүсэв.
+
+**Жишээ 6.** Хэрэв $f \in C^{(1)}(D, \mathbb{R})$ ба $D$ нь $\mathbb{R}^n$ дэх муж бол дурын $x \in D$ цэг дээр $f$ функцийн $df(x)$ дифференциал тодорхойлогдох бөгөөд тэр нь дээр өгүүлсэнчлэн $x$ цэг дээр $D$-д шүргэх $TD_x$ шугаман огторгуй дээрх $df(x) : TD_x \to T\mathbb{R}_{f(x)} \approx \mathbb{R}$ шугаман функц болно. $D$ мужид цэгээс цэгт шилжихэд $df(x) = f'(x)\, dx$ хэлбэр нь ерөнхийдөө өөрчлөгдөнө. Ийнхүү гөлгөр $f : D \to \mathbb{R}$ скаляр функц нь $D$ мужийн цэг бүрд $df(x)$ шугаман хэлбэрийг үүсгэх буюу өөрөөр хэлбэл $D$-д харгалзах $TD_x$ шүргэгч огторгуйнууд дээр тодорхойлогдсон *шугаман хэлбэрүүдийн орон (field of linear forms)* үүсгэнэ.
+
+**Тодорхойлолт 1.** Хэрэв $D \subset \mathbb{R}^n$ мужийн $x \in D$ цэг бүрд $\omega(x) : (TD_x)^p \to \mathbb{R}$ сөрөг тэгш хэмт хэлбэр тодорхойлогдсон байвал $D$ мужид бодит утгатай *дифференциал $p$-хэлбэр (differential $p$-form)* $\omega$ өгөгдсөн байна гэнэ.
+
+$p$ тоог ихэвчлэн $\omega$ дифференциал $p$-хэлбэрийн *зэрэг (degree)* буюу *эрэмбэ (order)* гэж нэрлэдэг. Үүнтэй холбогдуулан $p$-хэлбэр $\omega$-г олонтаа $\omega^p$-ээр тэмдэглэдэг.
+
+Тиймээс жишээ 6-д авч үзсэн гөлгөр $f : D \to \mathbb{R}$ функцийн $df$ дифференциалын орон нь $D$ мужид орших дифференциал 1-хэлбэр бөгөөд харин $\omega = dx^{i_1} \wedge \dots \wedge dx^{i_p}$ нь $p$ зэрэгтэй дифференциал хэлбэрийн хамгийн энгийн жишээ юм.
+
+**Жишээ 7.** $D \subset \mathbb{R}^n$ мужид *вектор орон (vector field)* өгөгдсөн байг, ө.х. $x \in D$ цэг бүрд $\boldsymbol{F}(x)$ вектор холбоотой байг. $\mathbb{R}^n$ дээр Евклидийн бүтэц байгаа үед энэ вектор орон нь $D$-д дараах $\omega_{\boldsymbol{F}}^1$ дифференциал 1-хэлбэрийг үүсгэнэ.
+
+Хэрэв $\boldsymbol{\xi}$ нь $x \in D$ цэгт тавигдсан вектор буюу $\boldsymbol{\xi} \in TD_x$ бол бид
+
+$$
+\omega_{\boldsymbol{F}}^1(x)(\boldsymbol{\xi}) = \langle \boldsymbol{F}(x), \boldsymbol{\xi} \rangle
+$$
+
+гэж тавья.
+
+Скаляр үржвэрийн чанаруудаас $\omega_{\boldsymbol{F}}^1(x) = \langle \boldsymbol{F}(x), \cdot \rangle$ нь $x \in D$ цэг бүрд үнэхээр шугаман хэлбэр болох нь мөрдөнө.
+
+Ийм дифференциал хэлбэрүүд маш олонтаа тааралддаг. Жишээлбэл, хэрэв $\boldsymbol{F}$ нь $D$ мужид орших тасралтгүй хүчний орон, харин $\boldsymbol{\xi}$ нь $x \in D$ цэгээс гарах бага шилжилтийн вектор бол ийм шилжилтэд харгалзах орны элементар ажил нь физикээс мэдэгдэж байгаачлан чухамдаа $\langle \boldsymbol{F}(x), \boldsymbol{\xi} \rangle$ хэмжигдэхүүнээр тодорхойлогддог.
+
+Ийнхүү Евклидийн $\mathbb{R}^n$ огторгуйн $D$ муж дахь $\boldsymbol{F}$ хүчний орон нь $D$-д $\omega_{\boldsymbol{F}}^1$ дифференциал 1-хэлбэрийг зүй ёсоор үүсгэх ба үүнийг энэ тохиолдолд $\boldsymbol{F}$ *орны ажлын хэлбэр (work form of the field $\boldsymbol{F}$)* гэж нэрлэх нь зүйтэй.
+
+Евклидийн огторгуйд $D \subset \mathbb{R}^n$ мужид гөлгөр $f : D \to \mathbb{R}$ функцийн $df$ дифференциалыг мөн вектор орноор үүсгэгдсэн 1-хэлбэр гэж үзэж болох бөгөөд энэ тохиолдолд уг орон нь $\boldsymbol{F} = \operatorname{grad} f$ орон байхыг анзааръя. Үнэхээр ч тодорхойлолт ёсоор $\operatorname{grad} f(x)$ вектор нь дурын $\boldsymbol{\xi} \in TD_x$ векторын хувьд $df(x)(\boldsymbol{\xi}) = \langle \operatorname{grad} f(x), \boldsymbol{\xi} \rangle$ тэнцэтгэл биелдэг байхаар тодорхойлогддог шүү дээ.
+
+**Жишээ 8.** Евклидийн $\mathbb{R}^n$ огторгуйн $D$ мужид өгөгдсөн $\boldsymbol{V}$ вектор орон нь мөн дараах байдлаар $n - 1$ зэрэгтэй $\omega_{\boldsymbol{V}}^{n-1}$ дифференциал хэлбэрийг үүсгэж чадна. Хэрэв $x \in D$ цэгт түүнд харгалзах орны $\boldsymbol{V}(x)$ векторыг болон $x$ цэгт тавигдсан дахин $n - 1$ ширхэг $\boldsymbol{\xi}_1, \dots, \boldsymbol{\xi}_{n-1} \in TD_x$ векторуудыг авбал эдгээр векторуудын координатаас мөрүүд нь бүрдэх матрицын тодорхойлогчтой тэнцүү байх $\boldsymbol{V}(x), \boldsymbol{\xi}_1, \dots, \boldsymbol{\xi}_{n-1}$ векторууд дээр татагдсан параллелепипедийн чиглүүлэгдсэн эзлэхүүн нь $\boldsymbol{\xi}_1, \dots, \boldsymbol{\xi}_{n-1}$ хувьсагчдын хувьд сөрөг тэгш хэмт $(n-1)$-хэлбэр болох нь илэрхий.
+
+$n = 3$ үед $\omega_{\boldsymbol{V}}^2$ хэлбэр нь $\boldsymbol{V}(x), \boldsymbol{\xi}_1, \boldsymbol{\xi}_2$ векторуудын ердийн холимог үржвэр $(\boldsymbol{V}(x), \boldsymbol{\xi}_1, \boldsymbol{\xi}_2)$ болох бөгөөд үүний нэг $\boldsymbol{V}(x)$ нь өгөгдсөн тул үлдсэн хоёр аргументаар сөрөг тэгш хэмт 2-хэлбэр $\omega_{\boldsymbol{V}}^2 = (\boldsymbol{V}, \cdot, \cdot)$ гарна.
+
+Жишээлбэл, хэрэв $D$ мужид шингэний тогтворжсон урсгал байгаа бөгөөд $\boldsymbol{V}(x)$ нь $x \in D$ цэг дэх урсгалын хурдны вектор бол $(\boldsymbol{V}(x), \boldsymbol{\xi}_1, \boldsymbol{\xi}_2)$ хэмжигдэхүүн нь бага $\boldsymbol{\xi}_1, \boldsymbol{\xi}_2 \in TD_x$ векторууд дээр татагдсан талбай (параллелограмм)-аар нэгж хугацаанд урсан өнгөрөх шингэний элементар эзлэхүүн юм. $\boldsymbol{\xi}_1, \boldsymbol{\xi}_2$ векторуудыг янз бүрээр сонгосноор бид нэг орой нь $x$ цэг байх огторгуй дахь байрлал болон хэлбэрээрээ ялгаатай талбайнууд (параллелограммууд)-ыг гарган авна. Ийм талбай бүрийн хувьд ерөнхийдөө $\omega_{\boldsymbol{V}}^2(x)$ хэлбэрийн өөрийн гэсэн $(\boldsymbol{V}(x), \boldsymbol{\xi}_1, \boldsymbol{\xi}_2)$ утга харгалзана. Өмнө хэлсэнчлэн энэ нь тухайн талбайгаар нэгж хугацаанд хэчнээн шингэн урсан өнгөрснийг харуулах буюу өөрөөр хэлбэл сонгосон элементар талбайгаар гарах шингэний зарцуулалт буюу урсгалыг тодорхойлно. Энэ шалтгаанаар $\omega_{\boldsymbol{V}}^2$ хэлбэрийг, түүнчлэн түүний олон хэмжээст аналог болох $\omega_{\boldsymbol{V}}^{n-1}$-ийг олонтаа $D$ муж дахь $\boldsymbol{V}$ *вектор орны урсгалын хэлбэр (flux form of the vector field $\boldsymbol{V}$)* гэж нэрлэдэг.
+
+## 2. Дифференциал хэлбэрийн координатын бичлэг
+
+Одоо сөрөг тэгш хэмт алгебр болон дифференциал хэлбэрүүдийн *координатын бичлэг (coordinate representation)* дээр тогтож, тухайлбал дурын дифференциал $k$-хэлбэр нь ямар нэгэн утгаараа (4) хэлбэрийн стандарт дифференциал хэлбэрүүдийн шугаман комбинац болохыг харуулъя.
+
+Бичлэгийг товчлохын тулд (үүнтэй төстэй тохиолдлуудад бид өмнө нь хийж байсанчлан) дээд ба доод давтагдаж буй индексүүдийн дагуу эдгээр индексийн зөвшөөрөгдөх утгуудын хязгаарт нийлбэрлэж байгаа гэж ойлгох болно.
+
+$L$ нь $\mathbb{R}^n$ дэх $k$-шугаман хэлбэр байг. Хэрэв $\mathbb{R}^n$-д $\boldsymbol{e}_1, \dots, \boldsymbol{e}_n$ суурь бэхлэгдсэн бол вектор бүр $\boldsymbol{\xi} \in \mathbb{R}^n$ нь энэ суурьт $\boldsymbol{\xi} = \xi^i \boldsymbol{e}_i$ координатын илэрхийлэлтэй болох ба $L$ хэлбэр нь
+
+$$
+L(\boldsymbol{\xi}_1, \dots, \boldsymbol{\xi}_k) = L(\xi_1^{i_1}\boldsymbol{e}_{i_1}, \dots, \xi_k^{i_k}\boldsymbol{e}_{i_k}) = L(\boldsymbol{e}_{i_1}, \dots, \boldsymbol{e}_{i_k})\xi_1^{i_1} \dots \xi_k^{i_k} \tag{5}
+$$
+
+координатын бичлэгтэй болно.
+
+$a_{i_1,\dots,i_k} = L(\boldsymbol{e}_{i_1}, \dots, \boldsymbol{e}_{i_k})$ тоонууд нь ямар $\boldsymbol{e}_1, \dots, \boldsymbol{e}_n$ суурьт олдсон нь мэдэгдэж байгаа тохиолдолд $L$ хэлбэрийг бүрэн тодорхойлно. Эдгээр тоо нь $L$ хэлбэр харгалзах төрлийн тэгш хэмийг эзэмших тэр бөгөөд зөвхөн тэр тохиолдолд индексүүдийнхээ хувьд тэгш хэмт буюу сөрөг тэгш хэмт байх нь илэрхий.
+
+Сөрөг тэгш хэмт $L$ хэлбэрийн тохиолдолд (5) координатын илэрхийллийг бага зэрэг хувиргаж болно. Энэ хувиргалтын чиглэлийг тодорхой бөгөөд зүй ёсны болгохын тулд $L$ нь $\mathbb{R}^3$ дахь сөрөг тэгш хэмт 2-хэлбэр байх (5) харьцааны тухайн тохиолдлыг авч үзье. Тэгвэл $i_1, i_2 = 1, 2, 3$ байх $\boldsymbol{\xi}_1 = \xi_1^{i_1}\boldsymbol{e}_{i_1}$, $\boldsymbol{\xi}_2 = \xi_2^{i_2}\boldsymbol{e}_{i_2}$ векторуудын хувьд бид
+
+$$
+\begin{aligned}
+L(\boldsymbol{\xi}_1, \boldsymbol{\xi}_2) &= L(\xi_1^{i_1}\boldsymbol{e}_{i_1}, \xi_2^{i_2}\boldsymbol{e}_{i_2}) = L(\boldsymbol{e}_{i_1}, \boldsymbol{e}_{i_2})\xi_1^{i_1}\xi_2^{i_2} = \\
+&= L(\boldsymbol{e}_1, \boldsymbol{e}_1)\xi_1^1\xi_2^1 + L(\boldsymbol{e}_1, \boldsymbol{e}_2)\xi_1^1\xi_2^2 + L(\boldsymbol{e}_1, \boldsymbol{e}_3)\xi_1^1\xi_2^3 + \\
+&\quad + L(\boldsymbol{e}_2, \boldsymbol{e}_1)\xi_1^2\xi_2^1 + L(\boldsymbol{e}_2, \boldsymbol{e}_2)\xi_1^2\xi_2^2 + L(\boldsymbol{e}_2, \boldsymbol{e}_3)\xi_1^2\xi_2^3 + \\
+&\quad + L(\boldsymbol{e}_3, \boldsymbol{e}_1)\xi_1^3\xi_2^1 + L(\boldsymbol{e}_3, \boldsymbol{e}_2)\xi_1^3\xi_2^2 + L(\boldsymbol{e}_3, \boldsymbol{e}_3)\xi_1^3\xi_2^3 = \\
+&= L(\boldsymbol{e}_1, \boldsymbol{e}_2)(\xi_1^1\xi_2^2 - \xi_1^2\xi_2^1) + L(\boldsymbol{e}_1, \boldsymbol{e}_3)(\xi_1^1\xi_2^3 - \xi_1^3\xi_2^1) + \\
+&\quad + L(\boldsymbol{e}_2, \boldsymbol{e}_3)(\xi_1^2\xi_2^3 - \xi_1^3\xi_2^2) = \sum_{1 \leqslant i_1 < i_2 \leqslant 3} L(\boldsymbol{e}_{i_1}, \boldsymbol{e}_{i_2}) \begin{vmatrix} \xi_1^{i_1} & \xi_1^{i_2} \\ \xi_2^{i_1} & \xi_2^{i_2} \end{vmatrix}
+\end{aligned}
+$$
+
+гарган авах бөгөөд энд нийлбэрлэлт нь нийлбэрийн тэмдгийн доор заагдсан тэнцэтгэл бишийг хангах $i_1, i_2$ индексүүдийн бүх боломжит хослолын дагуу явагдана.
+
+Үүний адилаар ерөнхий тохиолдолд ч сөрөг тэгш хэмт $L$ хэлбэрийн хувьд дараах илэрхийллийг гарган авч болно:
+
+$$
+L(\boldsymbol{\xi}_1, \dots, \boldsymbol{\xi}_k) = \sum_{1 \leqslant i_1 < \dots < i_k \leqslant n} L(\boldsymbol{e}_{i_1}, \dots, \boldsymbol{e}_{i_k}) \begin{vmatrix}
+\xi_1^{i_1} & \dots & \xi_1^{i_k} \\
+\vdots & \ddots & \vdots \\
+\xi_k^{i_1} & \dots & \xi_k^{i_k}
+\end{vmatrix}. \tag{6}
+$$
+
+Тэгвэл (2) томьёоны дагуу сүүлийн тэнцэтгэлийг
+
+$$
+L(\boldsymbol{\xi}_1, \dots, \boldsymbol{\xi}_k) = \sum_{1 \leqslant i_1 < \dots < i_k \leqslant n} L(\boldsymbol{e}_{i_1}, \dots, \boldsymbol{e}_{i_k}) \pi^{i_1} \wedge \dots \wedge \pi^{i_k}(\boldsymbol{\xi}_1, \dots, \boldsymbol{\xi}_k)
+$$
+
+хэлбэрээр дахин бичиж болно.
+
+Тиймээс дурын сөрөг тэгш хэмт $L$ хэлбэрийг $\mathbb{R}^n$ дэх хамгийн энгийн $\pi^1, \dots, \pi^n$ 1-хэлбэрүүдээс бүтээгдсэн гадаад үржвэр болох $\pi^{i_1} \wedge \dots \wedge \pi^{i_k}$ $k$-хэлбэрүүдийн
+
+$$
+L = \sum_{1 \leqslant i_1 < \dots < i_k \leqslant n} a_{i_1 \dots i_k} \pi^{i_1} \wedge \dots \wedge \pi^{i_k} \tag{7}
+$$
+
+шугаман комбинац хэлбэрээр дүрсэлж болно.
+
+Одоо ямар нэгэн $D \subset \mathbb{R}^n$ мужид $\omega$ дифференциал $k$-хэлбэр болон $x^1, \dots, x^n$ муруй шугаман координатын систем өгөгдсөн байг. $x \in D$ цэг бүрд координатын чиглэлүүдийн нэгж векторуудаас бүрдэх $TD_x$ огторгуйн $\boldsymbol{e}_1(x), \dots, \boldsymbol{e}_n(x)$ суурийг бэхэлье. (Жишээлбэл, хэрэв $x^1, \dots, x^n$ нь $\mathbb{R}^n$ дэх Декартын координатууд бол $\boldsymbol{e}_1(x), \dots, \boldsymbol{e}_n(x)$ нь ердөө л координатын эхээс $x$ цэг рүү параллелаар зөөгдсөн $\mathbb{R}^n$ огторгуйн $\boldsymbol{e}_1, \dots, \boldsymbol{e}_n$ репер байна.) Тэгвэл $x \in D$ цэг бүрд (4) ба (6) томьёонд үндэслэн бид
+
+$$
+\omega(x)(\boldsymbol{\xi}_1, \dots, \boldsymbol{\xi}_k) = \sum_{1 \leqslant i_1 < \dots < i_k \leqslant n} \omega(\boldsymbol{e}_{i_1}(x), \dots, \boldsymbol{e}_{i_k}(x))\, dx^{i_1} \wedge \dots \wedge dx^{i_k}(\boldsymbol{\xi}_1, \dots, \boldsymbol{\xi}_k)
+$$
+
+буюу
+
+$$
+\omega(x) = \sum_{1 \leqslant i_1 < \dots < i_k \leqslant n} a_{i_1 \dots i_k}(x)\, dx^{i_1} \wedge \dots \wedge dx^{i_k} \tag{8}
+$$
+
+болохыг гарган авна.
+
+Тиймээс дурын дифференциал $k$-хэлбэр нь координатуудын дифференциалуудаас бүрдсэн хамгийн энгийн $dx^{i_1} \wedge \dots \wedge dx^{i_k}$ $k$-хэлбэрүүдийн комбинац болно. Чухам эндээс л «дифференциал хэлбэр» гэдэг нэршил үүссэн билээ.
+
+(8) шугаман комбинацын $a_{i_1 \dots i_k}(x)$ коэффициентүүд нь ерөнхийдөө $x$ цэгээс хамаарна, ө.х. эдгээр нь $\omega^k$ хэлбэр өгөгдсөн мужид тодорхойлогдсон ямар нэгэн функцүүд юм.
+
+Тухайлбал, бидэнд хэдийн эртнээс танил болсон дифференциалын задаргаа нь
+
+$$
+df(x) = \frac{\partial f}{\partial x^1}(x)dx^1 + \dots + \frac{\partial f}{\partial x^n}(x)\, dx^n \tag{9}
+$$
+
+байх бөгөөд харин
+
+$$
+\begin{aligned}
+\langle \boldsymbol{F}, \boldsymbol{\xi} \rangle &= \langle F^{i_1}(x)\boldsymbol{e}_{i_1}(x), \xi^{i_2}\boldsymbol{e}_{i_2}(x) \rangle = \langle \boldsymbol{e}_{i_1}(x), \boldsymbol{e}_{i_2}(x) \rangle F^{i_1}(x)\xi^{i_2} = \\
+&= g_{i_1 i_2}(x)F^{i_1}(x)\xi^{i_2} = g_{i_1 i_2}(x)F^{i_1}(x)\, dx^{i_2}(\boldsymbol{\xi})
+\end{aligned}
+$$
+
+тэнцэтгэлүүдээс харагдаж байгаачлан
+
+$$
+\omega_{\boldsymbol{F}}^1(x) = \langle \boldsymbol{F}(x), \cdot \rangle = \bigl(g_{i_1 i}(x)F^{i_1}(x)\bigr)dx^i = a_i(x)\, dx^i \tag{10}
+$$
+
+задаргаа мөн биелэх ба энэ нь Декартын координатад онцгой энгийн хэлбэртэй байна:
+
+$$
+\omega_{\boldsymbol{F}}^1(x) = \langle \boldsymbol{F}(x), \cdot \rangle = \sum_{i=1}^n F^i(x)\, dx^i. \tag{11}
+$$
+
+Цаашилбал, $\mathbb{R}^3$-д
+
+$$
+\begin{aligned}
+\omega_{\boldsymbol{V}}^2(x)(\boldsymbol{\xi}_1, \boldsymbol{\xi}_2) &= \begin{vmatrix}
+V^1(x) & V^2(x) & V^3(x) \\
+\xi_1^1 & \xi_1^2 & \xi_1^3 \\
+\xi_2^1 & \xi_2^2 & \xi_2^3
+\end{vmatrix} = \\
+&= V^1(x)\begin{vmatrix} \xi_1^2 & \xi_1^3 \\ \xi_2^2 & \xi_2^3 \end{vmatrix} + V^2(x)\begin{vmatrix} \xi_1^3 & \xi_1^1 \\ \xi_2^3 & \xi_2^1 \end{vmatrix} + V^3(x)\begin{vmatrix} \xi_1^1 & \xi_1^2 \\ \xi_2^1 & \xi_2^2 \end{vmatrix}
+\end{aligned}
+$$
+
+тэнцэтгэл хүчинтэй байх бөгөөд эндээс
+
+$$
+\omega_{\boldsymbol{V}}^2(x) = V^1(x)\, dx^2 \wedge dx^3 + V^2(x)\, dx^3 \wedge dx^1 + V^3(x)\, dx^1 \wedge dx^2 \tag{12}
+$$
+
+гарна.
+
+Үүний адилаар $\omega_{\boldsymbol{V}}^{n-1}$ хэлбэрийн хувьд $n$-р эрэмбийн тодорхойлогчийг мөрөөр нь задалснаас дараах задаргааг гарган авна:
+
+$$
+\omega_{\boldsymbol{V}}^{n-1} = \sum_{i=1}^n (-1)^{i+1} V^i(x)\, dx^1 \wedge \dots \wedge \widehat{dx^i} \wedge \dots \wedge dx^n, \tag{13}
+$$
+
+энд $\widehat{\phantom{a}}$ тэмдэг нь заагдсан нэмэгдэхүүнд орхигдуулах ёстой дифференциалын дээр тавигдсан болно.
+
+## 3. Хэлбэрийн гадаад дифференциал
+
+Дифференциал хэлбэрүүдийн тухай өдийг хүртэл ярьсан бүх зүйл нь үнэн хэрэгтээ хэлбэрийн тодорхойлогдох мужийн $x$ цэг бүрд тус тусад нь хамаарч, цэвэр алгебр шинж чанартай байлаа. Дифференциал хэлбэрүүд дээр хийгдэх анализд өвөрмөц үйлдэл бол тэдгээрийг *(гадаад) дифференциалчлах ((exterior) differentiation)* үйлдэл юм.
+
+Цаашид $D \subset \mathbb{R}^n$ муж дахь *тэг эрэмбийн дифференциал хэлбэрүүд (differential forms of order zero / 0-forms)* гэж энэ мужид тодорхойлогдсон $f : D \to \mathbb{R}$ функцүүдийг ойлгохоор тохиръё.
+
+**Тодорхойлолт 2.** Хэрэв $f$ нь дифференциалчлагдах функц бол 0-хэлбэр $f$-ийн *(гадаад) дифференциал ((exterior) differential)* гэж энэ функцийн ердийн $df$ дифференциалыг нэрлэнэ.
+
+Хэрэв $D \subset \mathbb{R}^n$ мужид өгөгдсөн дифференциал $p$-хэлбэр ($p \geqslant 1$)
+
+$$
+\omega(x) = a_{i_1 \dots i_p}(x)\, dx^{i_1} \wedge \dots \wedge dx^{i_p}
+$$
+
+нь дифференциалчлагдах $a_{i_1 \dots i_p}(x)$ коэффициентүүдтэй бол түүний *(гадаад) дифференциал* нь
+
+$$
+d\omega(x) = da_{i_1 \dots i_p}(x) \wedge dx^{i_1} \wedge \dots \wedge dx^{i_p}
+$$
+
+хэлбэр байна.
+
+Функцийн дифференциалын (9) задаргааг ашиглан болон (1) харьцаанаас мөрдөх 1-хэлбэрүүдийн гадаад үржвэрийн дистрибутив чанарт тулгуурлан бид
+
+$$
+d\omega(x) = \frac{\partial a_{i_1 \dots i_p}}{\partial x^i}(x)\, dx^i \wedge dx^{i_1} \wedge \dots \wedge dx^{i_p} = \alpha_{i i_1 \dots i_p}(x)\, dx^i \wedge dx^{i_1} \wedge \dots \wedge dx^{i_p}
+$$
+
+болохыг дүгнэх ба өөрөөр хэлбэл $p$-хэлбэрийн ($p \geqslant 0$) (гадаад) дифференциал нь ямагт $p + 1$ зэрэгтэй хэлбэр байна.
+
+$D \subset \mathbb{R}^n$ муж дахь дифференциал $p$-хэлбэрийн дээр өгсөн тодорхойлолт 1 нь одоо ойлгогдож байгаачлан хэтэрхий ерөнхий гэдгийг тэмдэглэе, учир нь энэ нь $D$ мужийн янз бүрийн цэгт харгалзах $\omega(x)$ хэлбэрүүдийг хооронд нь ямар ч байдлаар холбодоггүй. Бодит байдал дээр анализд координатын илэрхийллийнх нь $a_{i_1 \dots i_p}(x)$ коэффициентүүд $D$ мужид хангалттай регуляр (ихэнхдээ хязгааргүй дифференциалчлагдах) функцүүд байх тийм л хэлбэрүүдийг ашигладаг. $D \subset \mathbb{R}^n$ муж дахь $\omega$ *хэлбэрийн гөлгөрийн эрэмбийг (order of smoothness of a form)* түүний коэффициентүүдийн гөлгөрийн хамгийн бага эрэмбээр тодорхойлдог заншилтай. $C^{(\infty)}(D, \mathbb{R})$ ангийн коэффициентүүдтэй $p \geqslant 0$ зэрэгтэй бүх хэлбэрүүдийн цогцыг ихэвчлэн $\Omega^p(D, \mathbb{R})$ буюу $\Omega^p$ тэмдэгтээр тэмдэглэдэг.
+
+Тиймээс бидний тодорхойлсон хэлбэрүүдийг дифференциалчлах үйлдэл нь $d : \Omega^p \to \Omega^{p+1}$ буулгалтыг хэрэгжүүлнэ.
+
+Ашигтай хэдэн тодорхой жишээг авч үзье.
+
+**Жишээ 9.** $D \subset \mathbb{R}^3$ мужид тодорхойлогдсон дифференциалчлагдах функц болох 0-хэлбэр $\omega = f(x, y, z)$-ийн хувьд бид
+
+$$
+d\omega = \frac{\partial f}{\partial x}dx + \frac{\partial f}{\partial y}dy + \frac{\partial f}{\partial z}dz
+$$
+
+гарган авна.
+
+**Жишээ 10.** $(x, y)$ координатаар тоноглогдсон $\mathbb{R}^2$ огторгуйн $D$ муж дахь дифференциал 1-хэлбэр нь
+
+$$
+\omega(x, y) = P(x, y)\, dx + Q(x, y)\, dy
+$$
+
+байг. $P$ ба $Q$-г $D$-д дифференциалчлагдах функцүүд гэж үзвэл тодорхойлолт 2-ын дагуу
+
+$$
+\begin{aligned}
+d\omega(x, y) &= dP \wedge dx + dQ \wedge dy = \\
+&= \left(\frac{\partial P}{\partial x}dx + \frac{\partial P}{\partial y}dy\right) \wedge dx + \left(\frac{\partial Q}{\partial x}dx + \frac{\partial Q}{\partial y}dy\right) \wedge dy = \\
+&= \frac{\partial P}{\partial y}dy \wedge dx + \frac{\partial Q}{\partial x}dx \wedge dy = \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)(x, y)\, dx \wedge dy
+\end{aligned}
+$$
+
+гарган авна.
+
+**Жишээ 11.** $\mathbb{R}^3$ огторгуйн $D$ мужид өгөгдсөн
+
+$$
+\omega = P\, dx + Q\, dy + R\, dz
+$$
+
+1-хэлбэрийн хувьд бид
+
+$$
+d\omega = \left(\frac{\partial R}{\partial y} - \frac{\partial Q}{\partial z}\right) dy \wedge dz + \left(\frac{\partial P}{\partial z} - \frac{\partial R}{\partial x}\right) dz \wedge dx + \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right) dx \wedge dy
+$$
+
+гарган авна.
+
+**Жишээ 12.** $P, Q, R$ нь $D \subset \mathbb{R}^3$ мужид дифференциалчлагдах функцүүд байх
+
+$$
+\omega = P\, dy \wedge dz + Q\, dz \wedge dx + R\, dx \wedge dy
+$$
+
+2-хэлбэрийн дифференциалыг тооцоолбол
+
+$$
+d\omega = \left(\frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} + \frac{\partial R}{\partial z}\right) dx \wedge dy \wedge dz
+$$
+
+харьцаанд хүрнэ.
+
+Хэрэв $(x^1, x^2, x^3)$ нь Евклидийн $\mathbb{R}^3$ огторгуй дахь Декартын координатууд, харин $x \mapsto f(x)$, $x \mapsto \boldsymbol{F}(x) = (F^1, F^2, F^3)(x)$, $x \mapsto \boldsymbol{V} = (V^1, V^2, V^3)(x)$ нь $D \subset \mathbb{R}^3$ мужид орших гөлгөр скаляр ба вектор орнууд бол тэдгээртэй хамт (ялангуяа физикийн бодлогууудад) харгалзан
+
+$$
+\operatorname{grad} f = \left(\frac{\partial f}{\partial x^1}, \frac{\partial f}{\partial x^2}, \frac{\partial f}{\partial x^3}\right) \text{ — } f \text{ скаляр орны градиент (gradient),} \tag{14}
+$$
+
+$$
+\operatorname{rot} \boldsymbol{F} = \left(\frac{\partial F^3}{\partial x^2} - \frac{\partial F^2}{\partial x^3}, \frac{\partial F^1}{\partial x^3} - \frac{\partial F^3}{\partial x^1}, \frac{\partial F^2}{\partial x^1} - \frac{\partial F^1}{\partial x^2}\right) \text{ — } \boldsymbol{F} \text{ вектор орны ротор (curl / rotor)} \tag{15}
+$$
+
+вектор орнууд болон
+
+$$
+\operatorname{div} \boldsymbol{V} = \frac{\partial V^1}{\partial x^1} + \frac{\partial V^2}{\partial x^2} + \frac{\partial V^3}{\partial x^3} \text{ — } \boldsymbol{V} \text{ вектор орны дивергенц (divergence)} \tag{16}
+$$
+
+скаляр орныг олонтаа авч үздэг.
+
+Скаляр орны градиентийн тухай бид цагтаа хэдийн ярьсан билээ. Одоохондоо вектор орны ротор ба дивергенцийн физик агуулга дээр тогтолгүйгээр зөвхөн орны онолын эдгээр сонгодог операторын хэлбэрүүдийг дифференциалчлах үйлдэлтэй холбогдох холбоог тэмдэглэе.
+
+Евклидийн чиглүүлэгдсэн $\mathbb{R}^3$ огторгуйд вектор орнууд болон нэг ба хоёр-хэлбэрүүдийн хооронд
+
+$$
+\boldsymbol{F} \leftrightarrow \omega_{\boldsymbol{F}}^1 = \langle \boldsymbol{F}, \cdot \rangle, \qquad \boldsymbol{V} \leftrightarrow \omega_{\boldsymbol{V}}^2 = (\boldsymbol{V}, \cdot, \cdot)
+$$
+
+харилцан нэг утгатай харгалзаа байдаг.
+
+Мөн $D \subset \mathbb{R}^3$ мужид дурын 3-хэлбэр нь $\rho(x^1, x^2, x^3)\, dx^1 \wedge dx^2 \wedge dx^3$ хэлбэртэй болохыг анзааръя.
+
+Эдгээр нөхцөлийг харгалзан үзээд $\operatorname{grad} f$, $\operatorname{rot} \boldsymbol{F}$, $\operatorname{div} \boldsymbol{V}$-ийн хувьд дараах тодорхойлолтуудыг оруулж болно:
+
+$$
+\begin{aligned}
+f &\mapsto \omega^0 (= f) \mapsto d\omega^0 (= df) = \omega_{\boldsymbol{g}}^1 \mapsto \boldsymbol{g} := \operatorname{grad} f, \tag{1$'$} \\
+\boldsymbol{F} &\mapsto \omega_{\boldsymbol{F}}^1 \mapsto d\omega_{\boldsymbol{F}}^1 = \omega_{\boldsymbol{r}}^2 \mapsto \boldsymbol{r} := \operatorname{rot} \boldsymbol{F}, \tag{2$'$} \\
+\boldsymbol{V} &\mapsto \omega_{\boldsymbol{V}}^2 \mapsto d\omega_{\boldsymbol{V}}^2 = \omega_{\rho}^3 \mapsto \rho := \operatorname{div} \boldsymbol{V}. \tag{3$'$}
+\end{aligned}
+$$
+
+Жишээ 9, 11, 12 нь энэ үед Декартын координатад бид дээр бичсэн $\operatorname{grad} f$, $\operatorname{rot} \boldsymbol{F}$, $\operatorname{div} \boldsymbol{V}$-ийн (14), (15), (16) илэрхийллүүдэд хүрэхийг харуулж байна. Тиймээс орны онолын дурдсан операторуудыг дурын зэргийн хэлбэрүүд дээр нэгэн жигдээр гүйцэтгэгддэг гадаад хэлбэрүүдийг дифференциалчлах үйлдлийн тодорхой илрэлүүд гэж үзэж болно. Градиент, ротор ба дивергенцийн тухай XIV бүлэгт илүү дэлгэрэнгүй өгүүлэх болно.
+
+## 4. Буулгалтын үед вектор ба хэлбэрүүдийг зөөх нь
+
+Мужуудын буулгалтын үед функцүүд (0-хэлбэрүүд) юу болдогийг илүү анхааралтай ажиглая.
+
+$\varphi : U \to V$ нь $U \subset \mathbb{R}^m$ мужийг $V \subset \mathbb{R}^n$ муж руу буулгах буулгалт байг. $\varphi$ буулгалтын үйлчлэлээр $t \in U$ цэг бүр $V$ мужийн тодорхой $x = \varphi(t)$ цэгт шилжинэ.
+
+Хэрэв $V$ дээр $f$ функц тодорхойлогдсон бол $\varphi : U \to V$ буулгалтын ачаар $U$ муж дээр $f$-ээс гарган авсан $\varphi^* f$ функц зүй ёсоор үүсэх бөгөөд энэ нь
+
+$$
+(\varphi^* f)(t) := f(\varphi(t))
+$$
+
+тэнцэтгэлээр тодорхойлогдоно, ө.х. $t \in U$ цэг дэх $\varphi^* f$-ийн утгыг олохын тулд $t$-г $x = \varphi(t) \in V$ цэгт илгээж, тэнд $f$ функцийн утгыг тооцоолох шаардлагатай.
+
+Тиймээс хэрэв $\varphi : U \to V$ буулгалтын үед $U$ мужийн цэгүүд $V$ мужийн цэгүүдэд шилждэг бол $V$ дээр тодорхойлогдсон функцүүдийн олонлог нь байгуулсан $f \mapsto \varphi^* f$ харгалзааны үйлчлэлээр (эсрэг чиглэлд) $U$ дээр тодорхойлогдсон функцүүдийн олонлогт буугдана.
+
+Өөрөөр хэлбэл, $\varphi : U \to V$ буулгалтын үед $V$ дээр өгөгдсөн тэг-хэлбэрүүдийг $U$ дээр тодорхойлогдсон тэг-хэлбэрүүд болгон хувиргадаг $\varphi^* : \Omega^0(V) \to \Omega^0(U)$ буулгалт зүй ёсоор үүсдэгийг бид харууллаа.
+
+Одоо дурын зэрэгтэй хэлбэрийг *зөөх (буцаан татах, pullback)* ерөнхий тохиолдлыг авч үзье.
+
+$\varphi : U \to V$ нь $U \subset \mathbb{R}_t^m$ мужийг $V \subset \mathbb{R}_x^n$ муж руу буулгах гөлгөр буулгалт, $\varphi'(t) : TU_t \to TV_{x=\varphi(t)}$ нь $\varphi$-д харгалзах шүргэгч огторгуйнуудын буулгалт, харин $\omega$ нь $V$ муж дахь ямар нэгэн $p$-хэлбэр байг. Тэгвэл $\omega$ хэлбэрт $U$ мужийн $\varphi^* \omega$ $p$-хэлбэрийг харгалзуулж болох ба энэ нь $t \in U$ цэг дээр $\boldsymbol{\tau}_1, \dots, \boldsymbol{\tau}_p \in TU_t$ векторуудын цуглуулга дээр
+
+$$
+\varphi^*\omega(t)(\boldsymbol{\tau}_1, \dots, \boldsymbol{\tau}_p) := \omega(\varphi(t))\bigl(\varphi'(t)\boldsymbol{\tau}_1, \dots, \varphi'(t)\boldsymbol{\tau}_p\bigr) \tag{17}
+$$
+
+тэнцэтгэлээр[^2] тодорхойлогдоно.
+
+Тиймээс $\varphi : U \to V$ гөлгөр буулгалт бүрд $V$ дээр өгөгдсөн хэлбэрүүдийг $U$ муж руу зөөдөг $\varphi^* : \Omega^p(V) \to \Omega^p(U)$ буулгалт харгалзана. (17) харьцаанаас
+
+$$
+\varphi^*(\omega' + \omega'') = \varphi^*(\omega') + \varphi^*(\omega''), \tag{18}
+$$
+
+хэрэв $\lambda \in \mathbb{R}$ бол
+
+$$
+\varphi^*(\lambda \omega) = \lambda \varphi^* \omega \tag{19}
+$$
+
+болох нь илэрхий мөрдөнө.
+
+$\varphi : U \to V$, $\psi : V \to W$ буулгалтуудын композицыг дифференциалчлах $(\psi \circ \varphi)' = \psi' \circ \varphi'$ хуулийг санавал (17)-оос нэмж
+
+$$
+(\psi \circ \varphi)^* = \varphi^* \circ \psi^* \tag{20}
+$$
+
+болохыг дүгнэнэ (зүй ёсны эсрэг явалт:
+
+$$
+\psi^* : \Omega^p(W) \to \Omega^p(V), \qquad \varphi^* : \Omega^p(V) \to \Omega^p(U)
+$$
+
+буулгалтуудын композиц).
+
+Одоо хэлбэрүүдийг зөөх нь практикт хэрхэн хэрэгждэгийг харъя.
+
+**Жишээ 13.** $V \subset \mathbb{R}_x^n$ мужид $\omega = dx^{i_1} \wedge dx^{i_2}$ 2-хэлбэрийг авъя. $x^i = x^i(t^1, \dots, t^m)$, $i = 1, \dots, n$ нь $U \subset \mathbb{R}_t^m$ мужийг $V$ руу буулгах $\varphi : U \to V$ буулгалтын координатын бичлэг байг.
+
+Бид $U$ дахь $\varphi^*\omega$ хэлбэрийн координатын илэрхийллийг олохыг хүсэж байна. $t \in U$ цэг болон $\boldsymbol{\tau}_1, \boldsymbol{\tau}_2 \in TU_t$ векторуудыг авъя. $TV_{x=\varphi(t)}$ огторгуйд тэдгээрт $\boldsymbol{\xi}_1 = \varphi'(t)\boldsymbol{\tau}_1$, $\boldsymbol{\xi}_2 = \varphi'(t)\boldsymbol{\tau}_2$ векторууд харгалзах ба эдгээрийн $(\xi_1^1, \dots, \xi_1^n)$, $(\xi_2^1, \dots, \xi_2^n)$[^3] координатууд нь $\boldsymbol{\tau}_1, \boldsymbol{\tau}_2$ векторуудын $(\tau_1^1, \dots, \tau_1^m)$, $(\tau_2^1, \dots, \tau_2^m)$ координатаар Якобийн матрицын тусламжтайгаар
+
+$$
+\xi_1^i = \frac{\partial x^i}{\partial t^j}(t)\tau_1^j, \qquad \xi_2^i = \frac{\partial x^i}{\partial t^j}(t)\tau_2^j, \qquad i = 1, \dots, n
+$$
+
+томьёогоор илэрхийлэгдэнэ ($j$-ээр 1-ээс $m$ хүртэл нийлбэрлэнэ).
+
+Ийнхүү,
+
+$$
+\begin{aligned}
+\varphi^*\omega(t)(\boldsymbol{\tau}_1, \boldsymbol{\tau}_2) &:= \omega(\varphi(t))(\boldsymbol{\xi}_1, \boldsymbol{\xi}_2) = dx^{i_1} \wedge dx^{i_2}(\boldsymbol{\xi}_1, \boldsymbol{\xi}_2) = \\
+&= \begin{vmatrix} \xi_1^{i_1} & \xi_1^{i_2} \\ \xi_2^{i_1} & \xi_2^{i_2} \end{vmatrix} = \begin{vmatrix} \dfrac{\partial x^{i_1}}{\partial t^{j_1}}\tau_1^{j_1} & \dfrac{\partial x^{i_2}}{\partial t^{j_2}}\tau_1^{j_2} \\[1.2ex] \dfrac{\partial x^{i_1}}{\partial t^{j_1}}\tau_2^{j_1} & \dfrac{\partial x^{i_2}}{\partial t^{j_2}}\tau_2^{j_2} \end{vmatrix} = \sum_{j_1, j_2 = 1}^m \frac{\partial x^{i_1}}{\partial t^{j_1}} \frac{\partial x^{i_2}}{\partial t^{j_2}} \begin{vmatrix} \tau_1^{j_1} & \tau_1^{j_2} \\ \tau_2^{j_1} & \tau_2^{j_2} \end{vmatrix} = \\
+&= \sum_{j_1, j_2 = 1}^m \frac{\partial x^{i_1}}{\partial t^{j_1}} \frac{\partial x^{i_2}}{\partial t^{j_2}}\, dt^{j_1} \wedge dt^{j_2}(\boldsymbol{\tau}_1, \boldsymbol{\tau}_2) = \\
+&= \sum_{1 \leqslant j_1 < j_2 \leqslant m} \left( \frac{\partial x^{i_1}}{\partial t^{j_1}} \frac{\partial x^{i_2}}{\partial t^{j_2}} - \frac{\partial x^{i_1}}{\partial t^{j_2}} \frac{\partial x^{i_2}}{\partial t^{j_1}} \right) dt^{j_1} \wedge dt^{j_2}(\boldsymbol{\tau}_1, \boldsymbol{\tau}_2) = \\
+&= \sum_{1 \leqslant j_1 < j_2 \leqslant m} \begin{vmatrix} \dfrac{\partial x^{i_1}}{\partial t^{j_1}} & \dfrac{\partial x^{i_2}}{\partial t^{j_1}} \\[1.2ex] \dfrac{\partial x^{i_1}}{\partial t^{j_2}} & \dfrac{\partial x^{i_2}}{\partial t^{j_2}} \end{vmatrix}(t)\, dt^{j_1} \wedge dt^{j_2}(\boldsymbol{\tau}_1, \boldsymbol{\tau}_2).
+\end{aligned}
+$$
+
+Тиймээс бид
+
+$$
+\varphi^*(dx^{i_1} \wedge dx^{i_2}) = \sum_{1 \leqslant j_1 < j_2 \leqslant m} \frac{\partial(x^{i_1}, x^{i_2})}{\partial(t^{j_1}, t^{j_2})}(t)\, dt^{j_1} \wedge dt^{j_2}
+$$
+
+болохыг харууллаа.
+
+Хэрэв хэлбэрийг зөөх үйлдлийн (18) ба (19) чанаруудыг[^4] ашиглаад сүүлийн жишээнд хийсэн тооцоог ерөнхий хэлбэрээр давтвал дараах тэнцэтгэлийг гарган авна:
+
+$$
+\begin{aligned}
+\varphi^*\left(\sum_{1 \leqslant i_1 < \dots < i_p \leqslant n} a_{i_1, \dots, i_p}(x)\, dx^{i_1} \wedge \dots \wedge dx^{i_p}\right) &= \\
+= \sum_{\substack{1 \leqslant i_1 < \dots < i_p \leqslant n \\ 1 \leqslant j_1 < \dots < j_p \leqslant m}} a_{i_1, \dots, i_p}(x(t)) &\frac{\partial(x^{i_1}, \dots, x^{i_p})}{\partial(t^{j_1}, \dots, t^{j_p})}\, dt^{j_1} \wedge \dots \wedge dt^{j_p}. \tag{21}
+\end{aligned}
+$$
+
+Энд $\varphi^*$ тэмдгийн доор зогсож буй хэлбэрт формалаар $x = x(t)$ орлуулга хийж, $dx^1, \dots, dx^n$ дифференциалуудыг $dt^1, \dots, dt^m$ дифференциалуудаар илэрхийлэн, гадаад үржвэрийн чанаруудыг ашиглан гарган авсан илэрхийллээ хялбарчилбал чухамдаа (21) тэнцэтгэлийн баруун талыг гарган авахыг анзааръя.
+
+Үнэхээр, бэхлэгдсэн $i_1, \dots, i_p$ индексүүдийн цуглуулга бүрийн хувьд
+
+$$
+\begin{aligned}
+a_{i_1, \dots, i_p}(x)\, dx^{i_1} \wedge \dots \wedge dx^{i_p} &= a_{i_1, \dots, i_p}(x(t))\left(\frac{\partial x^{i_1}}{\partial t^{j_1}}\, dt^{j_1}\right) \wedge \dots \wedge \left(\frac{\partial x^{i_p}}{\partial t^{j_p}}\, dt^{j_p}\right) = \\
+&= a_{i_1, \dots, i_p}(x(t)) \frac{\partial x^{i_1}}{\partial t^{j_1}} \cdot \dots \cdot \frac{\partial x^{i_p}}{\partial t^{j_p}}\, dt^{j_1} \wedge \dots \wedge dt^{j_p} = \\
+&= \sum_{1 \leqslant j_1 < \dots < j_p \leqslant m} a_{i_1, \dots, i_p}(x(t)) \frac{\partial(x^{i_1}, \dots, x^{i_p})}{\partial(t^{j_1}, \dots, t^{j_p})}\, dt^{j_1} \wedge \dots \wedge dt^{j_p}.
+\end{aligned}
+$$
+
+Ийм тэнцэтгэлүүдийг бүх эрэмбэлэгдсэн $1 \leqslant i_1 < \dots < i_p \leqslant n$ цуглуулгуудын дагуу нийлбэрлэснээр (21) харьцааны баруун талыг гарган авна.
+
+Ийнхүү бид техникийн хувьд чухал ач холбогдолтой дараах өгүүлбэрийг баталлаа.
+
+**Батламж.** *Хэрэв $V \subset \mathbb{R}^n$ мужид $\omega$ дифференциал хэлбэр өгөгдсөн, харин $\varphi : U \to V$ нь $U \subset \mathbb{R}^m$ мужийг $V$ руу буулгах гөлгөр буулгалт бол $\varphi^*\omega$ хэлбэрийн координатын бичлэгийг $\omega$ хэлбэрийн*
+
+$$
+\sum_{1 \leqslant i_1 < \dots < i_p \leqslant n} a_{i_1, \dots, i_p}(x)\, dx^{i_1} \wedge \dots \wedge dx^{i_p}
+$$
+
+*координатын бичлэгт $x = \varphi(t)$ хувьсагчдыг шууд орлуулж солих замаар (цаашид гадаад үржвэрийн чанаруудын дагуу хувиргаснаар) гарган авч болно.*
+
+**Жишээ 14.** Тухайлбал, хэрэв $m = n = p$ бол (21) харьцаа нь
+
+$$
+\varphi^*(dx^1 \wedge \dots \wedge dx^n) = \det \varphi'(t)\, dt^1 \wedge \dots \wedge dt^n \tag{22}
+$$
+
+тэнцэтгэлд шилжинэ.
+
+Тэгэхээр хэрэв давхар интегралын тэмдгийн доор $f(x)\, dx^1 \dots dx^n$-ийн оронд $f(x)\, dx^1 \wedge \dots \wedge dx^n$ гэж бичвэл чиглүүлэлтийг хадгалах диффеоморфизмуудын ($\det \varphi'(t) > 0$ байх) үед давхар интегралд хувьсагч солих
+
+$$
+\int_{V=\varphi(U)} f(x)\, dx = \int_U f(\varphi(t)) \det \varphi'(t)\, dt
+$$
+
+томьёо нь нэг хэмжээст тохиолдолд байдагтай адилаар $x = \varphi(t)$ гэж формалаар орлуулснаар автоматаар гарах ба түүнд дараах хэлбэрийг өгч болох байсан:
+
+$$
+\int_{\varphi(U)} \omega = \int_U \varphi^*\omega. \tag{23}
+$$
+
+Төгсгөлд нь хэрэв $V \subset \mathbb{R}_x^n$ мужаас авсан $\omega$ хэлбэрийн $p$ зэрэг нь $\varphi : U \to V$-ээр $V$ муж руу буугдах $U \subset \mathbb{R}^m$ мужийн $m$ хэмжээсээс их бол $U$ дээрх $\omega$-д харгалзах $\varphi^*\omega$ хэлбэр нь тэг хэлбэр байх нь илэрхий болохыг анзааръя. Тиймээс $\varphi^* : \Omega^p(V) \to \Omega^p(U)$ буулгалт нь ерөнхийдөө *инъектив (injective)* байх албагүй.
+
+Нөгөө талаас, хэрэв $\varphi : U \to V$ нь гөлгөр урвуу $\varphi^{-1} : V \to U$ буулгалттай бол (20) харьцаа болон $\varphi^{-1} \circ \varphi = e_U$, $\varphi \circ \varphi^{-1} = e_V$ тэнцэтгэлүүдийн хүчээр бид $(\varphi)^* \circ (\varphi^{-1})^* = e_U^*$, $(\varphi^{-1})^* \circ (\varphi)^* = e_V^*$ гарган авах ба энд $e_U^*$ ба $e_V^*$ нь харгалзан $\Omega^p(U)$ ба $\Omega^p(V)$-ийн *адилтгал (identity)* буулгалтууд тул $\varphi^* : \Omega^p(V) \to \Omega^p(U)$, $(\varphi^{-1})^* : \Omega^p(U) \to \Omega^p(V)$ буулгалтууд нь хүлээгдэж байсанчлан харилцан урвуу болно. Өөрөөр хэлбэл энэ тохиолдолд $\varphi^* : \Omega^p(V) \to \Omega^p(U)$ буулгалт нь *биектив (bijective)* байна.
+
+Эцэст нь, дээр заасан (18)—(20) чанаруудын зэрэгцээ хэлбэрүүдийг зөөх $\varphi^*$ буулгалт нь мөн
+
+$$
+\varphi^*(d\omega) = d(\varphi^*\omega) \tag{24}
+$$
+
+харьцааг хангадаг болохыг шалгаж болохыг тэмдэглэе.
+
+Энэхүү зарчмын хувьд чухал тэнцэтгэл нь тухайлбал бидний координатын хэлбэрээр тодорхойлсон хэлбэрүүдийг дифференциалчлах үйлдэл нь үнэн хэрэгтээ дифференциалчлагдах $\omega$ хэлбэр бичигдсэн координатын системийн сонголтоос үл хамаардгийг харуулж байна. Энэ тухай XV бүлэгт илүү дэлгэрэнгүй хэлэлцэх болно.
+
+## 5. Гадаргуу дээрх хэлбэрүүд
+
+**Тодорхойлолт 3.** Хэрэв гөлгөр $S \subset \mathbb{R}^n$ гадаргуугийн $x \in S$ цэг бүрд $S$-д шүргэх $TS_x$ хавтгайн векторууд дээр $\omega(x)$ $p$-хэлбэр тодорхойлогдсон бол *гадаргуу дээр* $\omega$ дифференциал $p$-хэлбэр өгөгдсөн байна гэнэ.
+
+**Жишээ 15.** Хэрэв гөлгөр $S$ гадаргуу нь $\omega$ хэлбэр тодорхойлогдсон $D \subset \mathbb{R}^n$ мужид орших бол дурын $x \in S$ цэгт $TS_x \subset TD_x$ агууламж биелэх тул $\omega(x)$ хэлбэрийн $TS_x$ дээрх *нарийсгалыг (restriction)* авч үзэж болно. Ингэснээр $S$ дээр $\omega|_S$ хэлбэр үүсэх бөгөөд үүнийг $\omega$ *хэлбэрийн $S$ гадаргуу дээрх нарийсгал* гэж нэрлэх нь зүй ёсны юм.
+
+Бидний мэдэж байгаачлан гадаргууг локаль байдлаар эсвэл бүхэлд нь параметрийн аргаар өгдөг. $\varphi : U \to S = \varphi(U) \subset D$ нь $D$ муж дахь параметрчлагдсан гөлгөр гадаргуу, харин $\omega$ нь $D$ дахь хэлбэр байг. Тэгвэл $\omega$ хэлбэрийг параметрүүдийн $U$ муж руу зөөж, $\varphi^*\omega$-г дээр тогтоосон алгоритмын дагуу координатын хэлбэрээр бичиж болно. Энэ үед $U$-д гарган авах $\varphi^*\omega$ хэлбэр нь $\varphi^*(\omega|_S)$ хэлбэртэй давхцах нь ойлгомжтой.
+
+Аливаа $t \in U$ цэгт $\varphi'(t) : TU_t \to TS_x$ нь $TU_t$ ба $TS_x$-ийн хоорондох *изоморфизм (isomorphism)* болох тул хэлбэрүүдийг $S$-ээс $U$ руу ч, $U$-ээс $S$ рүү ч зөөж болно гэдгийг анзааръя. Иймээс гөлгөр гадаргууг өөрийг нь ихэвчлэн локаль буюу бүхэлд нь параметрийн хэлбэрээр өгдөгтэй адилаар тэдгээрийн дээрх хэлбэрүүдийг ч эцсийн дүндээ ихэвчлэн локаль картуудын параметрүүдийн өөрчлөгдөх мужуудад өгдөг.
+
+**Жишээ 16.** $\omega_{\boldsymbol{V}}^2$ нь чиглүүлэгдсэн Евклидийн $\mathbb{R}^3$ огторгуйн $D$ муж дахь урсгалын хурдны $\boldsymbol{V}$ вектор орноор үүсгэгдсэн жишээ 8-д авч үзсэн урсгалын хэлбэр байг. Хэрэв $S$ нь $D$ дэх гөлгөр чиглүүлэгдсэн гадаргуу бол $\omega_{\boldsymbol{V}}^2$ хэлбэрийн $S$ дээрх $\omega_{\boldsymbol{V}}^2|_S$ нарийсгалыг авч үзэж болно. Энэ үед гарах $\omega_{\boldsymbol{V}}^2|_S$ хэлбэр нь $S$ гадаргуугийн элемент бүрээр нэвтрэх урсгалыг тодорхойлно.
+
+Хэрэв $\varphi : I \to S$ нь $S$ гадаргуугийн локаль карт бол $\omega_{\boldsymbol{V}}^2$ хэлбэрийн (12) координатын илэрхийлэлд $x = \varphi(t)$ хувьсагч солилт хийснээр гадаргуугийн өгөгдсөн локаль координатуудаар $I$ квадрат дээр тодорхойлогдсон $\varphi^*\omega_{\boldsymbol{V}}^2 = \varphi^*(\omega_{\boldsymbol{V}}^2|_S)$ хэлбэрийн координатын илэрхийллийг гарган авна.
+
+**Жишээ 17.** $\omega_{\boldsymbol{F}}^1$ нь Евклидийн огторгуйн $D$ мужид үйлчлэх $\boldsymbol{F}$ хүчний орноор үүсгэгдсэн жишээ 7-д авч үзсэн ажлын хэлбэр байг. $\varphi : I \to \varphi(I) \subset D$ нь *гөлгөр зам (smooth path)* ($\varphi$ нь заавал гомеоморфизм байх албагүй) байг. Тэгвэл хэлбэрүүдийг нарийсгах ба зөөх ерөнхий зарчмын дагуу $I$ хэрчим дээр $\varphi^*\omega_{\boldsymbol{F}}^1$ хэлбэр үүсэх бөгөөд түүний $a(t)\, dt$ координатын илэрхийллийг $\omega_{\boldsymbol{F}}^1$ хэлбэрийн (11) координатын илэрхийлэлд $x = \varphi(t)$ хувьсагч солилтыг гүйцэтгэснээр гарган авч болно.
+
+## Бодлого ба дасгалууд
+
+**1.** $\mathbb{R}^n$ дэх дараах $\omega$ дифференциал хэлбэрүүдийн утгыг заагдсан векторуудын цуглуулгууд дээр тооцоол:
+
+   a) $\xi = (1, 2, 3) \in T\mathbb{R}_{(3,2,1)}^3$ вектор дээр $\omega = x^2\, dx^1$;
+
+   b) $\xi_1, \xi_2 \in T\mathbb{R}_{(1,0,0,0)}^4$ векторуудын эрэмбэлэгдсэн хос дээр $\omega = dx^1 \wedge dx^3 + x^1\, dx^2 \wedge dx^4$;
+
+   c) $f = x^1 + 2x^2 + \dots + nx^n$ үед $\omega = df$ ба $\xi = \bigl(1, -1, \dots, (-1)^{n-1}\bigr) \in T\mathbb{R}_{(1,1,\dots,1)}^n$.
+
+**2.** a) Хэрэв $i_1, \dots, i_k$ индексүүд бүгд ялгаатай биш бол $dx^{i_1} \wedge \dots \wedge dx^{i_k}$ хэлбэр адилтгалаар тэгтэй тэнцүү болохыг шалга.
+
+   b) $n$-хэмжээст вектор огторгуй дээр $p > n$ зэрэгтэй тэгээс ялгаатай сөрөг тэгш хэмт хэлбэр байхгүй болохыг тайлбарла.
+
+   c) Дараах хэлбэрээр өгөгдсөн хэлбэрийн бичлэгийг хялбарчил:
+
+$$
+2\, dx^1 \wedge dx^3 \wedge dx^2 + 3\, dx^2 \wedge dx^1 \wedge dx^2 - dx^2 \wedge dx^3 \wedge dx^1.
+$$
+
+   d) Хаалтыг задалж төстэй гишүүдийг эмхэтгэ:
+
+$$
+(x^1\, dx^2 + x^2\, dx^1) \wedge (x^3\, dx^1 \wedge dx^2 + x^2\, dx^1 \wedge dx^3 + x^1\, dx^2 \wedge dx^3).
+$$
+
+   e) $f = \ln(1 + |x|^2)$, $g = \sin |x|$, $x = (x^1, x^2, x^3)$ үед $df \wedge dg$ хэлбэрийг $dx^{i_1} \wedge dx^{i_2}$, $1 \leqslant i_1 < i_2 \leqslant 3$ хэлбэрүүдийн комбинац хэлбэрээр бич.
+
+   f) $\mathbb{R}^n$-д
+
+$$
+df^1 \wedge \dots \wedge df^n(x) = \det\left(\frac{\partial f^i}{\partial x^j}\right)(x)\, dx^1 \wedge \dots \wedge dx^n
+$$
+
+болохыг шалга.
+
+   g) Бүх тооцоог хийж $1 \leqslant k \leqslant n$ үед
+
+$$
+df^1 \wedge \dots \wedge df^k = \sum_{1 \leqslant i_1 < i_2 < \dots < i_k \leqslant n} \det\begin{pmatrix}
+\dfrac{\partial f^1}{\partial x^{i_1}} & \dots & \dfrac{\partial f^1}{\partial x^{i_k}} \\[1.2ex]
+\vdots & \ddots & \vdots \\[0.6ex]
+\dfrac{\partial f^k}{\partial x^{i_1}} & \dots & \dfrac{\partial f^k}{\partial x^{i_k}}
+\end{pmatrix} dx^{i_1} \wedge \dots \wedge dx^{i_k}
+$$
+
+болохыг харуул.
+
+**3.** a) Тэгш зэрэгтэй $\alpha$ хэлбэр дурын $\beta$ хэлбэртэй коммутатив байх буюу $\alpha \wedge \beta = \beta \wedge \alpha$ болохыг харуул.
+
+   b) $\omega = \sum_{i=1}^n dp_i \wedge dq^i$ ба $\omega^n = \omega \wedge \dots \wedge \omega$ ($n$ удаа) байг. Дараах тэнцэтгэлийг шалга:
+
+$$
+\omega^n = n!\, dp_1 \wedge dq^1 \wedge \dots \wedge dp_n \wedge dq^n = (-1)^{\frac{n(n-1)}{2}} n!\, dp_1 \wedge \dots \wedge dp_n \wedge dq^1 \wedge \dots \wedge dq^n.
+$$
+
+**4.** a) $f(x) = (x^1) + (x^2)^2 + \dots + (x^n)^n$ үед $\omega = df$ хэлбэрийг $dx^1, \dots, dx^n$ хэлбэрүүдийн комбинац хэлбэрээр бичиж, $\omega$ хэлбэрийн $d\omega$ дифференциалыг ол.
+
+   b) Дурын $f \in C^{(2)}(D, \mathbb{R})$ функцийн хувьд $d^2 f \equiv 0$ болохыг шалга, энд $d^2 = d \circ d$, харин $d$ нь гадаад дифференциалчлалын оператор.
+
+   c) Хэрэв $\omega = a_{i_1 \dots i_k}(x)\, dx^{i_1} \wedge \dots \wedge dx^{i_k}$ хэлбэрийн $a_{i_1 \dots i_k}$ коэффициентүүд $C^{(2)}(D, \mathbb{R})$ ангид харьяалагддаг бол $D$ мужид $d^2\omega \equiv 0$ болохыг харуул.
+
+   d) $\dfrac{y\, dx - x\, dy}{x^2 + y^2}$ хэлбэрийн гадаад дифференциалыг түүний тодорхойлогдох мужид ол.
+
+**5.** Хэрэв $\int_D f(x)\, dx^1 \dots dx^n$ давхар интегралын тэмдгийн доор $dx^1 \dots dx^n$ үржвэрийг $dx^1 \wedge \dots \wedge dx^n$ хэлбэр гэж ойлговол жишээ 14-ийн үр дүн ёсоор бид давхар интегралд хувьсагч солих томьёоны интегралын доорх илэрхийллүүдийг формалаар гарган авах боломжтой болно. Энэхүү зөвлөмжийн дагуу Декартын координатаас дараах координатуудад шилжих шилжилтийг гүйцэтгэ:
+
+   a) $\mathbb{R}^2$ дахь *туйлын координатад (polar coordinates)*;
+
+   b) $\mathbb{R}^3$ дахь *цилиндр координатад (cylindrical coordinates)*;
+
+   c) $\mathbb{R}^3$ дахь *бөмбөрцөг координатад (spherical coordinates)*.
+
+**6.** Дараах хэлбэрүүдийн нарийсгалыг ол:
+
+   a) $dx^i$ хэлбэрийг $x^i = 1$ гиперхавтгай дээр;
+
+   b) $dx \wedge dy$ хэлбэрийг $x = x(t)$, $y = y(t)$, $a < t < b$ муруй дээр;
+
+   c) $dx \wedge dy$ хэлбэрийг $\mathbb{R}^3$ дэх $x = c$ тэгшитгэлээр өгөгдөх хавтгай дээр;
+
+   d) $dy \wedge dz + dz \wedge dx + dx \wedge dy$ хэлбэрийг $\mathbb{R}^3$ дэх стандарт нэгж кубын талсууд дээр;
+
+   e) $\omega_i = dx^1 \wedge \dots \wedge dx^{i-1} \wedge \widehat{dx^i} \wedge dx^{i+1} \wedge \dots \wedge dx^n$ хэлбэрийг $\mathbb{R}^n$ дэх стандарт нэгж кубын талсууд дээр; $\widehat{\phantom{a}}$ тэмдэг нь бичигдсэн үржвэрээс хасагдаж буй $dx^i$ дифференциалын дээр тавигдсан.
+
+**7.** Координатын эх дээр төвтэй $R$ радиустай сфер дээрх дараах хэлбэрүүдийн нарийсгалыг $\mathbb{R}^3$-ийн бөмбөрцөг координатаар илэрхийл:
+
+   a) $dx$;
+
+   b) $dy$;
+
+   c) $dy \wedge dz$.
+
+**8.** $\varphi : \mathbb{R}^2 \to \mathbb{R}^2$ буулгалт $(u, v) \mapsto (u \cdot v, 1) = (x, y)$ хэлбэрээр өгөгдсөн. Дараах хэлбэрүүдийг ол:
+
+   a) $\varphi^*(dx)$;
+
+   b) $\varphi^*(dy)$;
+
+   c) $\varphi^*(y\, dx)$.
+
+**9.** $d : \Omega^p(D) \to \Omega^{p+1}(D)$ гадаад дифференциал нь дараах чанаруудыг хангадаг болохыг шалга:
+
+   a) $d(\omega_1 + \omega_2) = d\omega_1 + d\omega_2$;
+
+   b) $d(\omega_1 \wedge \omega_2) = d\omega_1 \wedge \omega_2 + (-1)^{\deg \omega_1} \omega_1 \wedge d\omega_2$, энд $\deg \omega_1$ нь $\omega_1$ хэлбэрийн зэрэг;
+
+   c) $\forall \omega \in \Omega^p \quad d(d\omega) = 0$;
+
+   d) $\forall f \in \Omega^0 \quad df = \sum_{i=1}^n \dfrac{\partial f}{\partial x^i}\, dx^i$.
+
+   a—d чанаруудыг хангах $d : \Omega^p(D) \to \Omega^{p+1}(D)$ буулгалт цорын ганц болохыг харуул.
+
+**10.** $\varphi : U \to V$ буулгалтад харгалзах $\varphi^* : \Omega^p(V) \to \Omega^p(U)$ буулгалт нь дараах чанаруудыг хангадаг болохыг шалга:
+
+   a) $\varphi^*(\omega_1 + \omega_2) = \varphi^*\omega_1 + \varphi^*\omega_2$;
+
+   b) $\varphi^*(\omega_1 \wedge \omega_2) = \varphi^*\omega_1 \wedge \varphi^*\omega_2$;
+
+   c) $d\varphi^*\omega = \varphi^* d\omega$;
+
+   d) хэрэв мөн $\psi : V \to W$ буулгалт байгаа бол $(\psi \circ \varphi)^* = \varphi^* \circ \psi^*$.
+
+**11.** Гөлгөр $k$-хэмжээст гадаргуу нь түүний дээр хаа сайгүй *үл бөхөх (nowhere-vanishing)* $k$-хэлбэр оршин байх тэр бөгөөд зөвхөн тэр тохиолдолд чиглүүлэгдэх болохыг харуул.
+
+[^1]: Эх номын 185-р хуудсанд $TG_{x_0}$ гэж хэвлэгдсэнийг $TD_{x_0}$ болгон залруулав.
+
+[^2]: Эх номын 192-р хуудсанд $\omega(\varphi(t))(\varphi'_1\boldsymbol{\tau}_1, \dots, \varphi'_p\boldsymbol{\tau}_p)$ гэж хэвлэгдсэнийг $\omega(\varphi(t))(\varphi'(t)\boldsymbol{\tau}_1, \dots, \varphi'(t)\boldsymbol{\tau}_p)$ болгон залруулав.
+
+[^3]: Эх номын 193-р хуудсанд $(\xi_1^1, \dots, \xi_1^m)$, $(\xi_2^1, \dots, \xi_2^m)$ гэж хэвлэгдсэнийг $(\xi_1^1, \dots, \xi_1^n)$, $(\xi_2^1, \dots, \xi_2^n)$ болгон залруулав.
+
+[^4]: Хэрэв (19)-ийг цэг бүрээр ашиглавал $\varphi^*(a(x)\omega) = a(\varphi(t))\varphi^*\omega$ болох нь харагдана.

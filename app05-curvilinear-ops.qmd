@@ -1,0 +1,404 @@
+# Хавсралт 5. Муруй шугаман координат дахь орны онолын операторууд {.unnumbered}
+
+## Оршил хоёр үг
+
+Математик анализын бараг ямар ч бодлогын хураамж, тэр ч байтугай сурах бичигт ихэвчлэн дараах маягаар энгийнээр өгүүлсэн байдаг. «Хүүхдүүд ээ, цээжлээрэй»:
+
+$U(x, y, z)$ функцийн *градиент (gradient)* гэж
+
+$$
+\operatorname{grad} U := \left(\frac{\partial U}{\partial x}, \frac{\partial U}{\partial y}, \frac{\partial U}{\partial z}\right)
+$$
+
+векторыг нэрлэдэг.
+
+$A = (P, Q, R)(x, y, z)$ вектор орны (*vector field*) *ротор (rotor / curl)* гэж
+
+$$
+\operatorname{rot} A := \left(\frac{\partial R}{\partial y} - \frac{\partial Q}{\partial z}, \quad \frac{\partial P}{\partial z} - \frac{\partial R}{\partial x}, \quad \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)
+$$
+
+векторыг нэрлэдэг.
+
+$B = (P, Q, R)(x, y, z)$ вектор орны *дивергенц (divergence)* гэж
+
+$$
+\operatorname{div} B := \frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} + \frac{\partial R}{\partial z}
+$$
+
+функцийг нэрлэдэг.
+
+Энэ нь зөвхөн декартын координатад л үнэн болохыг, мөн хэрэв координатын систем өөр бол хэрхэн ба юу хийх ёстойг ихэвчлэн хэлэлцдэггүй. Энэ нь ч ойлгомжтой, учир нь ийм асуудлыг тавихын тулд л эдгээр объектын ямар нэгэн зохистой тодорхойлолт аль хэдийн шаардагдах билээ.
+
+## § 1. Алгебр ба геометрээс сануулах зүйлс
+
+### 1. Билинейн хэлбэр ба түүний координатын илэрхийлэл
+
+**a. Скаляр үржвэр ба ерөнхий билинейн хэлбэр.** Бид скаляр үржвэр (*inner product*) $\langle \,,\, \rangle$ бүхий вектор огторгуйг (*vector space*) авч үзэх гэж байна. Одоохондоо $\langle \,,\, \rangle$-ийг $n$-хэмжээст $X$ вектор огторгуй дээрх дурын *билинейн хэлбэрийн (bilinear form)* тэмдэглэгээ гэж үзэж болно. Хэрэв огторгуйд $\xi_1, \dots, \xi_n$ суурь (*basis*) сонгосон бол огторгуйн объектууд (тухайлбал, векторууд ба хэлбэрүүд) координатын илэрхийлэлтэй болдог. Үүнийг $\langle \,,\, \rangle$ билинейн хэлбэрт хамааруулан сануулъя.
+
+Сонгосон сууриарх задлалаар нь $x = x^i \xi_i$, $y = y^j \xi_j$ хоёр вектор авбал $\langle x, y \rangle = \langle x^i \xi_i, y^j \xi_j \rangle = \langle \xi_i, \xi_j \rangle x^i y^j = g_{ij} x^i y^j$ болно. Энд ердийнхөөр дээд ба доод давтагдсан индексээр нийлбэрлэхийг бүхэлд нь далд ойлгож байгаа. Ийнхүү огторгуйн суурь өгөгдсөн үед $\langle \xi_i, \xi_j \rangle = g_{ij}$ хэмжигдэхүүнүүдийн цуглуулга нь билинейн хэлбэрийг бүрэн тодорхойлно.
+
+Хэрэв хэлбэр нь скаляр үржвэр бөгөөд $i \neq j$ үед $g_{ij} = 0$ бол суурийг *ортогональ (orthogonal)* гэж тооцдог. Мэдээж энд ихэвчлэн хэлбэр нь үл бөхөх байхыг урьдчилан таамагладаг.
+
+**b. Билинейн хэлбэрийн үл бөхөх чанар.** Хэрэв $\langle \,,\, \rangle$ билинейн хэлбэр нь нэг аргументын бэхлэгдсэн утга дээр нөгөө аргументын хувьд тэгтэй адилтгал тэнцүү байх нь зөвхөн бэхлэгдсэн аргумент нь тэг (тэг вектор) байх тохиолдолд л биелдэг бол уг хэлбэрийг *үл бөхөх (nondegenerate)* гэж нэрлэнэ.
+
+Хэлбэр үл бөхөх байх нь $(g_{ij})$ матрицын тодорхойлогч (*determinant*) тэгээс ялгаатай байхтай эквивалент юм. Үнэхээр, хэрэв бэхлэгдсэн $x = x^i \xi_i$ вектор нь $y$-ийн хувьд $\langle x, y \rangle \equiv 0$ байхаар өгөгдсөн бол дурын $j \in \{1, \dots, n\}$ утгын хувьд $\langle \xi_i, \xi_j \rangle x^i = 0$ ба $g_{ij} x^i = 0$ байна. Энэхүү *нэгэн төрлийн тэгшитгэлийн систем (homogeneous system of equations)* нь зөвхөн системийн $(g_{ij})$ матрицын тодорхойлогч тэгээс ялгаатай үед л цор ганц (тэг) шийдтэй байна.
+
+### 2. Вектор — хэлбэрийн харгалзаа
+
+**a. $2$-хэлбэр өгөгдсөн үеийн вектор — $1$-хэлбэрийн харгалзаа.** $\langle \,,\, \rangle$ $2$-хэлбэр байгаа нөхцөлд $A$ вектор бүрд $\langle A, x \rangle$ гэсэн шугаман функц болох $1$-хэлбэрийг харгалзуулж болно. Хэрэв $\langle \,,\, \rangle$ хэлбэр үл бөхөх бол ийм харгалзаа нь харилцан нэг утгатай байна. Үнэхээр, хэрэв ямар нэгэн $a(x) = a_j x^j$ (энд $a_j = a(\xi_j)$) шугаман функц өгөгдсөн бөгөөд бид түүнийг $A = A^i \xi_i$ байх $\langle A, x \rangle$ хэлбэрээр илэрхийлэхийг хүсвэл $A$ векторын координатуудад $a(\xi_j) = \langle \xi_i, \xi_j \rangle A^i$, $j \in \{1, \dots, n\}$ тэгшитгэлийн систем үүсэх ба энэ нь $(g_{ij})$ матрицын тодорхойлогч тэгээс ялгаатай бол нэг утгатай бодогдоно.
+
+Ийнхүү яг тэр $\{\xi_i\}$ суурь дахь $A = A^i \xi_i$ векторын координатууд ба $a$ $1$-хэлбэрийн коэффициентүүд нь харилцан урвуу
+
+$$
+a_j = g_{ij} A^i, \qquad A^i = g^{ij} a_j
+$$
+
+харьцаануудаар холбогдоно.
+
+**b. Вектор — $(n - 1)$-хэлбэрийн харгалзаа.** Үүнтэй адилаар үл бөхөх $\Omega$ $n$-хэлбэр байгаа нөхцөлд $B$ вектор бүрд $\Omega(B, \dots)$ гэсэн $(n - 1)$-хэлбэрийг харгалзуулж болно.
+
+Доор бид $A, B$ вектор орнуудтай харьцаж, дурдсан процедуруудыг шүргэгч огторгуйд (*tangent space*) — жишээлбэл, $\langle \,,\, \rangle$ скаляр үржвэр ба $\Omega^n$ *эзлэхүүний хэлбэр (volume form)* өгөгдсөн нөхцөлд харгалзан $\omega_A^1 = \langle A, \cdot \rangle$ *ажлын хэлбэр (work form)* болон $\omega_B^{n-1} = \Omega^n(B, \dots)$ *урсгалын хэлбэр (flux form)* дээр хэрэгжүүлэх болно.
+
+### 3. Муруй шугаман координат ба метрик
+
+**a. Муруй шугаман координат, метрик ба эзлэхүүний хэлбэр.** $n$-хэмжээст гадаргуу (*олон янз*, *manifold*) дээр ямар нэгэн $(t^1, \dots, t^n)$ *локаль координатаар (local coordinates)* (*локаль картад (local chart)*) $t$ параметрт харгалзах гадаргууд татсан шүргэгч хавтгай дахь (шүргэгч огторгуй дахь) $\langle \,,\, \rangle(t)$ скаляр үржвэрийг тодорхойлдог $g_{ij}(t)\,dt^i\,dt^j$ хэлбэрээр өгөгдөх *метрик (metric)* оршин байг.
+
+Жишээлбэл, хэрэв параметрчилсэн хэлбэрээр өгөгдсөн гадаргуу (эсвэл муруй) Евклидийн огторгуйд шигтгэгдсэн бол гадаргууд татсан шүргэгч хавтгайнууд (огторгуйнууд) дахь скаляр үржвэр нь агуулж буй огторгуйгаас зүй ёсоор өдөөгдөнө (*induced*).
+
+Ийм гадаргуугийн талбайг ($n$-хэмжүүрийг) хэрхэн олохыг бид бүр мэднэ — $\Omega^n = \sqrt{\det g_{ij}}\,dt^1 \wedge \dots \wedge dt^n$ эзлэхүүний хэлбэрийг интегралчлах хэрэгтэй.
+
+**b. Муруй шугаман координатын ортогональ систем ба ортууд.** $(t^1, \dots, t^n)$ муруй шугаман координатын систем нь $i \neq j$ үед $g_{ij}(t) \equiv 0$ бол *ортогональ (orthogonal)* гэж нэрлэгддэгийг сануулъя.
+
+Муруй шугаман координатын ортогональ системд уртын элемент (*element of length*) ялангуяа энгийнээр
+
+$$
+ds^2 = g_{11}(t)(dt^1)^2 + \dots + g_{nn}(t)(dt^n)^2
+$$
+
+гэж бичигдэх бөгөөд үүнийг ихэвчлэн илүү товч тэмдэглэгээгээр
+
+$$
+ds^2 = E_1(t)(dt^1)^2 + \dots + E_n(t)(dt^n)^2
+$$
+
+гэж дахин бичдэг.
+
+Координатын чиглэлүүдийн $\xi_1 = (1, 0, \dots, 0)$, $\dots$, $\xi_n = (0, \dots, 0, 1)$ векторууд нь $t$ параметрийн утгад харгалзах шүргэгч огторгуйн суурийг үүсгэнэ. Гэвч эдгээр векторын норм (урт) нь ерөнхийдөө нэгжтэй тэнцүү биш. Координатын систем ортогональ эсэхээс үл хамааран үргэлж $\langle \xi_i, \xi_i \rangle(t) = g_{ii}(t)$, өөрөөр хэлбэл $i \in \{1, \dots, n\}$ үед $|\xi_i| = \sqrt{g_{ii}(t)}$ байна.
+
+Тэгэхээр координатын чиглэлүүдийн *ортууд (unit coordinate vectors)* болох $e_1, \dots, e_n$ (нэгж урттай векторууд) нь дараах координатын илэрхийлэлтэй байна:
+
+$$
+e_1 = \left(\frac{1}{\sqrt{g_{11}}}, 0, \dots, 0\right), \quad \dots, \quad e_n = \left(0, \dots, 0, \frac{1}{\sqrt{g_{nn}}}\right).
+$$
+
+Тухайлбал, хэрэв муруй шугаман координатын систем ортогональ бол харгалзах шүргэгч огторгуй дахь *ортонормчлогдсон суурь (orthonormal basis)* нь координатын чиглэлүүдийн дараах векторуудын систем байна:
+
+$$
+e_1 = \left(\frac{1}{\sqrt{E_1}}, 0, \dots, 0\right), \quad \dots, \quad e_n = \left(0, \dots, 0, \frac{1}{\sqrt{E_n}}\right).
+$$
+
+**c. Декартын, цилиндр ба бөмбөрцөг координатууд.** Ортогональ координатын системийн жишээгээр $\mathbb{R}^3$ дахь стандарт декартын, цилиндр болон бөмбөрцөг координатууд үйлчилж чадна. Бөмбөрцөг координат дахь $\theta$ өргөргийг бид энд газар зүйчдийг даган экватороос эхлэн тоолох болно.
+
+**Бодлого.** Эдгээр координатын систем тус бүрд $g_{ij}(t)\,dt^i\,dt^j$ метрикийг бичиж, $(e_1, e_2, e_3)$ ортонормчлогдсон суурийг ялган бичнэ үү.
+
+*Хариу:* $\mathbb{R}^3$ Евклидийн огторгуйн декартын $(x, y, z)$, цилиндр $(r, \varphi, z)$ ба бөмбөрцөг $(R, \varphi, \theta)$ координатад $g_{ij}(t)\,dt^i\,dt^j$ квадрат хэлбэр нь харгалзан
+
+$$
+\begin{aligned}
+ds^2 &= dx^2 + dy^2 + dz^2 = \\
+&= dr^2 + r^2\,d\varphi^2 + dz^2 = \\
+&= dR^2 + R^2 \cos^2\theta\,d\varphi^2 + R^2\,d\theta^2
+\end{aligned}
+$$
+
+хэлбэртэй байна.
+
+Декартын, цилиндр ба бөмбөрцөг координатын хувьд координатын чиглэлүүдийн ортуудын гурвал нь харгалзан дараах хэлбэртэй байна:
+
+$$
+\begin{aligned}
+e_x &= (1, 0, 0), & e_y &= (0, 1, 0), & e_z &= (0, 0, 1); \\
+e_r &= (1, 0, 0), & e_\varphi &= \left(0, \frac{1}{r}, 0\right), & e_z &= (0, 0, 1); \\
+e_R &= (1, 0, 0), & e_\varphi &= \left(0, \frac{1}{R\cos\theta}, 0\right), & e_\theta &= \left(0, 0, \frac{1}{R}\right).
+\end{aligned}
+$$
+
+## § 2. Муруй шугаман координат дахь $\operatorname{grad}$, $\operatorname{rot}$, $\operatorname{div}$ операторууд
+
+### 0. Хэлбэрийн дифференциал ба $\operatorname{grad}$, $\operatorname{rot}$, $\operatorname{div}$ операторууд
+
+$U$ функцийн $dU$ дифференциал нь $1$-хэлбэр болдог. $\langle \,,\, \rangle$ скаляр үржвэр байгаа үед бидний мэдэхээр $dU$ $1$-хэлбэрт $dU = \langle A, \cdot \rangle$ байх тодорхой $A$ вектор харгалзана. Энэ векторыг $U$ функцийн *градиент* гэж нэрлээд $\operatorname{grad} U$ гэж тэмдэглэдэг.
+
+Ийнхүү $dU = \langle \operatorname{grad} U, \cdot \rangle$.
+
+Евклидийн $\mathbb{R}^3$ огторгуйд (эсвэл дурын гурван хэмжээст *Риманы олон янз (Riemannian manifold)* дээр) $A$ вектор оронд харгалзах $\omega_A^1 = \langle A, \cdot \rangle$ $1$-хэлбэрийг авсан байг. Энэ хэлбэрийн $d\omega_A^1$ дифференциал нь $2$-хэлбэр $\omega_B^2$ болох ба $\Omega^3$ эзлэхүүний хэлбэр байгаа учир ямар нэгэн $B$ вектор оронд харгалзана (өөрөөр хэлбэл $\omega_B^2 = \Omega^3(B, \cdot, \cdot)$). Тэгвэл $B$ орныг $A$ вектор орны *ротор* гэж нэрлээд $\operatorname{rot} A$ гэж тэмдэглэдэг.
+
+Ийнхүү $d\omega_A^1 = \omega_{\operatorname{rot} A}^2$.
+
+Хэрэв $n$-хэмжээст гадаргуу дээр (жишээлбэл $\mathbb{R}^n$ дээр) $\Omega^n$ эзлэхүүний хэлбэр өгөгдсөн бол $B$ вектор орны урсгалын $(n - 1)$-хэлбэр, тодруулбал $\omega_B^{n-1} = \Omega^n(B, \cdot)$ хэлбэр тодорхойлогдоно. Энэ $(n - 1)$-хэлбэрийн $d\omega_B^{n-1}$ дифференциал нь $n$-хэлбэр болох ба улмаар $\rho\Omega^n$ хэлбэртэй байна. Пропорционалийн коэффициент — $\rho$ функц — нь $B$ вектор орны *дивергенц* гэж нэрлэгдэн $\operatorname{div} B$ гэж тэмдэглэгдэнэ.
+
+Ийнхүү $d\omega_B^{n-1} = (\operatorname{div} B)\,\Omega^n$.
+
+### 1. Функцийн градиент ба түүний координатын илэрхийлэл
+
+**a. Вектор — $1$-хэлбэрийн харгалзааны координатын бичиглэл.** § 1-ийн 2а зүйлд бид $\omega_A^1 = \langle A, \cdot \rangle$ $1$-хэлбэрийн коэффициентүүд болон $A = A^i \xi_i$ векторын координатуудын холбоог гарган авсан. Хэрэв $\xi_i$ векторуудын оронд ижил нэртэй нэгж урттай $e_i$ векторуудыг авбал $\xi_i = \sqrt{g_{ii}}\,e_i$ тул $\{e_i\}$ суурь дахь $A = A_e^i e_i$ векторын координатууд болон түүний хуучин координатууд нь $i \in \{1, \dots, n\}$ үед $A_e^i = A^i\sqrt{g_{ii}}$ харьцаагаар холбогдоно.
+
+Тиймээс холбооны шинэ томьёонууд нь
+
+$$
+a_j = g_{ij}\frac{A_e^i}{\sqrt{g_{ii}}}, \qquad \frac{A_e^i}{\sqrt{g_{ii}}} = g^{ij} a_j
+$$
+
+хэлбэртэй байна.
+
+Эдгээр томьёо нь $A = A_e^i e_i$ вектороор түүнд харгалзах $\omega_A^1 = \langle A, \cdot \rangle = a_j\,dt^j$ хэлбэрийг бичих, мөн эсрэгээрээ $\omega^1 = a_j\,dt^j$ $1$-хэлбэрээр түүнд харгалзах $A = A_e^i e_i$ векторыг олох боломжийг олгодог.
+
+**Бодлого.** $\mathbb{R}^3$ Евклидийн огторгуйн декартын, цилиндр болон бөмбөрцөг координатад $A = A_e^i e_i$ векторт харгалзах $\omega_A^1 = \langle A, \cdot \rangle$ $1$-хэлбэрийн ил хэлбэрийг заана уу.
+
+*Хариу:* $\mathbb{R}^3$ Евклидийн огторгуйн декартын $(x, y, z)$, цилиндр $(r, \varphi, z)$ ба бөмбөрцөг $(R, \varphi, \theta)$ координатад $\omega_A^1$ хэлбэр нь харгалзан дараах хэлбэртэй байна[^tr-1]:
+
+$$
+\begin{aligned}
+\omega_A^1 &= A_x\,dx + A_y\,dy + A_z\,dz = \\
+&= A_r\,dr + A_\varphi r\,d\varphi + A_z\,dz = \\
+&= A_R\,dR + A_\varphi R\cos\theta\,d\varphi + A_\theta R\,d\theta.
+\end{aligned}
+$$
+
+**b. Функцийн дифференциал ба градиент.** $\operatorname{grad} U = A_e^i e_i$ задлалыг олохын тулд $A$ вектор ба $\omega_A^1$ хэлбэрийн холбооны ерөнхий харьцаануудыг $dU = \langle \operatorname{grad} U, \cdot \rangle$ хэлбэрийн тохиолдолд хэрэглэе. $dU = \frac{\partial U}{\partial t^j}\,dt^j$, өөрөөр хэлбэл $a_j = \frac{\partial U}{\partial t^j}$ учраас $A_e^i = g^{ij}\sqrt{g_{ii}}\,\frac{\partial U}{\partial t^j}$ болно.
+
+Муруй шугаман координатын ортогональ системийн тохиолдолд $(g_{ij})$ матриц нь түүнд урвуу $(g^{ij})$ матрицын нэгэн адил диагональ байх бөгөөд $g^{ii} = 1/g_{ii}$ байна. Тиймээс энэ тохиолдолд
+
+$$
+\operatorname{grad} U = \frac{1}{\sqrt{g_{11}}}\frac{\partial U}{\partial t^1} e_1 + \dots + \frac{1}{\sqrt{g_{nn}}}\frac{\partial U}{\partial t^n} e_n.
+$$
+
+**c. Декартын, цилиндр ба бөмбөрцөг координат дахь градиент.**
+
+**Бодлого.** $\mathbb{R}^3$ Евклидийн огторгуйн декартын, цилиндр ба бөмбөрцөг координатад $\operatorname{grad} U = A_e^i e_i$ векторыг бичнэ үү.
+
+*Хариу:* $\mathbb{R}^3$ Евклидийн огторгуйн декартын $(x, y, z)$, цилиндр $(r, \varphi, z)$ ба бөмбөрцөг $(R, \varphi, \theta)$ координатад $\operatorname{grad} U = A_e^i e_i$ вектор нь харгалзан дараах хэлбэртэй байна:
+
+$$
+\begin{aligned}
+\operatorname{grad} U &= \frac{\partial U}{\partial x} e_x + \frac{\partial U}{\partial y} e_y + \frac{\partial U}{\partial z} e_z = \\
+&= \frac{\partial U}{\partial r} e_r + \frac{1}{r}\frac{\partial U}{\partial \varphi} e_\varphi + \frac{\partial U}{\partial z} e_z = \\
+&= \frac{\partial U}{\partial R} e_R + \frac{1}{R\cos\theta}\frac{\partial U}{\partial \varphi} e_\varphi + \frac{1}{R}\frac{\partial U}{\partial \theta} e_\theta.
+\end{aligned}
+$$
+
+### 2. Дивергенц ба түүний координатын илэрхийлэл
+
+**a. Вектор — $(n - 1)$-хэлбэрийн харгалзааны координатын бичиглэл.** Хэрэв $n$-хэмжээст вектор огторгуйд үл бөхөх $\Omega^n$ $n$-хэлбэр байвал $B$ вектор бүрд $\omega_B^{n-1} = \Omega^n(B, \dots)$ $(n - 1)$-хэлбэрийг харилцан нэг утгатай харгалзуулж болдгийг бид мэднэ. Хоёр объектыг хоёуланг нь огторгуйн нэг ижил $\{\xi_i\}$ суурьт бичигдсэн гэж үзээд $B = B^i \xi_i$ векторын координатууд ба $\omega_B^{n-1} = b_i\,x^1 \wedge \dots \wedge \widehat{x^i} \wedge \dots \wedge x^n$ хэлбэрийн коэффициентүүдийн холбооны ил томьёонуудыг бичье. Энд ердийнхөөр $x^i$ нь векторын $i$-р координатыг ялгах үйлдэл бүхий шугаман функц, өөрөөр хэлбэл $x^i(v) := v^i$ байх бөгөөд $\widehat{x^i}$ тэмдэгт нь харгалзах үржүүлэгч хасагдсаныг харуулж байна; харин $n$-хэмжээст вектор огторгуй дахь $\Omega^n$ $n$-хэлбэр нь $x^1 \wedge \dots \wedge x^n$ байх буюу $(\xi_1, \dots, \xi_n)$ суурийн векторуудын цуглуулга дээр нэгжтэй тэнцүү байдаг энэхүү стандарт эзлэхүүний хэлбэрт пропорциональ байна.
+
+Ерөнхийдөө векторуудын дурын $(v_1, \dots, v_n)$ цуглуулга дээрх $\Omega^n = x^1 \wedge \dots \wedge x^n$ хэлбэрийн утга нь эдгээр векторын координатуудаас бүрдсэн $(v_i^j)$ матрицын тодорхойлогчтой тэнцүү учраас тодорхойлогчийг мөрөөр нь задлах дүрмийг тооцон үзвэл
+
+$$
+\Omega^n(B, \dots) = \sum_{i=1}^n (-1)^{i-1} B^i\,x^1 \wedge \dots \wedge \widehat{x^i} \wedge \dots \wedge x^n
+$$
+
+гэж бичиж болно.
+
+Гэтэл $\omega_B^{n-1} = \Omega^n(B, \dots)$ тул
+
+$$
+\sum_{i=1}^n b_i\,x^1 \wedge \dots \wedge \widehat{x^i} \wedge \dots \wedge x^n = \sum_{i=1}^n (-1)^{i-1} B^i\,x^1 \wedge \dots \wedge \widehat{x^i} \wedge \dots \wedge x^n.
+$$
+
+Улмаар $i \in \{1, \dots, n\}$ дурын утгын хувьд $b_i = (-1)^{i-1} B^i$ байна.
+
+Хэрэв $\Omega^n$-ийн оронд $c\,\Omega^n = c\,x^1 \wedge \dots \wedge x^n$ хэлбэр орсон бол бид мэдээж $i \in \{1, \dots, n\}$ дурын утгын хувьд $b_i = (-1)^{i-1} c\,B^i$ харьцаатай байх байсан.
+
+Цаашилбал вектор огторгуйд $\langle \,,\, \rangle$ скаляр үржвэр ба бэхлэгдсэн $\{\xi_i\}$ суурь байгаа үед скаляр үржвэр өөрийнх нь адилаар өгөгдсөн суурьт $g_{ij} = \langle \xi_i, \xi_j \rangle$ хэмжигдэхүүнүүдээр тодорхойлогдох $\sqrt{\det g_{ij}}\,x^1 \wedge \dots \wedge x^n$ зүй ёсны эзлэхүүний хэлбэр үүсдэгийг сануулъя.
+
+Эцэст нь, энэ үед нэгж урттай (нормтой) векторууд нь ерөнхийдөө $\{\xi_i\}$ суурийн векторууд биш, харин $e_i = \xi_i / \sqrt{g_{ii}}$ векторууд болохыг сануулъя. $\xi_i = \sqrt{g_{ii}}\,e_i$ учраас $B = B^i \xi_i$ анхны задлал нь $\{e_i\}$ суурьт $B = B_e^i e_i$ болж хувирах ба энд $B_e^i = \sqrt{g_{ii}}\,B^i$ байна.
+
+Ийнхүү хэрэв огторгуйд скаляр үржвэр байгаа бол $\Omega_g^n = \sqrt{\det g_{ij}}\,x^1 \wedge \dots \wedge x^n$ зүй ёсны эзлэхүүний хэлбэр байх ба хэрэв $\omega_B^{n-1} = \Omega_g^n(B, \dots)$ бол $\omega_B^{n-1} = b_i\,x^1 \wedge \dots \wedge \widehat{x^i} \wedge \dots \wedge x^n$ хэлбэрийн коэффициентүүд болон $e_i = \xi_i / \sqrt{g_{ii}}$ суурийн ортуудаар задалсан $B = B_e^i e_i$ векторын координатууд нь
+
+$$
+b_i = (-1)^{i-1} \sqrt{\det g_{ij}}\,\frac{B_e^i}{\sqrt{g_{ii}}}
+$$
+
+харьцаагаар холбогдоно.
+
+Ортогональ суурьт $\det g_{ij} = g_{11} \cdots g_{nn}$ байна. Энэ тохиолдолд
+
+$$
+b_i = (-1)^{i-1} \sqrt{g_{11} \cdots \widehat{g_{ii}} \cdots g_{nn}}\,B_e^i.
+$$
+
+Өгүүлсэн бүхэн нь $B(t)$ вектор орон болон эзлэхүүний хэлбэрээр уг орноос үүсгэгдэх $\omega_B^{n-1} = \Omega_g^n(B, \dots)$ дифференциал хэлбэрийн холбооны тохиолдолд мэдээж хүчинтэй хэвээр байна.
+
+Тиймээс хэрэв
+
+$$
+\Omega_g^n = \sqrt{\det g_{ij}}(t)\,dt^1 \wedge \dots \wedge dt^n, \qquad \omega_B^{n-1} = b_i(t)\,dt^1 \wedge \dots \wedge \widehat{dt^i} \wedge \dots \wedge dt^n
+$$
+
+бөгөөд $B(t) = B_e^i(t)\,e_i(t)$ нь $(t^1, \dots, t^n)$ муруй шугаман координатын системийн ортуудаарх задлал бол
+
+$$
+b_i = (-1)^{i-1} \frac{\sqrt{\det g_{ij}}}{\sqrt{g_{ii}}} B_e^i, \qquad B_e^i = (-1)^{i-1} \frac{\sqrt{g_{ii}}}{\sqrt{\det g_{ij}}} b_i.
+$$
+
+Хэрэв муруй шугаман координатын систем ортогональ бол өмнөх $b_i = (-1)^{i-1}\sqrt{g_{11} \cdots \widehat{g_{ii}} \cdots g_{nn}}\,B_e^i$ харьцаа үйлчилнэ.
+
+Тухайлбал, $(t^1, t^2, t^3)$ триортогональ муруй шугаман координатын системийн хувьд хамгийн эхэнд дурдсан $E_i = g_{ii}$ тэмдэглэгээг ашиглан $B = B_e^1 e_1 + B_e^2 e_2 + B_e^3 e_3$ векторт харгалзах $\omega_B^2$ хэлбэрийн дараах координатын илэрхийллийг бичиж болно:
+
+$$
+\begin{aligned}
+\omega_B^2 &= B_e^1 \sqrt{E_2 E_3}\,dt^2 \wedge dt^3 + B_e^2 \sqrt{E_3 E_1}\,dt^3 \wedge dt^1 + B_e^3 \sqrt{E_1 E_2}\,dt^1 \wedge dt^2 = \\
+&= \sqrt{E_1 E_2 E_3}\left(\frac{B_e^1}{\sqrt{E_1}}\,dt^2 \wedge dt^3 + \frac{B_e^2}{\sqrt{E_2}}\,dt^3 \wedge dt^1 + \frac{B_e^3}{\sqrt{E_3}}\,dt^1 \wedge dt^2\right).
+\end{aligned}
+$$
+
+(Гурван хэмжээст тохиолдолд $\omega^2$ $2$-хэлбэрийг ихэвчлэн $b_1\,dt^2 \wedge dt^3 + b_2\,dt^1 \wedge dt^3 + b_3\,dt^1 \wedge dt^2$ гэж бус, харин $a_1\,dt^2 \wedge dt^3 + a_2\,dt^3 \wedge dt^1 + a_3\,dt^1 \wedge dt^2$, жишээлбэл $P\,dy \wedge dz + Q\,dz \wedge dx + R\,dx \wedge dy$ гэж бичдэгийг анхаарна уу.)
+
+**Бодлого.** $\mathbb{R}^3$ Евклидийн огторгуйн декартын, цилиндр болон бөмбөрцөг координатад $B = B_e^i e_i$ вектор оронд харгалзах $\omega_B^2 = \Omega_g^3(B, \dots)$ $2$-хэлбэрийн ил хэлбэрийг заана уу.
+
+*Хариу:* $\mathbb{R}^3$ Евклидийн огторгуйн декартын $(x, y, z)$, цилиндр $(r, \varphi, z)$ ба бөмбөрцөг $(R, \varphi, \theta)$ координатад $\omega_B^2$ хэлбэр нь харгалзан дараах хэлбэртэй байна:
+
+$$
+\begin{aligned}
+\omega_B^2 &= B_x\,dy \wedge dz + B_y\,dz \wedge dx + B_z\,dx \wedge dy = \\
+&= B_r r\,d\varphi \wedge dz + B_\varphi\,dz \wedge dr + B_z r\,dr \wedge d\varphi = \\
+&= B_R R^2\cos\theta\,d\varphi \wedge d\theta + B_\varphi R\,d\theta \wedge dR + B_\theta R\cos\theta\,dR \wedge d\varphi.
+\end{aligned}
+$$
+
+**b. Урсгалын дифференциал хэлбэр ба хурдны орны дивергенц.** $\omega_B^{n-1} = \Omega_g^n(B, \dots)$ хэлбэрийг ихэвчлэн *урсгалын хэлбэр* гэж нэрлэдэг, учир нь $B$ нь урсгалын хурдны орон байх тохиолдолд гадаргуугаар гарах зарцуулалт (урсгалыг) олохын тулд (ядаж $n = 3$ үед) чухам энэ хэлбэрийг л интегралчлах хэрэгтэй болдог.
+
+$\omega_B^{n-1}$ урсгалын хэлбэрийн дифференциал нь эзлэхүүний хэлбэрт пропорциональ $n$-хэлбэр юм. Бидний мэдэхээр пропорционалийн коэффициентийг $B$ орны дивергенц гэж нэрлэдэг.
+
+Ийнхүү $d\omega_B^{n-1} = \operatorname{div} B\,\Omega_g^n$.
+
+Бид $B = B_e^i e_i$ орон өөрөөр нь түүний $\operatorname{div} B$ дивергенцийг олж сурахыг хүсэж байна.
+
+$B = B_e^i e_i$ орноор $\omega_B^{n-1}$ урсгалын хэлбэр хэрхэн олддогийг бид аль хэдийн мэднэ. Түүнийг олоод, дифференциалыг нь тооцоолбол эзлэхүүний хэлбэрт пропорциональ $n$-хэлбэр гарах ба пропорционалийн коэффициент нь $B$ орны дивергенц болно.
+
+Үүнийг хэрэгжүүлье. $\omega_B^{n-1}$ $(n - 1)$-хэлбэрийг ерөнхий хэлбэрээр нь бичье:
+
+$$
+\omega_B^{n-1} = b_i(t)\,dt^1 \wedge \dots \wedge \widehat{dt^i} \wedge \dots \wedge dt^n,
+$$
+
+түүний дифференциалыг олбол
+
+$$
+d\omega_B^{n-1} = \left(\sum_{i=1}^n \frac{\partial b_i}{\partial t^i}(-1)^{i-1}\right) dt^1 \wedge \dots \wedge dt^n,
+$$
+
+$\omega^{n-1}$ хэлбэрийн $b_i$ коэффициентүүдийг $B = B_e^i e_i$ векторын $B_e^i$ координатуудаар илэрхийлбэл
+
+$$
+d\omega_B^{n-1} = \left(\sum_{i=1}^n \frac{\partial}{\partial t^i}\left(\frac{\sqrt{\det g_{ij}}}{\sqrt{g_{ii}}}\,B_e^i\right)\right) dt^1 \wedge \dots \wedge dt^n,
+$$
+
+гарсан хэлбэрийг
+
+$$
+\Omega_g^n = \sqrt{\det g_{ij}}(t)\,dt^1 \wedge \dots \wedge dt^n
+$$
+
+эзлэхүүний хэлбэртэй харьцуулан
+
+$$
+\operatorname{div} B = \frac{1}{\sqrt{\det g_{ij}}}\left(\sum_{i=1}^n \frac{\partial}{\partial t^i}\left(\frac{\sqrt{\det g_{ij}}}{\sqrt{g_{ii}}}\,B_e^i\right)\right)
+$$
+
+болохыг олно.
+
+Муруй шугаман координатын ортогональ системд энэ томьёо нь
+
+$$
+\operatorname{div} B = \frac{1}{\sqrt{g_{11} \cdots g_{nn}}}\left(\sum_{i=1}^n \frac{\partial}{\partial t^i}\left(\frac{\sqrt{g_{11} \cdots g_{nn}}}{\sqrt{g_{ii}}}\,B_e^i\right)\right)
+$$
+
+хэлбэрийг авна.
+
+**c. Цилиндр ба бөмбөрцөг координат дахь дивергенц.**
+
+**Бодлого.** $\mathbb{R}^3$ Евклидийн огторгуйн декартын, цилиндр ба бөмбөрцөг координатад $B = B_e^i e_i$ вектор орны дивергенцийг тооцоолох томьёонуудыг бичнэ үү.
+
+*Хариу:* $\mathbb{R}^3$ Евклидийн огторгуйн декартын $(x, y, z)$, цилиндр $(r, \varphi, z)$ ба бөмбөрцөг $(R, \varphi, \theta)$ координатад $B = B_e^i e_i$ вектор орны $\operatorname{div} B$ дивергенц нь харгалзан дараах томьёонуудаар тооцоологдоно:
+
+$$
+\begin{aligned}
+\operatorname{div} B &= \frac{\partial B_x}{\partial x} + \frac{\partial B_y}{\partial y} + \frac{\partial B_z}{\partial z} = \\
+&= \frac{1}{r}\left(\frac{\partial r B_r}{\partial r} + \frac{\partial B_\varphi}{\partial \varphi}\right) + \frac{\partial B_z}{\partial z} = \\
+&= \frac{1}{R^2\cos\theta}\left(\frac{\partial R^2\cos\theta\,B_R}{\partial R} + \frac{\partial R B_\varphi}{\partial \varphi} + \frac{\partial R\cos\theta\,B_\theta}{\partial \theta}\right).
+\end{aligned}
+$$
+
+### 3. Вектор орны ротор ба түүний координатын илэрхийлэл
+
+**a. Вектор орон $A$ — вектор орон $B = \operatorname{rot} A$ харгалзаа.** Одоо гурван хэмжээст тохиолдлыг тусгайлан авч үзье. Дээрхийн адилаар бидэнд $(t^1, t^2, t^3)$ муруй шугаман координатад мөн $\Omega_g^3 = \sqrt{\det g_{ij}}(t)\,dt^1 \wedge dt^2 \wedge dt^3$ эзлэхүүний хэлбэрийг давхар үүсгэдэг $g_{ij}(t)\,dt^i\,dt^j$ метрик өгөгдсөн гэж үзье.
+
+Энэ тохиолдолд $A = A_e^i e_i$ вектор оронд $\omega_A^1$ $1$-хэлбэр харгалзах ба энэ хэлбэрийн $d\omega_A^1$ дифференциалд $2$-хэлбэрийн (өөрөөр хэлбэл $(n - 1)$-хэлбэрийн) хувьд $d\omega_A^1 = \omega_B^2$ байх ямар нэгэн $B = B_e^i e_i$ вектор орон харгалзана. Бидний мэдэхээр энэ $B$ орныг анхны $A$ орны *ротор* гэж нэрлээд $\operatorname{rot} A$ гэж тэмдэглэдэг.
+
+**b. $A$ ба $B = \operatorname{rot} A$ харгалзааны координатын бичиглэл.** Бид $A$ орны координатуудаар $B = \operatorname{rot} A$ орны координатуудыг тооцоолж сурахыг хүсэж байна. Дээр тайлбарласан процедурын дагуу $A = A_e^i e_i$ орноор түүнд харгалзах $\omega_A^1 = \langle A, \cdot \rangle$ $1$-хэлбэрийг байгуулъя:
+
+$$
+\omega_A^1 = a_i\,dt^i = \frac{g_{ij}}{\sqrt{g_{jj}}}\,A_e^j\,dt^i,
+$$
+
+түүний дифференциалыг авбал
+
+$$
+\begin{aligned}
+d\omega_A^1 = \frac{\partial}{\partial t^k}\left(\frac{g_{ij}}{\sqrt{g_{jj}}}\,A_e^j\right) dt^k \wedge dt^i &= \left(\frac{\partial}{\partial t^2}\left(\frac{g_{3j}}{\sqrt{g_{jj}}}\,A_e^j\right) - \frac{\partial}{\partial t^3}\left(\frac{g_{2j}}{\sqrt{g_{jj}}}\,A_e^j\right)\right) dt^2 \wedge dt^3 + \\
+&\quad + \left(\frac{\partial}{\partial t^3}\left(\frac{g_{1j}}{\sqrt{g_{jj}}}\,A_e^j\right) - \frac{\partial}{\partial t^1}\left(\frac{g_{3j}}{\sqrt{g_{jj}}}\,A_e^j\right)\right) dt^3 \wedge dt^1 + \\
+&\quad + \left(\frac{\partial}{\partial t^1}\left(\frac{g_{2j}}{\sqrt{g_{jj}}}\,A_e^j\right) - \frac{\partial}{\partial t^2}\left(\frac{g_{1j}}{\sqrt{g_{jj}}}\,A_e^j\right)\right) dt^1 \wedge dt^2,
+\end{aligned}
+$$
+
+энэ хэлбэрийг $\omega_B^2 = d\omega_A^1 = b_1\,dt^2 \wedge dt^3 - b_2\,dt^3 \wedge dt^1 + b_3\,dt^1 \wedge dt^2$ хэлбэрийн томьёо гэж авч үзээд коэффициентүүдээр нь $B = \operatorname{rot} A$ векторын $B_e^i = (-1)^{i-1}\frac{\sqrt{g_{ii}}}{\sqrt{\det(g_{ij})}} b_i$ координатуудыг[^tr-2] олно.
+
+$(t_1, t_2, t_3)$ триортогональ муруй шугаман координатын системийн тохиолдолд томьёонууд хялбарчлагдана. Энэ тохиолдолд
+
+$$
+\begin{aligned}
+d\omega_A^1 = \frac{\partial}{\partial t^k}\left(\sqrt{g_{ii}}\,A_e^i\right) dt^k \wedge dt^i &= \left(\frac{\partial}{\partial t^2}\left(\sqrt{g_{33}}\,A_e^3\right) - \frac{\partial}{\partial t^3}\left(\sqrt{g_{22}}\,A_e^2\right)\right) dt^2 \wedge dt^3 + \\
+&\quad + \left(\frac{\partial}{\partial t^3}\left(\sqrt{g_{11}}\,A_e^1\right) - \frac{\partial}{\partial t^1}\left(\sqrt{g_{33}}\,A_e^3\right)\right) dt^3 \wedge dt^1 + \\
+&\quad + \left(\frac{\partial}{\partial t^1}\left(\sqrt{g_{22}}\,A_e^2\right) - \frac{\partial}{\partial t^2}\left(\sqrt{g_{11}}\,A_e^1\right)\right) dt^1 \wedge dt^2,
+\end{aligned}
+$$
+
+болох ба $E_i := g_{ii}$ тэмдэглэгээг ашиглан $\operatorname{rot} A = B = B_e^1 e_1 + B_e^2 e_2 + B_e^3 e_3$ векторын координатуудыг бичиж болно:
+
+$$
+\begin{aligned}
+B_e^1 &= \frac{1}{\sqrt{E_2 E_3}}\left(\frac{\partial A_e^3\sqrt{E_3}}{\partial t^2} - \frac{\partial A_e^2\sqrt{E_2}}{\partial t^3}\right), \\
+B_e^2 &= \frac{1}{\sqrt{E_3 E_1}}\left(\frac{\partial A_e^1\sqrt{E_1}}{\partial t^3} - \frac{\partial A_e^3\sqrt{E_3}}{\partial t^1}\right), \\
+B_e^3 &= \frac{1}{\sqrt{E_1 E_2}}\left(\frac{\partial A_e^2\sqrt{E_2}}{\partial t^1} - \frac{\partial A_e^1\sqrt{E_1}}{\partial t^2}\right),
+\end{aligned}
+$$
+
+өөрөөр хэлбэл
+
+$$
+\operatorname{rot} A = \frac{1}{\sqrt{E_1 E_2 E_3}} \begin{vmatrix}
+\sqrt{E_1}\,e_1 & \sqrt{E_2}\,e_2 & \sqrt{E_3}\,e_3 \\
+\partial_1 & \partial_2 & \partial_3 \\
+\sqrt{E_1}\,A_e^1 & \sqrt{E_2}\,A_e^2 & \sqrt{E_3}\,A_e^3
+\end{vmatrix}.
+$$
+
+**c. Декартын, цилиндр ба бөмбөрцөг координат дахь ротор.**
+
+**Бодлого.** $\mathbb{R}^3$ Евклидийн огторгуйн декартын, цилиндр ба бөмбөрцөг координатад $A = A_e^1 e_1 + A_e^2 e_2 + A_e^3 e_3$ вектор орны роторыг тооцоолох томьёонуудыг бичнэ үү.
+
+*Хариу:* $\mathbb{R}^3$ Евклидийн огторгуйн декартын $(x, y, z)$, цилиндр $(r, \varphi, z)$ ба бөмбөрцөг $(R, \varphi, \theta)$ координатад $A = A_e^1 e_1 + A_e^2 e_2 + A_e^3 e_3$ вектор орны $\operatorname{rot} A$ ротор нь харгалзан дараах томьёонуудаар тооцоологдоно:
+
+$$
+\begin{aligned}
+\operatorname{rot} A &= \left(\frac{\partial A_z}{\partial y} - \frac{\partial A_y}{\partial z}\right) e_x + \left(\frac{\partial A_x}{\partial z} - \frac{\partial A_z}{\partial x}\right) e_y + \left(\frac{\partial A_y}{\partial x} - \frac{\partial A_x}{\partial y}\right) e_z = \\
+&= \frac{1}{r}\left(\frac{\partial A_z}{\partial \varphi} - \frac{\partial r A_\varphi}{\partial z}\right) e_r + \left(\frac{\partial A_r}{\partial z} - \frac{\partial A_z}{\partial r}\right) e_\varphi + \frac{1}{r}\left(\frac{\partial r A_\varphi}{\partial r} - \frac{\partial A_r}{\partial \varphi}\right) e_z = \\
+&= \frac{1}{R\cos\theta}\left(\frac{\partial A_\theta}{\partial \varphi} - \frac{\partial A_\varphi\cos\theta}{\partial \theta}\right) e_R + \frac{1}{R}\left(\frac{\partial A_R}{\partial \theta} - \frac{\partial R A_\theta}{\partial R}\right) e_\varphi + \\
+&\quad + \frac{1}{R}\left(\frac{\partial R A_\varphi}{\partial R} - \frac{1}{\cos\theta}\frac{\partial A_R}{\partial \varphi}\right) e_\theta.
+\end{aligned}
+$$
+
+[^tr-1]: Орос эх хэвлэлд (2019, 640-р х.) бөмбөрцөг координатын илэрхийлэлд $A_\varphi R\cos\varphi\,d\varphi$ гэж хэвлэлийн алдаа гарсныг ($\sqrt{g_{22}} = R\cos\theta$ учраас) $A_\varphi R\cos\theta\,d\varphi$ болгон залруулав. (*Орч.*)
+[^tr-2]: Орос эх хэвлэлд (2019, 644-р х.) $\omega_B^2 = b_1\,dt^2\wedge dt^3 - b_2\,dt^3\wedge dt^1 + b_3\,dt^1\wedge dt^2$ хэлбэрийн $b_i$ коэффициентэд $(-1)^{i-1}$ тэмдгийн үржүүлэгчийг орхигдуулж $B_e^i = \frac{\sqrt{g_{ii}}}{\sqrt{\det(g_{ij})}} b_i$ гэж бичсэнийг (§ 2, 2а зүйлийн томьёо болон триортогональ тохиолдолтой нийцүүлэн) залруулав. (*Орч.*)

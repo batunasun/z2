@@ -1,0 +1,175 @@
+# Үндсэн тэмдэглэгээний заагч {.unnumbered}
+
+## Логик тэмдэгтүүд {.unnumbered}
+
+$\Rightarrow$ — логик мөрдөлгөө (импликац, implication)
+
+$\Leftrightarrow$ — логик эквивалент чанар (тэнцүү хүчтэй байдал, equivalence)
+
+$:=$, $=:$ — тодорхойлолтоорх тэнцэтгэлүүд; хоёр цэг нь тодорхойлогдож буй объектын талд тавигдана
+
+## Олонлогууд {.unnumbered}
+
+$\overline{E}$ — $E$ олонлогийн битүүлэлт (closure) (х. 6)
+
+$\partial E$ — $E$ олонлогийн хил (boundary) (х. 111)
+
+$\mathring{E} := E \setminus \partial E$ — $E$ олонлогийн дотор тал (задгай хэсэг, interior)
+
+$B(x, r)$ — $x$ цэгт төвтэй $r$ радиустай бөмбөлөг (ball) (х. 4)
+
+$S(x, r)$ — $x$ цэгт төвтэй $r$ радиустай сфер (sphere) (х. 6)
+
+## Огторгуйнууд {.unnumbered}
+
+$(X, d)$ — $d$ метриктэй $X$ метрик огторгуй (metric space) (х. 1)
+
+$(X, \tau)$ — задгай олонлогуудын $\tau$ системтэй $X$ топологи огторгуй (topological space) (х. 9)
+
+$\mathbb{R}^n$ ($\mathbb{C}^n$) — $n$ хэмжээст арифметик бодит (комплекс) огторгуй
+
+$\mathbb{R}^1 = \mathbb{R}$ ($\mathbb{C}^1 = \mathbb{C}$) — бодит (комплекс) тоонуудын олонлог
+
+$x = (x^1, \dots, x^n)$ — $n$ хэмжээст огторгуйн цэгийн координатын бичлэг
+
+$C(X, Y)$ — $X$ дээр тасралтгүй, $Y$ дотор утгаа авдаг функцүүдийн олонлог (огторгуй) (х. 30)
+
+$C[a, b]$ — $C([a, b], \mathbb{R})$ эсвэл $C([a, b], \mathbb{C})$-ийн товчилсон тэмдэглэгээ
+
+$C^{(k)}(X, Y)$ — $X$-ээс $Y$ рүүх $k$ удаа тасралтгүй дифференциалчлагдах буулгалтуудын олонлог (х. 72, 81)
+
+$C^{(k)}[a, b]$ — $C^{(k)}([a, b], \mathbb{R})$ эсвэл $C^{(k)}([a, b], \mathbb{C})$-ийн товчилсон тэмдэглэгээ
+
+$C_p[a, b]$ — $\|f\|_p$ нормоор хангагдсан $C[a, b]$ огторгуй (х. 43)
+
+$C_2[a, b]$ — функцүүдийн $\langle f, g \rangle$ Эрмитийн скаляр үржвэртэй (Hermitian inner product) эсвэл дундаж квадрат хазайлтын нормтой (root-mean-square deviation norm) $C[a, b]$ огторгуй
+
+$\mathscr{R}(E)$ — $E$ олонлог дээр Риманаар интегралчлагдах функцүүдийн олонлог (огторгуй) (х. 111)
+
+$\mathscr{R}[a, b]$ — $E = [a, b]$ үеийн $\mathscr{R}(E)$-ийн товчилсон тэмдэглэгээ
+
+$\widetilde{\mathscr{R}}(E)$ — $E$ дээр бараг хаа сайгүй давхцах Риманаар интегралчлагдах функцүүдийн ангиудын огторгуй (х. 115)
+
+$\widetilde{\mathscr{R}}_p(E)$ ($\mathscr{R}_p(E)$) — $\|f\|_p$ нормоор хангагдсан $\widetilde{\mathscr{R}}(E)$ огторгуй
+
+$\widetilde{\mathscr{R}}_2(E)$ ($\mathscr{R}_2(E)$) — функцүүдийн $\langle f, g \rangle$ Эрмитийн скаляр үржвэр эсвэл дундаж квадрат хазайлтын нормоор хангагдсан $\widetilde{\mathscr{R}}(E)$ огторгуй
+
+$\mathscr{R}_p[a, b]$, $\mathscr{R}_2(E)$ — $E = [a, b]$ үеийн $\mathscr{R}_p(E)$, $\mathscr{R}_p(E)$-ийн товчилсон тэмдэглэгээнүүд
+
+$\mathscr{L}(X; Y)$ ($\mathscr{L}(X_1, \dots, X_n; Y)$) — $X$-ээс ($X_1 \times \dots \times X_n$-ээс) $Y$ рүүх шугаман ($n$-шугаман) буулгалтуудын огторгуй (х. 54)
+
+$TM_p$ буюу $TM(p)$, $T_p M$, $T_p(M)$ — $p \in M$ цэг дээрх $M$ гадаргуу (олон янз)-д шүргэгч огторгуй (tangent space) (х. 316, 317)
+
+$\mathscr{S}$ — хурдан буурдаг функцүүдийн Шварцын огторгуй (Schwartz space) (х. 534)
+
+$\mathscr{D}(G)$ — $G$ муж дахь финит үндсэн функцүүдийн огторгуй (space of compactly supported test functions) (х. 431, 450)
+
+$\mathscr{D}'(G)$ — $G$ муж дахь ерөнхийлөгдсөн функцүүдийн огторгуй (space of generalized functions / distributions) (х. 431, 450)
+
+$\mathscr{D}$ — $G = \mathbb{R}^n$ үеийн $\mathscr{D}(G)$-ийн товчилсон тэмдэглэгээ
+
+$\mathscr{D}'$ — $G = \mathbb{R}^n$ үеийн $\mathscr{D}'(G)$-ийн товчилсон тэмдэглэгээ
+
+## Метрик, норм, скаляр үржвэрүүд {.unnumbered}
+
+$d(x_1, x_2)$ — $(X, d)$ метрик огторгуй дахь $x_1$, $x_2$ цэгүүдийн хоорондох зай (х. 1)
+
+$|x|$, $\|x\|$ — нормчлагдсан шугаман $X$ огторгуй дахь $x \in X$ векторын модуль (норм) (х. 41)
+
+$\|A\|$ — $A$ шугаман (олон шугаман) операторын норм (х. 49)
+
+$\|f\|_p := \left(\int_E |f|^p(x)\,dx\right)^{1/p}$, $p \geqslant 1$ — $f$ функцийн интеграл норм (integral norm) (х. 43)
+
+$\|f\|_2$ — дундаж квадрат хазайлтын норм ($p = 2$ үеийн $\|f\|_p$)
+
+$\langle \boldsymbol{a}, \boldsymbol{b} \rangle$ — $\boldsymbol{a}$ ба $\boldsymbol{b}$ векторуудын Эрмитийн скаляр үржвэр (х. 43)
+
+$\langle f, g \rangle := \int_E (f \cdot \overline{g})(x)\,dx$ — $f$ ба $g$ функцүүдийн Эрмитийн скаляр үржвэр (х. 466)
+
+$\boldsymbol{a} \cdot \boldsymbol{b}$ — $\mathbb{R}^3$ дэх $\boldsymbol{a}$ ба $\boldsymbol{b}$ векторуудын скаляр үржвэр (dot product) (х. 241)
+
+$\boldsymbol{a} \times \boldsymbol{b}$ буюу $[\boldsymbol{a}, \boldsymbol{b}]$ — $\mathbb{R}^3$ дэх $\boldsymbol{a}$ ба $\boldsymbol{b}$ векторуудын вектор үржвэр (cross product) (х. 241)
+
+$(\boldsymbol{a}, \boldsymbol{b}, \boldsymbol{c})$ — $\mathbb{R}^3$ дэх $\boldsymbol{a}$, $\boldsymbol{b}$ ба $\boldsymbol{c}$ векторуудын холимог үржвэр (scalar triple product) (х. 187)
+
+## Функцүүд {.unnumbered}
+
+$g \circ f$ — $f$ ба $g$ функцүүдийн композиц (суперпозиц, composition)
+
+$f^{-1}$ — $f$ функцийн урвуу функц (inverse function)
+
+$f(x)$ — $x$ цэг дээрх $f$ функцийн утга; $x$-ээс хамаарсан функц
+
+$f(x^1, \dots, x^n)$ — $n$ хэмжээст $X$ огторгуйн $x = (x^1, \dots, x^n) \in X$ цэг дээрх $f$ функцийн утга; $x^1, \dots, x^n$ гэсэн $n$ хувьсагчаас хамаарсан функц
+
+$\operatorname{supp} f$ — $f$ функцийн зөөгч (support) (х. 419)
+
+$\smallint f(x)$ — $x$ цэг дээрх $f$ функцийн үсрэлт (jump) (х. 434, 453)
+
+$\{f_t; t \in T\}$ — $t \in T$ параметрээс хамаарсан функцүүдийн бүл (family of functions) (х. 342)
+
+$\{f_n; n \in \mathbb{N}\}$ буюу $\{f_n\}$ — функцүүдийн дараалал (sequence of functions) (х. 339)
+
+$f_t \xrightarrow[\mathscr{B}]{} f$ $E$ дээр — $T$ дэх $\mathscr{B}$ суурийн үед $\{f_t; t \in T\}$ функцүүдийн бүлийн $E$ олонлог дээрх $f$ функц рүү нийлэх нийлэлт (х. 343)
+
+$f_t \underset{\mathscr{B}}{\rightrightarrows} f$ $E$ дээр — $T$ дэх $\mathscr{B}$ суурийн үед $\{f_t; t \in T\}$ функцүүдийн бүлийн $E$ олонлог дээрх $f$ функц рүү жигд нийлэх нийлэлт (uniform convergence) (х. 343)
+
+$f = o(g)$ $\mathscr{B}$ үед, $f = O(g)$ $\mathscr{B}$ үед, $f \sim g$ буюу $f \simeq g$ $\mathscr{B}$ үед — асимптотик томьёонууд ($\mathscr{B}$ суурийн үед $f$ ба $g$ функцүүдийн харьцуулсан асимптотик төлөвийн тэмдэгтүүд) (х. 554)
+
+$f(x) \simeq \sum_{n=1}^{\infty} \varphi_n(x)$ $\mathscr{B}$ үед — асимптотик цуваанд задлах задлал (asymptotic series expansion) (х. 558)
+
+$\mathscr{D}(x)$ — Дирихлегийн функц (Dirichlet function) (х. 340)
+
+$\exp A$ — $A$ шугаман операторын экспонент (operator exponential) (х. 65)
+
+$\mathrm{B}(\alpha, \beta)$ — Эйлерийн бета-функц (Euler beta function) (х. 406)
+
+$\Gamma(\alpha)$ — Эйлерийн гамма-функц (Euler gamma function) (х. 406)
+
+$\chi_E$ — $E$ олонлогийн характеристик функц (characteristic function) (х. 111)
+
+## Дифференциал тоолол {.unnumbered}
+
+$f'(x)$, $f_*(x)$, $df(x)$, $Df(x)$ — $x$ цэг дээрх $f$-д шүргэгч буулгалт ($f$-ийн дифференциал) (tangent map / differential) (х. 58, 319)
+
+$\frac{\partial f}{\partial x^i}$, $\partial_i f(x)$, $D_i f(x)$ — $x^1, \dots, x^n$ хувьсагчуудаас хамаарсан $f$ функцийн $x = (x^1, \dots, x^n)$ цэг дээрх $x^i$ хувьсагчаарх тухайн уламжлал (тухайн дифференциал) (partial derivative / partial differential) (х. 67)
+
+$D_{\boldsymbol{v}} f(x)$ — $x$ цэг дээрх $\boldsymbol{v}$ векторын дагуух $f$ функцийн уламжлал (directional derivative) (х. 77, 317)
+
+$\nabla$ — Гамильтоны набла оператор (Hamilton's nabla operator) (х. 245)
+
+$\operatorname{grad} f$ — $f$ функцийн градиент (gradient) (х. 191)
+
+$\operatorname{div} \boldsymbol{A}$ — $\boldsymbol{A}$ вектор орны дивергенц (divergence) (х. 191)
+
+$\operatorname{rot} \boldsymbol{B}$ — $\boldsymbol{B}$ вектор орны ротор (хуйлрал, curl) (х. 191)
+
+## Интеграл тоолол {.unnumbered}
+
+$\mu(E)$ — $E$ олонлогийн мера (measure) (х. 112)
+
+$\int_E f(x)\,dx$, $\int_E f(x^1, \dots, x^n)\,dx^1\dots dx^n$, $\int\dots\int_E f(x^1, \dots, x^n)\,dx^1\dots dx^n$ — $E \subset \mathbb{R}^n$ олонлог дээгүүрх $f$ функцийн интеграл (х. 102, 111)
+
+$\int_Y dy \int_X f(x, y)\,dx$ — давтан интеграл (iterated integral) (х. 119)
+
+$\int_\gamma P\,dx + Q\,dy + R\,dz$, $\int_\gamma \boldsymbol{F} \cdot d\boldsymbol{s}$, $\int_\gamma \langle \boldsymbol{F}, d\boldsymbol{s} \rangle$ — $\gamma$ замын дагуух $\boldsymbol{F} = (P, Q, R)$ орны (хоёрдугаар төрлийн) муруй шугаман интеграл буюу ажил (line integral of the second kind / work) (х. 219)
+
+$\int_\gamma f\,ds$ — $\gamma$ муруйн дагуух $f$ функцийн (нэгдүгээр төрлийн) муруй шугаман интеграл (line integral of the first kind) (х. 219)
+
+$\iint_S P\,dy \wedge dz + Q\,dz \wedge dx + R\,dx \wedge dy$, $\iint_S \boldsymbol{F} \cdot d\boldsymbol{\sigma}$, $\iint_S \langle \boldsymbol{F}, d\boldsymbol{\sigma} \rangle$ — $\mathbb{R}^3$ дахь $S$ гадаргуу дээгүүрх (хоёрдугаар төрлийн) интеграл; $S$ гадаргууг нэвтлэх $\boldsymbol{F} = (P, Q, R)$ орны урсгал (surface integral of the second kind / flux) (х. 202, 219)
+
+$\iint_S f\,d\sigma$ — $S$ гадаргуу дээгүүрх $f$ функцийн (нэгдүгээр төрлийн) гадаргуугийн интеграл (surface integral of the first kind) (х. 218)
+
+## Дифференциал хэлбэрүүд {.unnumbered}
+
+$\omega$ ($\omega^p$) — ($p$ зэрэгтэй) дифференциал хэлбэр (differential form of degree $p$) (х. 186, 319)
+
+$\omega^p \wedge \omega^q$ — $\omega^p$, $\omega^q$ хэлбэрүүдийн гадаад үржвэр (exterior product) (х. 184, 294)
+
+$d\omega$ — $\omega$ хэлбэрийн (гадаад) дифференциал (exterior differential) (х. 190)
+
+$\int_M \omega$ — $M$ гадаргуу (олон янз) дээгүүрх $\omega$ хэлбэрийн интеграл (х. 206, 208, 323)
+
+$\omega_{\boldsymbol{F}}^1 := \langle \boldsymbol{F}(x), \cdot \rangle$ — ажлын хэлбэр (work form) (х. 236)
+
+$\omega_{\boldsymbol{V}}^2 := (\boldsymbol{V}(x), \cdot, \cdot)$ — урсгалын хэлбэр (flux form) (х. 187)

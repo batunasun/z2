@@ -1,0 +1,617 @@
+# § 3. Эйлерийн интегралууд
+
+Энэ болон дараагийн параграфуудад дээр хөгжүүлсэн онолыг анализад чухал ач холбогдолтой, параметрээс хамаарсан тодорхой зарим интегралд хэрхэн хэрэглэхийг харуулах болно.
+
+Лежандрыг даган дараах хоёр тусгай функцүүдийг харгалзан *Эйлерийн нэгдүгээр болон хоёрдугаар төрлийн интегралууд (Euler integrals of the first and second kind)* гэж нэрлэдэг:
+
+$$
+\mathrm{B}(\alpha, \beta) := \int_0^1 x^{\alpha - 1}(1 - x)^{\beta - 1}\,dx, \tag{1}
+$$
+
+$$
+\Gamma(\alpha) := \int_0^{+\infty} x^{\alpha - 1} e^{-x}\,dx. \tag{2}
+$$
+
+Эхнийхийг нь *бета-функц (beta function)*, харин ялангуяа олонтаа хэрэглэгддэг хоёр дахийг нь *Эйлерийн гамма-функц (Euler's gamma function)*[^1] гэж нэрлэдэг.
+
+[^1]: Л. Эйлер (L. Euler, 1707–1783) — суут эрдэмтэн, юуны түрүүнд математикч ба механикч. Хэрэв Ньютон ба Лейбницийн дараагийн нэрийг нэрлэх шаардлагатай бол мэргэжлийн математикч магадгүй «Эйлер» гэж хэлэх байсан биз ээ. Эйлерийн бүтээлүүд болон санаанууд өнөөг хүртэл орчин үеийн математикийн бараг бүх салбарт нэвчин оршсоор байна. Уг гарвалаараа швейцар хүн боловч амьдралынхаа ихэнх хэсгийг Орост амьдарч, ажилласан бөгөөд тэндээ оршуулагдсан.
+
+## 1. Бета-функц
+
+### a. Тодорхойлогдох муж
+
+(1) интеграл интегралчлалын доод хязгаар дээр нийлэхийн тулд $\alpha > 0$ нөхцөл биелэх нь зайлшгүй бөгөөд хүрэлцээтэй. Үүний адилаар (1) интеграл нэг дээр нийлэхэд $\beta > 0$ нөхцөл харгалзана.
+
+Ийнхүү $\mathrm{B}(\alpha, \beta)$ функц нь
+
+$$
+\alpha > 0 \quad \text{ба} \quad \beta > 0
+$$
+
+гэсэн хоёр нөхцөл нэгэн зэрэг биелэх үед тодорхойлогдоно.
+
+**Тэмдэглэл.** Бид энд бүх газар $\alpha$ ба $\beta$-г бодит тоонууд гэж үзнэ. Гэвч $\mathrm{B}$ болон $\Gamma$ функцүүдийн чанаруудын хамгийн бүрэн дүр зураг ба эдгээр функцүүдийн хамгийн гүн гүнзгий хэрэглээнүүд нь параметрүүдийн комплекс утгуудын муж руу гарахтай холбоотой байдгийг санаж байх хэрэгтэй.
+
+### b. Симметр чанар
+
+$$
+\mathrm{B}(\alpha, \beta) = \mathrm{B}(\beta, \alpha) \tag{3}
+$$
+
+болохыг шалгая.
+
+$\blacktriangleleft$ Үүнийг батлахын тулд (1) интегралд $x = 1 - t$ хувьсагчийн орлуулга хийхэд хангалттай. $\blacktriangleright$
+
+### c. Бууруулах томьёо
+
+Хэрэв $\alpha > 1$ бол
+
+$$
+\mathrm{B}(\alpha, \beta) = \frac{\alpha - 1}{\alpha + \beta - 1}\mathrm{B}(\alpha - 1, \beta) \tag{4}
+$$
+
+тэнцэтгэл хүчинтэй байна.
+
+$\blacktriangleleft$ $\alpha > 1$ ба $\beta > 0$ үед хэсэгчлэн интегралчилж, адилтгал хувиргалтууд хийснээр
+
+$$
+\begin{aligned}
+\mathrm{B}(\alpha, \beta) &= -\frac{1}{\beta} x^{\alpha - 1}(1 - x)^\beta \Big|_0^1 + \frac{\alpha - 1}{\beta} \cdot \int_0^1 x^{\alpha - 2}(1 - x)^\beta\,dx = \\
+&= \frac{\alpha - 1}{\beta}\int_0^1 x^{\alpha - 2}\bigl((1 - x)^{\beta - 1} - (1 - x)^{\beta - 1} x\bigr)\,dx = \\
+&= \frac{\alpha - 1}{\beta}\mathrm{B}(\alpha - 1, \beta) - \frac{\alpha - 1}{\beta}\mathrm{B}(\alpha, \beta)
+\end{aligned}
+$$
+
+гарах ба эндээс *бууруулах томьёо (reduction formula)* (4) мөрдөнө. $\blacktriangleright$
+
+(3) томьёог тооцоолон одоо $\beta > 1$ гэж мэдээж үзээд $\beta$ параметрээр бууруулах томьёог
+
+$$
+\mathrm{B}(\alpha, \beta) = \frac{\beta - 1}{\alpha + \beta - 1}\mathrm{B}(\alpha, \beta - 1) \tag{$4'$}
+$$
+
+хэлбэрээр бичиж болно.
+
+$\mathrm{B}$ функцийн тодорхойлолтоос $\mathrm{B}(\alpha, 1) = \frac{1}{\alpha}$ болох нь шууд харагдаж байгаа тул $n \in \mathbb{N}$ үед
+
+$$
+\begin{aligned}
+\mathrm{B}(\alpha, n) &= \frac{n - 1}{\alpha + n - 1}\cdot\frac{n - 2}{\alpha + n - 2}\cdot\dots\cdot\frac{n - (n - 1)}{\alpha + n - (n - 1)}\mathrm{B}(\alpha, 1) = \\
+&= \frac{(n - 1)!}{\alpha(\alpha + 1)\cdot\dots\cdot(\alpha + n - 1)}
+\end{aligned} \tag{5}
+$$
+
+болно.
+
+Тухайлбал, $m, n \in \mathbb{N}$ үед
+
+$$
+\mathrm{B}(m, n) = \frac{(m - 1)!(n - 1)!}{(m + n - 1)!}. \tag{6}
+$$
+
+### d. $\mathrm{B}$ функцийн өөр интеграл дүрслэл
+
+Заримдаа бета-функцийн дараах дүрслэл ашигтай байдаг:
+
+$$
+\mathrm{B}(\alpha, \beta) = \int_0^{+\infty} \frac{y^{\alpha - 1}}{(1 + y)^{\alpha + \beta}}\,dy. \tag{7}
+$$
+
+$\blacktriangleleft$ Энэ нь (1)-ээс $x = \frac{y}{1 + y}$ хувьсагчийн орлуулгаар гарна. $\blacktriangleright$
+
+## 2. Гамма-функц
+
+### a. Тодорхойлогдох муж
+
+(2) томьёоноос харахад $\Gamma$ функцийг өгч буй интеграл нь тэг дээр зөвхөн $\alpha > 0$ үед нийлэх ба хязгааргүйд $e^{-x}$ хурдан буурах үржигдэхүүний ачаар $\alpha \in \mathbb{R}$-ийн дурын утгын хувьд нийлнэ.
+
+Ийнхүү $\Gamma$ функц $\alpha > 0$ үед тодорхойлогдоно.
+
+### b. Гөлгөр чанар ба уламжлалуудын томьёо
+
+$\Gamma$ функц хязгааргүй дифференциалчлагдах бөгөөд
+
+$$
+\Gamma^{(n)}(\alpha) = \int_0^{+\infty} x^{\alpha - 1}\ln^n x\,e^{-x}\,dx \tag{8}
+$$
+
+байна.
+
+$\blacktriangleleft$ Эхлээд бэхлэгдсэн дурын $n \in \mathbb{N}$ утгын хувьд (8) интеграл $[a, b] \subset ]0, +\infty[$ хэрчим бүр дээр $\alpha$ параметрийн хувьд *жигд нийлнэ (converges uniformly)* гэдгийг шалгая.
+
+Хэрэв $0 < a \leqslant \alpha$ бол ($x \to +0$ үед $x^{\alpha/2}\ln^n x \to 0$ тул) $0 < x \leqslant c_n$ үед
+
+$$
+|x^{\alpha - 1}\ln^n x\,e^{-x}| < x^{\frac{a}{2} - 1}
+$$
+
+байх тийм $c_n > 0$ тоо олдоно. Тэгэхээр *жигд нийлэлтийн мажорант шинжүүрийн (majorant test / Weierstrass M-test for uniform convergence)* үндсэн дээр
+
+$$
+\int_0^{c_n} x^{\alpha - 1}\ln^n x\,e^{-x}\,dx
+$$
+
+интеграл $[a, +\infty[$ завсар дээр $\alpha$-аар жигд нийлнэ гэж дүгнэж болно.
+
+Хэрэв $\alpha \leqslant b < +\infty$ бол $x \geqslant 1$ үед
+
+$$
+|x^{\alpha - 1}\ln^n x\,e^{-x}| \leqslant x^{b - 1}|\ln^n x|e^{-x}
+$$
+
+болох ба үүний адилаар
+
+$$
+\int_{c_n}^{+\infty} x^{\alpha - 1}\ln^n x\,e^{-x}\,dx
+$$
+
+интеграл $]0, b]$ завсар дээр $\alpha$-аар жигд нийлнэ гэж дүгнэнэ.
+
+Эдгээр дүгнэлтүүдийг нэгтгэснээр (8) интеграл дурын $[a, b] \subset ]0, +\infty[$ хэрчим дээр жигд нийлнэ гэж гарган авна.
+
+Харин эдгээр нөхцөлд (2)[^2] интегралын тэмдгийн дор дифференциалчлах нь хууль ёсны байна. Иймд ийм дурын $[a, b]$ хэрчим дээр, улмаар бүх $0 < \alpha$ завсар дээр $\Gamma$ функц хязгааргүй дифференциалчлагдах бөгөөд (8) томьёо хүчинтэй байна. $\blacktriangleright$
+
+[^2]: Эх бичигт энд `(1)` гэж ташаа хэвлэснийг утгын дагуу `(2)` болгон залруулав.
+
+### c. Бууруулах томьёо
+
+Гамма-функцийн *бууруулах томьёо (reduction formula)* гэж нэрлэгддэг
+
+$$
+\Gamma(\alpha + 1) = \alpha\Gamma(\alpha) \tag{9}
+$$
+
+харьцаа биелнэ.
+
+$\blacktriangleleft$ Хэсэгчлэн интегралчилснаар $\alpha > 0$ үед
+
+$$
+\begin{aligned}
+\Gamma(\alpha + 1) := \int_0^{+\infty} x^\alpha e^{-x}\,dx &= -x^\alpha e^{-x}\Big|_0^{+\infty} + \alpha\int_0^{+\infty} x^{\alpha - 1} e^{-x}\,dx = \\
+&= \alpha\int_0^{+\infty} x^{\alpha - 1} e^{-x}\,dx =: \alpha\Gamma(\alpha)
+\end{aligned}
+$$
+
+болохыг олно. $\blacktriangleright$
+
+$\Gamma(1) = \int_0^{+\infty} e^{-x}\,dx = 1$ тул $n \in \mathbb{N}$ үед
+
+$$
+\Gamma(n + 1) = n! \tag{10}
+$$
+
+гэж дүгнэнэ.
+
+Ийнхүү $\Gamma$ функц нь тооны онолын арифметик $n!$ функцтэй нягт холбоотой болж таарав.
+
+### d. Эйлер—Гауссын томьёо
+
+Дараах тэнцэтгэлийг ихэвчлэн *Эйлер—Гауссын томьёо (Euler–Gauss formula)* гэж нэрлэдэг:
+
+$$
+\Gamma(\alpha) = \lim_{n \to \infty} n^\alpha \cdot \frac{(n - 1)!}{\alpha(\alpha + 1)\cdot\dots\cdot(\alpha + n - 1)}. \tag{11}
+$$
+
+$\blacktriangleleft$ Үүнийг батлахын тулд (2) интегралд $x = \ln\frac{1}{u}$ хувьсагчийн орлуулга хийж $\Gamma$ функцийн шинэ интеграл дүрслэлийг гарган авъя:
+
+$$
+\Gamma(\alpha) = \int_0^1 \ln^{\alpha - 1}\left(\frac{1}{u}\right)du. \tag{12}
+$$
+
+XVI бүлгийн § 3-ын 3-р жишээнд $f_n(u) = n(1 - u^{1/n})$ функцүүдийн дараалал монотон өссөөр $n \to \infty$ үед $0 < u < 1$ завсар дээр $\ln\left(\frac{1}{u}\right)$ функц рүү нийлдгийг харуулсан. § 2-ын 2-р мөрдөлгөөг (§ 2-ын 10-р жишээг мөн үз) ашиглавал $\alpha \geqslant 1$ үед
+
+$$
+\int_0^1 \ln^{\alpha - 1}\left(\frac{1}{u}\right)du = \lim_{n \to \infty} n^{\alpha - 1}\int_0^1 (1 - u^{1/n})^{\alpha - 1}\,du \tag{13}
+$$
+
+гэж дүгнэнэ.
+
+Сүүлийн интегралд $u = v^n$ хувьсагчийн орлуулга хийвэл (12), (13), (1), (3) ба (5)-аас
+
+$$
+\begin{aligned}
+\Gamma(\alpha) &= \lim_{n \to \infty} n^\alpha \int_0^1 v^{n - 1}(1 - v)^{\alpha - 1}\,dv = \lim_{n \to \infty} n^\alpha \mathrm{B}(n, \alpha) = \lim_{n \to \infty} n^\alpha \mathrm{B}(\alpha, n) = \\
+&= \lim_{n \to \infty} n^\alpha \cdot \frac{(n - 1)!}{\alpha(\alpha + 1)\cdot\dots\cdot(\alpha + n - 1)}
+\end{aligned}
+$$
+
+болно.
+
+$\alpha \geqslant 1$ үед батлагдсан $\Gamma(\alpha) = \lim_{n \to \infty} n^\alpha \mathrm{B}(\alpha, n)$ харьцаанд (4) ба (9) бууруулах томьёонуудыг хэрэглэснээр (11) томьёо бүх $\alpha > 0$ үед хүчинтэй гэдэгт итгэнэ. $\blacktriangleright$
+
+### e. Гүйцээлтийн томьёо
+
+$0 < \alpha < 1$ үед $\Gamma$ функцийн аргументын $\alpha$ ба $1 - \alpha$ утгуудыг харилцан гүйцээгч утгууд гэдэг тул
+
+$$
+\Gamma(\alpha)\cdot\Gamma(1 - \alpha) = \frac{\pi}{\sin\pi\alpha} \quad (0 < \alpha < 1) \tag{14}
+$$
+
+тэнцэтгэлийг гамма-функцийн *гүйцээлтийн томьёо (reflection formula)* гэж нэрлэдэг.
+
+$\blacktriangleleft$ Эйлер—Гауссын (11) томьёог ашиглан энгийн адилтгал хувиргалтуудын дараа
+
+$$
+\begin{aligned}
+\Gamma(\alpha)\Gamma(1 - \alpha) &= \lim_{n \to \infty} \left(n^\alpha \frac{(n - 1)!}{\alpha(\alpha + 1)\cdot\dots\cdot(\alpha + n - 1)}\cdot n^{1 - \alpha}\frac{(n - 1)!}{(1 - \alpha)(2 - \alpha)\cdot\dots\cdot(n - \alpha)}\right) = \\
+&= \lim_{n \to \infty} \left(n\,\frac{1}{\alpha\left(1 + \frac{\alpha}{1}\right)\cdot\dots\cdot\left(1 + \frac{\alpha}{n - 1}\right)}\cdot\frac{1}{\left(1 - \frac{\alpha}{1}\right)\left(1 - \frac{\alpha}{2}\right)\cdot\dots\cdot\left(1 - \frac{\alpha}{n - 1}\right)(n - \alpha)}\right) = \\
+&= \frac{1}{\alpha}\lim_{n \to \infty} \frac{1}{\left(1 - \frac{\alpha^2}{1^2}\right)\left(1 - \frac{\alpha^2}{2^2}\right)\cdot\dots\cdot\left(1 - \frac{\alpha^2}{(n - 1)^2}\right)}
+\end{aligned}
+$$
+
+болохыг олно.
+
+Ийнхүү $0 < \alpha < 1$ үед
+
+$$
+\Gamma(\alpha)\Gamma(1 - \alpha) = \frac{1}{\alpha}\prod_{n=1}^{\infty} \frac{1}{1 - \frac{\alpha^2}{n^2}}. \tag{15}
+$$
+
+Гэтэл сонгодог дараах задаргаа хүчинтэй байдаг:
+
+$$
+\sin\pi\alpha = \pi\alpha\prod_{n=1}^{\infty}\left(1 - \frac{\alpha^2}{n^2}\right). \tag{16}
+$$
+
+(Одоо бид үүний баталгаан дээр зогсохгүй, учир нь хожим Фурьегийн цувааг авч үзэхэд тэрээр ерөнхий онолыг ашиглах энгийн жишээ болж гарах болно; XVIII бүлэг, § 2, 6-р жишээг үз.)
+
+(15) ба (16) харьцаануудыг жишсэнээр (14) томьёонд хүрнэ. $\blacktriangleright$
+
+(14) томьёоноос, тухайлбал,
+
+$$
+\Gamma\left(\frac{1}{2}\right) = \sqrt{\pi} \tag{17}
+$$
+
+болох нь мөрдөнө.
+
+$$
+\Gamma\left(\frac{1}{2}\right) = \int_0^{+\infty} x^{-1/2} e^{-x}\,dx = 2\int_0^{+\infty} e^{-u^2}\,du
+$$
+
+гэдгийг анзаарвал ийнхүү бид *Эйлер—Пуассоны интегралын (Euler–Poisson integral)* утгыг дахин гарган авч байна:
+
+$$
+\int_0^{+\infty} e^{-u^2}\,du = \frac{1}{2}\sqrt{\pi}.
+$$
+
+## 3. $\mathrm{B}$ ба $\Gamma$ функцүүдийн хоорондын холбоо
+
+(6) ба (10) томьёонуудыг жишсэнээр $\mathrm{B}$ ба $\Gamma$ функцүүдийн хоорондох дараах харилцан холбоог таамаглаж болно:
+
+$$
+\mathrm{B}(\alpha, \beta) = \frac{\Gamma(\alpha)\cdot\Gamma(\beta)}{\Gamma(\alpha + \beta)}. \tag{18}
+$$
+
+Энэ томьёог баталъя.
+
+$\blacktriangleleft$ $y > 0$ үед
+
+$$
+\Gamma(\alpha) = y^\alpha\int_0^{+\infty} x^{\alpha - 1} e^{-xy}\,dx
+$$
+
+гэдгийг анзааръя, тиймээс
+
+$$
+\frac{\Gamma(\alpha + \beta)\cdot y^{\alpha - 1}}{(1 + y)^{\alpha + \beta}} = y^{\alpha - 1}\int_0^{+\infty} x^{\alpha + \beta - 1} e^{-(1 + y)x}\,dx
+$$
+
+тэнцэтгэл мөн хүчинтэй байх ба үүнийг ашиглан (7) томьёог тооцоолбол
+
+$$
+\begin{aligned}
+\Gamma(\alpha + \beta)\cdot\mathrm{B}(\alpha, \beta) &= \int_0^{+\infty} \frac{\Gamma(\alpha + \beta) y^{\alpha - 1}}{(1 + y)^{\alpha + \beta}}\,dy = \\
+&= \int_0^{+\infty}\left(y^{\alpha - 1}\int_0^{+\infty} x^{\alpha + \beta - 1} e^{-(1 + y)x}\,dx\right)dy \stackrel{!}{=} \int_0^{+\infty}\left(\int_0^{+\infty} y^{\alpha - 1} x^{\alpha + \beta - 1} e^{-(1 + y)x}\,dy\right)dx = \\
+&= \int_0^{+\infty}\left(x^{\beta - 1} e^{-x}\int_0^{+\infty} (xy)^{\alpha - 1} e^{-(xy)} x\,dy\right)dx = \int_0^{+\infty}\left(x^{\beta - 1} e^{-x}\int_0^{+\infty} u^{\alpha - 1} e^{-u}\,du\right)dx = \\
+&= \Gamma(\alpha)\cdot\Gamma(\beta)
+\end{aligned}
+$$
+
+болно. Бидэнд анхаарлын тэмдгээр тэмдэглэсэн тэнцэтгэлийг тайлбарлах л үлдлээ. Гэтэл яг энэ тэнцэтгэлийг § 2-ын 16-р жишээнд авч үзсэн билээ. $\blacktriangleright$
+
+## 4. Зарим жишээнүүд
+
+Энд оруулсан $\mathrm{B}$ ба $\Gamma$ тусгай функцүүд тохиолддог хоорондоо холбоотой цөөн жишээний бүлгийг төгсгөлд нь авч үзье.
+
+**Жишээ 1.**
+
+$$
+\int_0^{\pi/2} \sin^{\alpha - 1}\varphi \cos^{\beta - 1}\varphi\,d\varphi = \frac{1}{2}\mathrm{B}\left(\frac{\alpha}{2}, \frac{\beta}{2}\right). \tag{19}
+$$
+
+$\blacktriangleleft$ Үүнийг батлахын тулд интегралд $\sin^2\varphi = x$ хувьсагчийн орлуулга хийхэд хангалттай. $\blacktriangleright$
+
+(18) томьёог ашиглан (19) интегралыг $\Gamma$ функцээр илэрхийлж болно. Тухайлбал, (17)-г тооцон
+
+$$
+\int_0^{\pi/2} \sin^{\alpha - 1}\varphi\,d\varphi = \int_0^{\pi/2} \cos^{\alpha - 1}\varphi\,d\varphi = \frac{\sqrt{\pi}}{2}\,\frac{\Gamma\left(\frac{\alpha}{2}\right)}{\Gamma\left(\frac{\alpha + 1}{2}\right)} \tag{20}
+$$
+
+болохыг гарган авна.
+
+**Жишээ 2.** $r$ радиустай нэг хэмжээст бөмбөрцөг гэдэг нь ердөө л хэрчим бөгөөд түүний (нэг хэмжээст) эзлэхүүн $V_1(r)$ нь тийм хэрчмийн урт $2r$ юм. Ийнхүү $V_1(r) = 2r$.
+
+Хэрэв $r$ радиустай $(n - 1)$-хэмжээст бөмбөрцгийн ($(n - 1)$-хэмжээст) эзлэхүүн $V_{n - 1}(r) = c_{n - 1} r^{n - 1}$ томьёогоор илэрхийлэгддэг гэж үзвэл огтлолоор интегралчлан (XI бүлэг, § 4, 3-р жишээг үз)
+
+$$
+V_n(r) = \int_{-r}^{r} c_{n - 1}(r^2 - x^2)^{\frac{n - 1}{2}}\,dx = \left(c_{n - 1}\int_{-\pi/2}^{\pi/2} \cos^n\varphi\,d\varphi\right)\cdot r^n,
+$$
+
+өөрөөр хэлбэл $V_n(r) = c_n r^n$ болохыг гарган авах ба энд
+
+$$
+c_n = 2c_{n - 1}\int_0^{\pi/2} \cos^n\varphi\,d\varphi
+$$
+
+байна.
+
+(20) харьцаануудын ачаар сүүлийн тэнцэтгэлийг
+
+$$
+c_n = \sqrt{\pi}\,\frac{\Gamma\left(\frac{n + 1}{2}\right)}{\Gamma\left(\frac{n + 2}{2}\right)} c_{n - 1}
+$$
+
+хэлбэрээр дахин бичиж болох ба иймд
+
+$$
+c_n = (\sqrt{\pi})^{n - 1} \frac{\Gamma\left(\frac{n + 1}{2}\right)}{\Gamma\left(\frac{n + 2}{2}\right)} \cdot \frac{\Gamma\left(\frac{n}{2}\right)}{\Gamma\left(\frac{n + 1}{2}\right)} \cdot \dots \cdot \frac{\Gamma\left(\frac{3}{2}\right)}{\Gamma\left(\frac{4}{2}\right)} \cdot c_1
+$$
+
+буюу товчоор
+
+$$
+c_n = \pi^{\frac{n - 1}{2}} \frac{\Gamma\left(\frac{3}{2}\right)}{\Gamma\left(\frac{n + 2}{2}\right)} c_1.
+$$
+
+Гэтэл $c_1 = 2$, харин $\Gamma\left(\frac{3}{2}\right) = \frac{1}{2}\Gamma\left(\frac{1}{2}\right) = \frac{1}{2}\sqrt{\pi}$ тул
+
+$$
+c_n = \frac{\pi^{n/2}}{\Gamma\left(\frac{n + 2}{2}\right)}
+$$
+
+болно.
+
+Улмаар
+
+$$
+V_n(r) = \frac{\pi^{n/2}}{\Gamma\left(\frac{n + 2}{2}\right)} r^n,
+$$
+
+буюу түүнтэй ижил
+
+$$
+V_n(r) = \frac{\pi^{n/2}}{\frac{n}{2}\Gamma\left(\frac{n}{2}\right)} r^n. \tag{21}
+$$
+
+**Жишээ 3.** Геометрийн үндэслэлүүдээс $dV_n(r) = S_{n - 1}(r)\,dr$ болох нь ойлгомжтой бөгөөд энд $S_{n - 1}(r)$ нь $\mathbb{R}^n$-д $r$ радиустай $n$-хэмжээст бөмбөрцгийг хязгаарлаж буй бөмбөлгийн (сферийн) $(n - 1)$-хэмжээст талбай юм.
+
+Ийнхүү $S_{n - 1}(r) = \frac{dV_n}{dr}(r)$ ба (21) томьёог тооцоолон
+
+$$
+S_{n - 1}(r) = \frac{2\pi^{n/2}}{\Gamma\left(\frac{n}{2}\right)} r^{n - 1}
+$$
+
+болохыг олно.
+
+## Бодлого ба дасгалууд
+
+**1.** Дараах тэнцэтгэлүүдийг харуул:
+
+a) $\mathrm{B}(1/2, 1/2) = \pi$,
+
+b) $\mathrm{B}(\alpha, 1 - \alpha) = \int_0^\infty \frac{x^{\alpha - 1}}{1 + x}\,dx$,
+
+c) $\frac{\partial\mathrm{B}}{\partial\alpha}(\alpha, \beta) = \int_0^1 x^{\alpha - 1}(1 - x)^{\beta - 1}\ln x\,dx$,
+
+d) $\int_0^{+\infty} \frac{x^p\,dx}{(a + bx^q)^r} = \frac{a^{-r}}{q}\left(\frac{a}{b}\right)^{\frac{p + 1}{q}}\mathrm{B}\left(\frac{p + 1}{q}, r - \frac{p + 1}{q}\right)$,
+
+e) $\int_0^{+\infty} \frac{dx}{1 + x^n} = \frac{\pi}{n\sin\frac{\pi}{n}}$,
+
+f) $\int_0^{+\infty} \frac{dx}{1 + x^3} = \frac{2\pi}{3\sqrt{3}}$,
+
+g) $\int_0^{+\infty} \frac{x^{\alpha - 1}\,dx}{1 + x} = \frac{\pi}{\sin\pi\alpha}$ ($0 < \alpha < 1$),
+
+h) $\int_0^{+\infty} \frac{x^{\alpha - 1}\ln^n x}{1 + x}\,dx = \frac{d^n}{d\alpha^n}\left(\frac{\pi}{\sin\pi\alpha}\right)$ ($0 < \alpha < 1$),
+
+i) $n \in \mathbb{N}$ ба $a > 0$ үед туйлын координатад $r^n = a^n\cos n\varphi$ тэгшитгэлээр өгөгдсөн муруйн урт $a\,\mathrm{B}\left(\frac{1}{2}, \frac{1}{2n}\right)$ томьёогоор илэрхийлэгдэнэ.
+
+**2.** Дараахыг харуул:
+
+a) $\Gamma(1) = \Gamma(2)$;
+
+b) $\Gamma$ функцийн $\Gamma'$ уламжлал ямар нэгэн $x_0 \in ]1, 2[$ цэг дээр тэгтэй тэнцэнэ;
+
+c) $\Gamma'$ функц $]0, +\infty[$ завсар дээр монотон өсөх функц байна;
+
+d) $\Gamma$ функц $]0, x_0]$ завсар дээр монотон буурч, $[x_0, +\infty[$ завсар дээр өснө;
+
+e) $\int_0^1 \left(\ln\frac{1}{u}\right)^{x - 1} \ln\ln\frac{1}{u}\,du$ интеграл $x = x_0$ үед тэгтэй тэнцүү байна;
+
+f) $\alpha \to +0$ үед $\Gamma(\alpha) \sim \frac{1}{\alpha}$;
+
+g) $\lim_{n \to \infty} \int_0^{+\infty} e^{-x^n}\,dx = 1$.
+
+**3.** *Эйлерийн томьёо (Euler's formula)* $E := \prod_{k=1}^{n-1} \Gamma\left(\frac{k}{n}\right) = \frac{(2\pi)^{\frac{n - 1}{2}}}{\sqrt{n}}$.
+
+a) $E^2 = \prod_{k=1}^{n-1} \Gamma\left(\frac{k}{n}\right)\Gamma\left(\frac{n - k}{n}\right)$ болохыг харуул.
+
+b) $E^2 = \frac{\pi^{n - 1}}{\sin\frac{\pi}{n}\sin 2\frac{\pi}{n}\cdot\dots\cdot\sin(n - 1)\frac{\pi}{n}}$ болохыг шалга.
+
+c) $\frac{z^n - 1}{z - 1} = \prod_{k=1}^{n-1}\left(z - e^{i\frac{2k\pi}{n}}\right)$ адилтгалаас эхлэн $z \to 1$ үед дараалан
+
+$$
+n = \prod_{k=1}^{n-1}\left(1 - e^{i\frac{2k\pi}{n}}\right)
+$$
+
+харьцааг, түүнээс
+
+$$
+n = 2^{n - 1}\prod_{k=1}^{n-1}\sin\frac{k\pi}{n}
+$$
+
+харьцааг гарган ав.
+
+d) Сүүлийн тэнцэтгэлийг ашиглан Эйлерийн томьёог гарган ав.
+
+**4.** *Лежандрын томьёо (Legendre's formula)* $\Gamma(\alpha)\Gamma\left(\alpha + \frac{1}{2}\right) = \frac{\sqrt{\pi}}{2^{2\alpha - 1}}\Gamma(2\alpha)$.
+
+a) $\mathrm{B}(\alpha, \alpha) = 2\int_0^{1/2}\left(\frac{1}{4} - \left(\frac{1}{2} - x\right)^2\right)^{\alpha - 1}\,dx$ болохыг харуул.
+
+b) Өмнөх интегралд хувьсагчийн орлуулга хийснээр $\mathrm{B}(\alpha, \alpha) = \frac{1}{2^{2\alpha - 1}}\mathrm{B}\left(\frac{1}{2}, \alpha\right)$ болохыг батал.
+
+c) Одоо Лежандрын томьёог гарган ав.
+
+**5.** § 1-ийн 5-р бодлогын тэмдэглэгээг хадгалан Эйлерийн интегралуудыг ашигласнаар уг бодлогын илүү нарийн хоёр дахь хэсгийг гүйцэтгэж болох замыг заа.
+
+a) $k = \frac{1}{\sqrt{2}}$ үед $\tilde{k} = k$ байх бөгөөд
+
+$$
+\widetilde{E} = E = \int_0^{\pi/2}\sqrt{1 - \frac{1}{2}\sin^2\varphi}\,d\varphi, \qquad \widetilde{K} = K = \int_0^{\pi/2}\frac{d\varphi}{\sqrt{1 - \frac{1}{2}\sin^2\varphi}}
+$$
+
+болохыг анзаар.
+
+b) Хувьсагчдын харгалзах орлуулгын дараа эдгээр интегралууд $k = 1/\sqrt{2}$ үед
+
+$$
+K = \frac{1}{2\sqrt{2}}\mathrm{B}(1/4, 1/2) \quad \text{ба} \quad 2E - K = \frac{1}{2\sqrt{2}}\mathrm{B}(3/4, 1/2)
+$$
+
+болох нь мөрдөх хэлбэрт шилжинэ.
+
+c) Одоо $k = 1/\sqrt{2}$ үед
+
+$$
+E\widetilde{K} + \widetilde{E}K - K\widetilde{K} = \pi/2
+$$
+
+болох нь гарна.
+
+**6.** *Раабегийн интеграл (Raabe's integral)*[^3] $\int_0^1 \ln\Gamma(x)\,dx$.
+
+[^3]: Ж. Л. Раабе (J. L. Raabe, 1801–1859) — Швейцарийн математикч ба физикч.
+
+Дараахыг харуул:
+
+a) $\int_0^1 \ln\Gamma(x)\,dx = \int_0^1 \ln\Gamma(1 - x)\,dx$,
+
+b) $\int_0^1 \ln\Gamma(x)\,dx = \frac{1}{2}\ln\pi - \frac{1}{\pi}\int_0^{\pi/2}\ln\sin x\,dx$,
+
+c) $\int_0^{\pi/2}\ln\sin x\,dx = \int_0^{\pi/2}\ln\sin 2x\,dx - \frac{\pi}{2}\ln 2$,
+
+d) $\int_0^{\pi/2}\ln\sin x\,dx = -\frac{\pi}{2}\ln 2$,
+
+e) $\int_0^1 \ln\Gamma(x)\,dx = \ln\sqrt{2\pi}$.
+
+**7.**
+
+$$
+\frac{1}{x^s} = \frac{1}{\Gamma(s)}\int_0^{+\infty} y^{s - 1} e^{-xy}\,dy
+$$
+
+тэнцэтгэлийг ашиглан мөн харгалзах интегралчлалуудын дарааллыг өөрчлөх боломжийг үндэслээд дараахыг шалга:
+
+a) $\int_0^{+\infty}\frac{\cos ax}{x^\alpha}\,dx = \frac{\pi a^{\alpha - 1}}{2\Gamma(\alpha)\cos\frac{\pi\alpha}{2}}$ ($0 < \alpha < 1$);
+
+b) $\int_0^{+\infty}\frac{\sin bx}{x^\beta}\,dx = \frac{\pi b^{\beta - 1}}{2\Gamma(\beta)\sin\frac{\pi\beta}{2}}$ ($0 < \beta < 2$).
+
+c) Одоо $\int_0^{+\infty}\frac{\sin x}{x}\,dx$ Дирихлегийн интегралын утга болон $\int_0^{+\infty}\cos x^2\,dx$, $\int_0^{+\infty}\sin x^2\,dx$ Френелийн интегралуудын утгыг дахин нэг удаа гарган ав.
+
+**8.** $\alpha > 1$ үед
+
+$$
+\int_0^{+\infty}\frac{x^{\alpha - 1}}{e^x - 1}\,dx = \Gamma(\alpha)\cdot\zeta(\alpha)
+$$
+
+болохыг харуул, энд $\zeta(\alpha) = \sum_{n=1}^\infty \frac{1}{n^\alpha}$ нь *Риманы дзета-функц (Riemann zeta function)* юм.
+
+**9.** *Гауссын томьёо (Gauss's formula).* XVI бүлгийн § 3-ын 6-р жишээнд Гауссын оруулсан
+
+$$
+F(\alpha, \beta, \gamma, x) := 1 + \sum_{n=1}^\infty \frac{\alpha(\alpha + 1)\dots(\alpha + n - 1)\beta(\beta + 1)\dots(\beta + n - 1)}{n!\gamma(\gamma + 1)\dots(\gamma + n - 1)} x^n
+$$
+
+функцийг дурдсан бөгөөд энэ нь бичигдсэн *гипергеометрик цувааны (hypergeometric series)* нийлбэр юм. Гауссын дараах томьёо хүчинтэй болох ажээ:
+
+$$
+F(\alpha, \beta, \gamma, 1) = \frac{\Gamma(\gamma)\cdot\Gamma(\gamma - \alpha - \beta)}{\Gamma(\gamma - \alpha)\cdot\Gamma(\gamma - \beta)}.
+$$
+
+a) $(1 - tx)^{-\beta}$ функцүүдийг цуваанд задалж, $\alpha > 0$, $\gamma - \alpha > 0$ ба $0 < x < 1$ үед
+
+$$
+P(x) = \int_0^1 t^{\alpha - 1}(1 - t)^{\gamma - \alpha - 1}(1 - tx)^{-\beta}\,dt
+$$
+
+интегралыг
+
+$$
+P(x) = \sum_{n=0}^\infty P_n \cdot x^n
+$$
+
+хэлбэрээр дүрсэлж болохыг харуул, энд $P_n = \frac{\beta(\beta + 1)\dots(\beta + n - 1)}{n!}\cdot\frac{\Gamma(\alpha + n)\cdot\Gamma(\gamma - \alpha)}{\Gamma(\gamma + n)}$.
+
+b)
+
+$$
+P_n = \frac{\Gamma(\alpha)\cdot\Gamma(\gamma - \alpha)}{\Gamma(\gamma)}\cdot\frac{\alpha(\alpha + 1)\dots(\alpha + n - 1)\beta(\beta + 1)\dots(\beta + n - 1)}{n!\gamma(\gamma + 1)\dots(\gamma + n - 1)}
+$$
+
+болохыг харуул.
+
+c) Одоо $\alpha > 0$, $\gamma - \alpha > 0$ ба $0 < x < 1$ үед
+
+$$
+P(x) = \frac{\Gamma(\alpha)\cdot\Gamma(\gamma - \alpha)}{\Gamma(\gamma)}\cdot F(\alpha, \beta, \gamma, x)
+$$
+
+болохыг батал.
+
+d) Нэмэлт $\gamma - \alpha - \beta > 0$ нөхцөлд сүүлийн тэнцэтгэлийн хоёр талд $x \to 1 - 0$ үед хязгаар руу шилжих боломжийг үндэслэж,
+
+$$
+\frac{\Gamma(\alpha)\cdot\Gamma(\gamma - \alpha - \beta)}{\Gamma(\gamma - \beta)} = \frac{\Gamma(\alpha)\cdot\Gamma(\gamma - \alpha)}{\Gamma(\gamma)} F(\alpha, \beta, \gamma, 1)
+$$
+
+болохыг харуул, эндээс Гауссын томьёо мөрдөнө.
+
+**10.** *Стирлингийн томьёо (Stirling's formula)*[^4].
+
+[^4]: Дж. Стирлинг (J. Stirling, 1692–1770) — Шотландын математикч.
+
+Дараахыг харуул:
+
+a) $|x| < 1$ үед $\ln\frac{1 + x}{1 - x} = 2x\sum_{m=0}^\infty \frac{x^{2m}}{2m + 1}$,
+
+b) $\left(n + \frac{1}{2}\right)\ln\left(1 + \frac{1}{n}\right) = 1 + \frac{1}{3}\frac{1}{(2n + 1)^2} + \frac{1}{5}\frac{1}{(2n + 1)^4} + \frac{1}{7}\frac{1}{(2n + 1)^6} + \dots$,
+
+c) $n \in \mathbb{N}$ үед $1 < \left(n + \frac{1}{2}\right)\ln\left(1 + \frac{1}{n}\right) < 1 + \frac{1}{12n(n + 1)}$,
+
+d) $1 < \frac{\left(1 + \frac{1}{n}\right)^{n + 1/2}}{e} < \frac{e^{\frac{1}{12n}}}{e^{\frac{1}{12(n + 1)}}}$,
+
+e) $a_n = \frac{n!\,e^n}{n^{(n + 1/2)}}$ — монотон буурах дараалал,
+
+f) $b_n = a_n e^{-\frac{1}{12n}}$ — монотон өсөх дараалал,
+
+g) $n! = c n^{n + 1/2} e^{-n + \frac{\theta_n}{12n}}$, энд $0 < \theta_n < 1$, харин $c = \lim_{n \to \infty} a_n = \lim_{n \to \infty} b_n$,
+
+h) $\sin\pi x = \pi x \prod_{n=1}^\infty \left(1 - \frac{x^2}{n^2}\right)$ харьцаанаас $x = 1/2$ үед *Валлисын томьёо (Wallis' formula)*
+
+$$
+\sqrt{\pi} = \lim_{n \to \infty} \frac{(n!)^2 2^{2n}}{(2n)!}\cdot\frac{1}{\sqrt{n}}
+$$
+
+мөрдөн гарна.
+
+i) *Стирлингийн томьёо*
+
+$$
+n! = \sqrt{2\pi n}\left(\frac{n}{e}\right)^n e^{\frac{\theta_n}{12n}}, \quad 0 < \theta_n < 1
+$$
+
+хүчинтэй байна.
+
+j) $x \to +\infty$ үед $\Gamma(x + 1) \sim \sqrt{2\pi x}\left(\frac{x}{e}\right)^x$.
+
+**11.** $\Gamma(x) = \sum_{n=0}^\infty \frac{(-1)^n}{n + x}\cdot\frac{1}{n!} + \int_1^\infty t^{x - 1} e^{-t}\,dt$ болохыг харуул. Энэ харьцаа нь $0, -1, -2, \dots$ цэгүүдээс бусад комплекс $z \in \mathbb{C}$-ийн хувьд $\Gamma(z)$-г тодорхойлох боломжийг олгоно.
